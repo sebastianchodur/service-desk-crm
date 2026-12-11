@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8020:8020"
+    volumes:
+      - crmdata:/app/data
+    # Optional: CRM_AI_ENABLED=1 and ANTHROPIC_API_KEY in .env turn on the Claude assistant.
+    # Without them the assistant uses simple rules and nothing leaves the container.
+    env_file:
+      - path: .env
+        required: false
+
+volumes:
+  crmdata:
