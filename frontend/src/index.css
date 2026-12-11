@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --color-bg: #f5f5f3;
+  --color-panel: #ffffff;
+  --color-ink: #161616;
+  --color-muted: #6b6b68;
+  --color-line: #e3e3df;
+  --color-field: #f0f0ed;
+  --color-hover: #f7f7f5;
+  --color-alert: #b3261e;
+  --color-warn: #8a5a00;
+  --color-ok: #2e6b3a;
+  --color-accent: #1d4e89;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+select,
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
