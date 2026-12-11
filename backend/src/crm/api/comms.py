@@ -551,7 +551,7 @@ def post_sms(data: SmsIn, s: DB, me: Me) -> dict[str, Any]:
                 kind="system",
                 agent_id=me.id,
                 created_at=clock.now(),
-                body=f"Odoslaná SMS ({len(created)}x): {created[0].body[:120]}"
+                body=f"Odoslaná SMS ({len(created)}x) s textom „{created[0].body[:120]}“"
                 if created
                 else "SMS",
             )
