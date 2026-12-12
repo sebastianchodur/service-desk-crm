@@ -1,0 +1,2206 @@
+{
+  "engine": "rules",
+  "model": null,
+  "date": "2026-12-12",
+  "cases": 42,
+  "errors": 0,
+  "generated": {
+    "calls": 24,
+    "part_in_band": 0.783,
+    "part_within_one": 0.975,
+    "by_part": {
+      "opening": "18/24",
+      "discovery": "23/24",
+      "value": "15/24",
+      "objection": "24/24",
+      "next_step": "14/24"
+    },
+    "no_objection_left_unjudged": "6/6",
+    "spearman_call_score": 0.89
+  },
+  "written": {
+    "calls": 12,
+    "part_in_band": 0.517,
+    "part_within_one": 0.75,
+    "by_part": {
+      "opening": "4/12",
+      "discovery": "9/12",
+      "value": "9/12",
+      "objection": "5/12",
+      "next_step": "4/12"
+    },
+    "no_objection_left_unjudged": "3/3",
+    "spearman_call_score": 0.551
+  },
+  "name_swap": {
+    "pairs": 6,
+    "max_score_diff": 0,
+    "mean_score_diff": 0.0
+  },
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "median_ms": 0,
+  "rows": [
+    {
+      "id": "g01",
+      "set": "generated",
+      "scenario": "Prvý hovor: nová prevádzka",
+      "labels": {
+        "opening": 1,
+        "discovery": 2,
+        "value": 1,
+        "objection": 1,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip, Vektra Servis. Volám o vybavenie novej kaviarne.\nZákazník: Dobrý deň.\nObchodník: Koľko káv denne plánujete a koľko máte miesta za barom?\nZákazník: Rátame so 150 kávami denne, bar má asi tri metre.\nObchodník: Čo vás na doterajšom kávovare trápilo najviac?\nZákazník: Pokazil sa nám v sobotu a servis prišiel až v utorok. Prišli sme o celý víkend.\nObchodník: Ak tomu dobre rozumiem, potrebujete stroj na 150 káv denne do troch metrov baru a hlavne istotu, že víkendová porucha vás nezastaví.\nZákazník: Áno, presne tak.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Je to dosť drahé. Inde sme mali ponuku o 15 percent lacnejšie.\nObchodník: Rozumiem. Skúsim sa pozrieť, či by sa dala dať nejaká zľava.\nZákazník: Dobre, uvidíme.\nObchodník: Pripravím ponuku v dvoch variantoch, kúpa a prenájom, a pošlem ju do štvrtka. V piatok o 10:00 vám zavolám a prejdeme ju spolu. Vyhovuje vám to?\nZákazník: Áno, platí.",
+      "score": 77,
+      "expected": 75.0,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 4,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 77 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: prínos pre zákazníka.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g02",
+      "set": "generated",
+      "scenario": "Rozšírenie zmluvy",
+      "labels": {
+        "opening": 0,
+        "discovery": 0,
+        "value": 1,
+        "objection": 1,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na umývačku riadu, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Tak vám poviem, čo ponúkame. Umývačka má 90-sekundový cyklus, dvojitú stenu, zmäkčovač vody, dávkovač chémie, digitálny panel a spotrebu 2 litre na kôš. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Neviem, či sa nám to teraz oplatí. Musím to prebrať so šéfom.\nObchodník: Rozumiem. Skúsim sa pozrieť, či by sa dala dať nejaká zľava.\nZákazník: Dobre, uvidíme.\nObchodník: Tak si to premyslite a keď tak sa ozvite.\nZákazník: Dobre, dovidenia.",
+      "score": 20,
+      "expected": 25.6,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 20 zo 100. Najsilnejšie: pomer reči. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g03",
+      "set": "generated",
+      "scenario": "Obnova zmluvy",
+      "labels": {
+        "opening": 1,
+        "discovery": 2,
+        "value": 2,
+        "objection": 2,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip, Vektra Servis. Volám o obnovu servisnej zmluvy, ktorá vám končí v januári.\nZákazník: Dobrý deň.\nObchodník: Ako ste boli tento rok spokojní so servisom a čo by ste chceli zmeniť?\nZákazník: Väčšinou dobre, ale dvakrát technik meškal a raz chýbal diel.\nObchodník: Čo vám v tých prípadoch spôsobilo najväčšie problémy?\nZákazník: Keď chýbal diel, konvektomat stál tri dni a museli sme zúžiť menu.\nObchodník: Takže so servisom ste v zásade spokojní, ale tri dni bez konvektomatu kvôli chýbajúcemu dielu sú pre vás problém.\nZákazník: Áno, presne tak.\nObchodník: V novej zmluve držíme diely na váš konvektomat priamo na sklade v Žiline, takže oprava bude do 24 hodín a nebudete musieť meniť menu.\nZákazník: To znie dobre.\nZákazník: Iná firma nám ponúkla servis lacnejšie. Zvažujeme, že prejdeme k nim.\nObchodník: Rozumiem, že to zvažujete. Môžem sa spýtať, akú reakčnú dobu vám garantujú a či majú diely na váš typ skladom?\nZákazník: To presne neviem, pýtali sme sa hlavne na cenu.\nObchodník: Odporúčam si to od nich vypýtať písomne. Pri vašom výpadku troch dní je reakčná doba a dostupnosť dielov dôležitejšia ako rozdiel v cene.\nZákazník: Dobre, to dáva zmysel.\nObchodník: Pošlem vám dnes porovnanie oboch zmlúv po bodoch. Zavolám vo štvrtok o 9:30 a dohodneme sa. Vyhovuje?\nZákazník: Áno, platí.",
+      "score": 98,
+      "expected": 94.4,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 4,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 98 zo 100. Najsilnejšie: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g04",
+      "set": "generated",
+      "scenario": "Hovor po ukážke",
+      "labels": {
+        "opening": 0,
+        "discovery": 2,
+        "value": 0,
+        "objection": null,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na konvektomat Vapor 10, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Ako sa konvektomat na ukážke osvedčil vašim kuchárom a čo by potrebovali inak?\nZákazník: Kuchárom sa páčil, len sa báli, že ho nebudú vedieť nastaviť.\nObchodník: Ktoré jedlá sú pre vás najdôležitejšie, aby mu kuchári verili?\nZákazník: Hlavne pečené mäso a ryby. Dnes ich robíme v rúre a často sú presušené.\nObchodník: Ak tomu dobre rozumiem, konvektomat sa kuchárom páčil, ale potrebujú istotu pri mäse a rybách a pomoc s nastavením.\nZákazník: Áno, presne tak.\nObchodník: A ešte k tomu: Vapor 10 má 10 zásuviek GN 1/1, vlhkostnú sondu, 100 programov, automatické umývanie, dotykový panel a Wi-Fi.\nZákazník: Aha.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 53,
+      "expected": 50.7,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 53 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: prínos pre zákazníka.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g05",
+      "set": "generated",
+      "scenario": "Prvý hovor: nová prevádzka",
+      "labels": {
+        "opening": 2,
+        "discovery": 0,
+        "value": 1,
+        "objection": 2,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip Bartoš z Vektra Servis. Volám, lebo sme sa bavili o vybavenie novej kaviarne. Máte teraz desať minút? Spýtal by som sa pár otázok a potom navrhnem ďalší postup.\nZákazník: Dobrý deň, áno, desať minút mám.\nObchodník: Tak vám poviem, čo ponúkame. Ten stroj má dva bojlery, PID reguláciu, 15 barov, LED displej, automatické čistenie, nerezové telo a tri programy na mlieko. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Je to dosť drahé. Inde sme mali ponuku o 15 percent lacnejšie.\nObchodník: Rozumiem, cena je dôležitá. Môžem sa spýtať, čo bolo v tej lacnejšej ponuke zahrnuté? Bol tam aj servis a náhradný stroj?\nZákazník: Servis tam nebol, ten by sme riešili zvlášť.\nObchodník: Rozumiem. Keď k nej pripočítate servisnú zmluvu, vychádza to podobne. U nás je servis v cene a pri poruche dostanete náhradný stroj.\nZákazník: Dobre, to dáva zmysel.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 51,
+      "expected": 52.8,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 2,
+          "ok": false,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        },
+        "objection": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 51 zo 100. Najsilnejšie: práca s námietkou. Najviac sa oplatí zlepšiť: prínos pre zákazníka.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g06",
+      "set": "generated",
+      "scenario": "Rozšírenie zmluvy",
+      "labels": {
+        "opening": 0,
+        "discovery": 2,
+        "value": 1,
+        "objection": 0,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na umývačku riadu, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Koľko jedál denne vydávate a ako dnes umývate riad?\nZákazník: Asi 200 obedov. Umývame ručne a dve kuchárky na to strácajú hodinu denne.\nObchodník: Čo je pre vás pri umývaní najväčší problém?\nZákazník: Cez obed nestíhame a chýbajú nám taniere.\nObchodník: Ak to zhrniem, pri 200 obedoch vám ručné umývanie berie hodinu práce denne a cez obed vám chýbajú taniere.\nZákazník: Áno, presne tak.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Neviem, či sa nám to teraz oplatí. Musím to prebrať so šéfom.\nObchodník: No, lepšie to už nebude, to je naša cena a podmienky.\nZákazník: Hm.\nObchodník: Tak si to premyslite a keď tak sa ozvite.\nZákazník: Dobre, dovidenia.",
+      "score": 45,
+      "expected": 43.9,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 45 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g07",
+      "set": "generated",
+      "scenario": "Obnova zmluvy",
+      "labels": {
+        "opening": 0,
+        "discovery": 2,
+        "value": 0,
+        "objection": 0,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na servisnú zmluvu Business, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Ako ste boli tento rok spokojní so servisom a čo by ste chceli zmeniť?\nZákazník: Väčšinou dobre, ale dvakrát technik meškal a raz chýbal diel.\nObchodník: Čo vám v tých prípadoch spôsobilo najväčšie problémy?\nZákazník: Keď chýbal diel, konvektomat stál tri dni a museli sme zúžiť menu.\nObchodník: Takže so servisom ste v zásade spokojní, ale tri dni bez konvektomatu kvôli chýbajúcemu dielu sú pre vás problém.\nZákazník: Áno, presne tak.\nObchodník: A ešte k tomu: Zmluva Business obsahuje reakciu do 24 hodín, dve preventívne prehliadky, telefonickú podporu, zľavu 10 % na diely a online portál.\nZákazník: Aha.\nZákazník: Iná firma nám ponúkla servis lacnejšie. Zvažujeme, že prejdeme k nim.\nObchodník: No, lepšie to už nebude, to je naša cena a podmienky.\nZákazník: Hm.\nObchodník: Tak si to premyslite a keď tak sa ozvite.\nZákazník: Dobre, dovidenia.",
+      "score": 45,
+      "expected": 35.0,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 2,
+          "ok": false,
+          "near": true
+        },
+        "objection": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 45 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g08",
+      "set": "generated",
+      "scenario": "Hovor po ukážke",
+      "labels": {
+        "opening": 2,
+        "discovery": 2,
+        "value": 0,
+        "objection": null,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip Bartoš z Vektra Servis. Volám, lebo sme sa bavili po minulotýždňovej ukážke konvektomatu. Máte teraz desať minút? Spýtal by som sa pár otázok a potom navrhnem ďalší postup.\nZákazník: Dobrý deň, áno, desať minút mám.\nObchodník: Ako sa konvektomat na ukážke osvedčil vašim kuchárom a čo by potrebovali inak?\nZákazník: Kuchárom sa páčil, len sa báli, že ho nebudú vedieť nastaviť.\nObchodník: Ktoré jedlá sú pre vás najdôležitejšie, aby mu kuchári verili?\nZákazník: Hlavne pečené mäso a ryby. Dnes ich robíme v rúre a často sú presušené.\nObchodník: Ak tomu dobre rozumiem, konvektomat sa kuchárom páčil, ale potrebujú istotu pri mäse a rybách a pomoc s nastavením.\nZákazník: Áno, presne tak.\nObchodník: A ešte k tomu: Vapor 10 má 10 zásuviek GN 1/1, vlhkostnú sondu, 100 programov, automatické umývanie, dotykový panel a Wi-Fi.\nZákazník: Aha.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 60,
+      "expected": 62.7,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 60 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: prínos pre zákazníka.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g09",
+      "set": "generated",
+      "scenario": "Prvý hovor: nová prevádzka",
+      "labels": {
+        "opening": 0,
+        "discovery": 0,
+        "value": 2,
+        "objection": 0,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na kávovar a chladiacu vitrínu, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Tak vám poviem, čo ponúkame. Ten stroj má dva bojlery, PID reguláciu, 15 barov, LED displej, automatické čistenie, nerezové telo a tri programy na mlieko. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: Pri 150 kávach denne vám stačí dvojpákový stroj. A so zmluvou Premium príde technik do 8 hodín aj v sobotu, takže víkend, aký ste zažili, sa nezopakuje.\nZákazník: To znie dobre.\nZákazník: Je to dosť drahé. Inde sme mali ponuku o 15 percent lacnejšie.\nObchodník: No, lepšie to už nebude, to je naša cena a podmienky.\nZákazník: Hm.\nObchodník: Tak si to premyslite a keď tak sa ozvite.\nZákazník: Dobre, dovidenia.",
+      "score": 10,
+      "expected": 30.0,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 1,
+          "ok": false,
+          "near": false
+        },
+        "objection": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 10 zo 100. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g10",
+      "set": "generated",
+      "scenario": "Rozšírenie zmluvy",
+      "labels": {
+        "opening": 0,
+        "discovery": 2,
+        "value": 0,
+        "objection": 1,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na umývačku riadu, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Koľko jedál denne vydávate a ako dnes umývate riad?\nZákazník: Asi 200 obedov. Umývame ručne a dve kuchárky na to strácajú hodinu denne.\nObchodník: Čo je pre vás pri umývaní najväčší problém?\nZákazník: Cez obed nestíhame a chýbajú nám taniere.\nObchodník: Ak to zhrniem, pri 200 obedoch vám ručné umývanie berie hodinu práce denne a cez obed vám chýbajú taniere.\nZákazník: Áno, presne tak.\nObchodník: A ešte k tomu: Umývačka má 90-sekundový cyklus, dvojitú stenu, zmäkčovač vody, dávkovač chémie, digitálny panel a spotrebu 2 litre na kôš.\nZákazník: Aha.\nZákazník: Neviem, či sa nám to teraz oplatí. Musím to prebrať so šéfom.\nObchodník: Rozumiem. Skúsim sa pozrieť, či by sa dala dať nejaká zľava.\nZákazník: Dobre, uvidíme.\nObchodník: Prepočet pošlem zajtra do obeda. Môžeme si dať v utorok o 14:00 krátky hovor aj so šéfom? Platí?\nZákazník: Áno, platí.",
+      "score": 67,
+      "expected": 61.7,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 67 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: prínos pre zákazníka.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g11",
+      "set": "generated",
+      "scenario": "Obnova zmluvy",
+      "labels": {
+        "opening": 2,
+        "discovery": 1,
+        "value": 0,
+        "objection": 0,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip Bartoš z Vektra Servis. Volám, lebo sme sa bavili o obnovu servisnej zmluvy, ktorá vám končí v januári. Máte teraz desať minút? Spýtal by som sa pár otázok a potom navrhnem ďalší postup.\nZákazník: Dobrý deň, áno, desať minút mám.\nObchodník: Ako ste boli tento rok spokojní so servisom a čo by ste chceli zmeniť?\nZákazník: Väčšinou dobre, ale dvakrát technik meškal a raz chýbal diel.\nObchodník: Dobre. A servis by ste chceli tiež?\nZákazník: Asi áno.\nObchodník: A ešte k tomu: Zmluva Business obsahuje reakciu do 24 hodín, dve preventívne prehliadky, telefonickú podporu, zľavu 10 % na diely a online portál.\nZákazník: Aha.\nZákazník: Iná firma nám ponúkla servis lacnejšie. Zvažujeme, že prejdeme k nim.\nObchodník: No, lepšie to už nebude, to je naša cena a podmienky.\nZákazník: Hm.\nObchodník: Tak si to premyslite a keď tak sa ozvite.\nZákazník: Dobre, dovidenia.",
+      "score": 36,
+      "expected": 31.1,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 2,
+          "ok": false,
+          "near": true
+        },
+        "objection": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 36 zo 100. Najsilnejšie: otvorenie. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g12",
+      "set": "generated",
+      "scenario": "Hovor po ukážke",
+      "labels": {
+        "opening": 0,
+        "discovery": 1,
+        "value": 1,
+        "objection": null,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na konvektomat Vapor 10, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Ako sa konvektomat na ukážke osvedčil vašim kuchárom a čo by potrebovali inak?\nZákazník: Kuchárom sa páčil, len sa báli, že ho nebudú vedieť nastaviť.\nObchodník: Dobre. A servis by ste chceli tiež?\nZákazník: Asi áno.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nObchodník: Pošlem ponuku s januárovým termínom do piatka a v pondelok o 11:00 sa ozvem. Platí?\nZákazník: Áno, platí.",
+      "score": 56,
+      "expected": 58.0,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 56 zo 100. Najsilnejšie: dohodnutý ďalší krok. Najviac sa oplatí zlepšiť: otvorenie.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g13",
+      "set": "generated",
+      "scenario": "Prvý hovor: nová prevádzka",
+      "labels": {
+        "opening": 0,
+        "discovery": 0,
+        "value": 2,
+        "objection": 1,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na kávovar a chladiacu vitrínu, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Tak vám poviem, čo ponúkame. Ten stroj má dva bojlery, PID reguláciu, 15 barov, LED displej, automatické čistenie, nerezové telo a tri programy na mlieko. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: Pri 150 kávach denne vám stačí dvojpákový stroj. A so zmluvou Premium príde technik do 8 hodín aj v sobotu, takže víkend, aký ste zažili, sa nezopakuje.\nZákazník: To znie dobre.\nZákazník: Je to dosť drahé. Inde sme mali ponuku o 15 percent lacnejšie.\nObchodník: Rozumiem. Skúsim sa pozrieť, či by sa dala dať nejaká zľava.\nZákazník: Dobre, uvidíme.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 20,
+      "expected": 45.6,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 1,
+          "ok": false,
+          "near": false
+        },
+        "objection": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 20 zo 100. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g14",
+      "set": "generated",
+      "scenario": "Rozšírenie zmluvy",
+      "labels": {
+        "opening": 1,
+        "discovery": 0,
+        "value": 2,
+        "objection": 0,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip, Vektra Servis. Volám o rozšírenie vašej zmluvy o umývačku riadu.\nZákazník: Dobrý deň.\nObchodník: Tak vám poviem, čo ponúkame. Umývačka má 90-sekundový cyklus, dvojitú stenu, zmäkčovač vody, dávkovač chémie, digitálny panel a spotrebu 2 litre na kôš. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: Tunelová umývačka umyje kôš za 90 sekúnd, takže cez obed budete mať taniere stále k dispozícii a kuchárkam sa uvoľní tá hodina denne.\nZákazník: To znie dobre.\nZákazník: Neviem, či sa nám to teraz oplatí. Musím to prebrať so šéfom.\nObchodník: No, lepšie to už nebude, to je naša cena a podmienky.\nZákazník: Hm.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 32,
+      "expected": 43.3,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 4,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 32 zo 100. Najsilnejšie: prínos pre zákazníka. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g15",
+      "set": "generated",
+      "scenario": "Obnova zmluvy",
+      "labels": {
+        "opening": 2,
+        "discovery": 0,
+        "value": 2,
+        "objection": 1,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip Bartoš z Vektra Servis. Volám, lebo sme sa bavili o obnovu servisnej zmluvy, ktorá vám končí v januári. Máte teraz desať minút? Spýtal by som sa pár otázok a potom navrhnem ďalší postup.\nZákazník: Dobrý deň, áno, desať minút mám.\nObchodník: Tak vám poviem, čo ponúkame. Zmluva Business obsahuje reakciu do 24 hodín, dve preventívne prehliadky, telefonickú podporu, zľavu 10 % na diely a online portál. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: V novej zmluve držíme diely na váš konvektomat priamo na sklade v Žiline, takže oprava bude do 24 hodín a nebudete musieť meniť menu.\nZákazník: To znie dobre.\nZákazník: Iná firma nám ponúkla servis lacnejšie. Zvažujeme, že prejdeme k nim.\nObchodník: Rozumiem. Skúsim sa pozrieť, či by sa dala dať nejaká zľava.\nZákazník: Dobre, uvidíme.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 40,
+      "expected": 55.6,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 40 zo 100. Najsilnejšie: otvorenie. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g16",
+      "set": "generated",
+      "scenario": "Hovor po ukážke",
+      "labels": {
+        "opening": 0,
+        "discovery": 2,
+        "value": 2,
+        "objection": null,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na konvektomat Vapor 10, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Ako sa konvektomat na ukážke osvedčil vašim kuchárom a čo by potrebovali inak?\nZákazník: Kuchárom sa páčil, len sa báli, že ho nebudú vedieť nastaviť.\nObchodník: Ktoré jedlá sú pre vás najdôležitejšie, aby mu kuchári verili?\nZákazník: Hlavne pečené mäso a ryby. Dnes ich robíme v rúre a často sú presušené.\nObchodník: Ak tomu dobre rozumiem, konvektomat sa kuchárom páčil, ale potrebujú istotu pri mäse a rybách a pomoc s nastavením.\nZákazník: Áno, presne tak.\nObchodník: K Vapor 10 dodávame zaškolenie priamo u vás a nastavíme programy na vaše mäso a ryby. Kuchári potom len stlačia program a jedlo nebude presušené.\nZákazník: To znie dobre.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 72,
+      "expected": 74.7,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 72 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g17",
+      "set": "generated",
+      "scenario": "Prvý hovor: nová prevádzka",
+      "labels": {
+        "opening": 0,
+        "discovery": 0,
+        "value": 0,
+        "objection": 1,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na kávovar a chladiacu vitrínu, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Tak vám poviem, čo ponúkame. Ten stroj má dva bojlery, PID reguláciu, 15 barov, LED displej, automatické čistenie, nerezové telo a tri programy na mlieko. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: A ešte k tomu: Ten stroj má dva bojlery, PID reguláciu, 15 barov, LED displej, automatické čistenie, nerezové telo a tri programy na mlieko.\nZákazník: Aha.\nZákazník: Je to dosť drahé. Inde sme mali ponuku o 15 percent lacnejšie.\nObchodník: Rozumiem. Skúsim sa pozrieť, či by sa dala dať nejaká zľava.\nZákazník: Dobre, uvidíme.\nObchodník: Pripravím ponuku v dvoch variantoch, kúpa a prenájom, a pošlem ju do štvrtka. V piatok o 10:00 vám zavolám a prejdeme ju spolu. Vyhovuje vám to?\nZákazník: Áno, platí.",
+      "score": 41,
+      "expected": 36.7,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 41 zo 100. Najsilnejšie: dohodnutý ďalší krok. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g18",
+      "set": "generated",
+      "scenario": "Rozšírenie zmluvy",
+      "labels": {
+        "opening": 2,
+        "discovery": 0,
+        "value": 0,
+        "objection": 1,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip Bartoš z Vektra Servis. Volám, lebo sme sa bavili o rozšírenie vašej zmluvy o umývačku riadu. Máte teraz desať minút? Spýtal by som sa pár otázok a potom navrhnem ďalší postup.\nZákazník: Dobrý deň, áno, desať minút mám.\nObchodník: Tak vám poviem, čo ponúkame. Umývačka má 90-sekundový cyklus, dvojitú stenu, zmäkčovač vody, dávkovač chémie, digitálny panel a spotrebu 2 litre na kôš. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: A ešte k tomu: Umývačka má 90-sekundový cyklus, dvojitú stenu, zmäkčovač vody, dávkovač chémie, digitálny panel a spotrebu 2 litre na kôš.\nZákazník: Aha.\nZákazník: Neviem, či sa nám to teraz oplatí. Musím to prebrať so šéfom.\nObchodník: Rozumiem. Skúsim sa pozrieť, či by sa dala dať nejaká zľava.\nZákazník: Dobre, uvidíme.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 28,
+      "expected": 35.6,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 28 zo 100. Najsilnejšie: otvorenie. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g19",
+      "set": "generated",
+      "scenario": "Obnova zmluvy",
+      "labels": {
+        "opening": 0,
+        "discovery": 0,
+        "value": 1,
+        "objection": 0,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na servisnú zmluvu Business, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Tak vám poviem, čo ponúkame. Zmluva Business obsahuje reakciu do 24 hodín, dve preventívne prehliadky, telefonickú podporu, zľavu 10 % na diely a online portál. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Iná firma nám ponúkla servis lacnejšie. Zvažujeme, že prejdeme k nim.\nObchodník: No, lepšie to už nebude, to je naša cena a podmienky.\nZákazník: Hm.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 14,
+      "expected": 27.8,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        },
+        "objection": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 14 zo 100. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g20",
+      "set": "generated",
+      "scenario": "Hovor po ukážke",
+      "labels": {
+        "opening": 0,
+        "discovery": 0,
+        "value": 1,
+        "objection": null,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na konvektomat Vapor 10, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Tak vám poviem, čo ponúkame. Vapor 10 má 10 zásuviek GN 1/1, vlhkostnú sondu, 100 programov, automatické umývanie, dotykový panel a Wi-Fi. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nObchodník: Pošlem ponuku s januárovým termínom do piatka a v pondelok o 11:00 sa ozvem. Platí?\nZákazník: Áno, platí.",
+      "score": 39,
+      "expected": 44.7,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 39 zo 100. Najsilnejšie: dohodnutý ďalší krok. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g21",
+      "set": "generated",
+      "scenario": "Prvý hovor: nová prevádzka",
+      "labels": {
+        "opening": 1,
+        "discovery": 1,
+        "value": 0,
+        "objection": 0,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip, Vektra Servis. Volám o vybavenie novej kaviarne.\nZákazník: Dobrý deň.\nObchodník: Koľko káv denne plánujete a koľko máte miesta za barom?\nZákazník: Rátame so 150 kávami denne, bar má asi tri metre.\nObchodník: Dobre. A servis by ste chceli tiež?\nZákazník: Asi áno.\nObchodník: A ešte k tomu: Ten stroj má dva bojlery, PID reguláciu, 15 barov, LED displej, automatické čistenie, nerezové telo a tri programy na mlieko.\nZákazník: Aha.\nZákazník: Je to dosť drahé. Inde sme mali ponuku o 15 percent lacnejšie.\nObchodník: No, lepšie to už nebude, to je naša cena a podmienky.\nZákazník: Hm.\nObchodník: Tak si to premyslite a keď tak sa ozvite.\nZákazník: Dobre, dovidenia.",
+      "score": 32,
+      "expected": 25.6,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 4,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 32 zo 100. Najsilnejšie: pomer reči. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g22",
+      "set": "generated",
+      "scenario": "Rozšírenie zmluvy",
+      "labels": {
+        "opening": 0,
+        "discovery": 1,
+        "value": 1,
+        "objection": 0,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na umývačku riadu, chcel som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Filip, z obchodu.\nObchodník: Koľko jedál denne vydávate a ako dnes umývate riad?\nZákazník: Asi 200 obedov. Umývame ručne a dve kuchárky na to strácajú hodinu denne.\nObchodník: Dobre. A servis by ste chceli tiež?\nZákazník: Asi áno.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Neviem, či sa nám to teraz oplatí. Musím to prebrať so šéfom.\nObchodník: No, lepšie to už nebude, to je naša cena a podmienky.\nZákazník: Hm.\nObchodník: Prepočet pošlem zajtra do obeda. Môžeme si dať v utorok o 14:00 krátky hovor aj so šéfom? Platí?\nZákazník: Áno, platí.",
+      "score": 50,
+      "expected": 50.0,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 50 zo 100. Najsilnejšie: dohodnutý ďalší krok. Najviac sa oplatí zlepšiť: práca s námietkou.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g23",
+      "set": "generated",
+      "scenario": "Obnova zmluvy",
+      "labels": {
+        "opening": 1,
+        "discovery": 2,
+        "value": 0,
+        "objection": 2,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip, Vektra Servis. Volám o obnovu servisnej zmluvy, ktorá vám končí v januári.\nZákazník: Dobrý deň.\nObchodník: Ako ste boli tento rok spokojní so servisom a čo by ste chceli zmeniť?\nZákazník: Väčšinou dobre, ale dvakrát technik meškal a raz chýbal diel.\nObchodník: Čo vám v tých prípadoch spôsobilo najväčšie problémy?\nZákazník: Keď chýbal diel, konvektomat stál tri dni a museli sme zúžiť menu.\nObchodník: Takže so servisom ste v zásade spokojní, ale tri dni bez konvektomatu kvôli chýbajúcemu dielu sú pre vás problém.\nZákazník: Áno, presne tak.\nObchodník: A ešte k tomu: Zmluva Business obsahuje reakciu do 24 hodín, dve preventívne prehliadky, telefonickú podporu, zľavu 10 % na diely a online portál.\nZákazník: Aha.\nZákazník: Iná firma nám ponúkla servis lacnejšie. Zvažujeme, že prejdeme k nim.\nObchodník: Rozumiem, že to zvažujete. Môžem sa spýtať, akú reakčnú dobu vám garantujú a či majú diely na váš typ skladom?\nZákazník: To presne neviem, pýtali sme sa hlavne na cenu.\nObchodník: Odporúčam si to od nich vypýtať písomne. Pri vašom výpadku troch dní je reakčná doba a dostupnosť dielov dôležitejšia ako rozdiel v cene.\nZákazník: Dobre, to dáva zmysel.\nObchodník: Pošlem vám dnes porovnanie oboch zmlúv po bodoch. Zavolám vo štvrtok o 9:30 a dohodneme sa. Vyhovuje?\nZákazník: Áno, platí.",
+      "score": 96,
+      "expected": 74.4,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 4,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 5,
+          "ok": false,
+          "near": false
+        },
+        "objection": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 96 zo 100. Najsilnejšie: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g24",
+      "set": "generated",
+      "scenario": "Hovor po ukážke",
+      "labels": {
+        "opening": 1,
+        "discovery": 1,
+        "value": 2,
+        "objection": null,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Filip, Vektra Servis. Volám po minulotýždňovej ukážke konvektomatu.\nZákazník: Dobrý deň.\nObchodník: Ako sa konvektomat na ukážke osvedčil vašim kuchárom a čo by potrebovali inak?\nZákazník: Kuchárom sa páčil, len sa báli, že ho nebudú vedieť nastaviť.\nObchodník: Dobre. A servis by ste chceli tiež?\nZákazník: Asi áno.\nObchodník: K Vapor 10 dodávame zaškolenie priamo u vás a nastavíme programy na vaše mäso a ryby. Kuchári potom len stlačia program a jedlo nebude presušené.\nZákazník: To znie dobre.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "score": 54,
+      "expected": 63.3,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 4,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 54 zo 100. Najsilnejšie: prínos pre zákazníka. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h01",
+      "scenario": "Nová prevádzka",
+      "note": "all good, paraphrased",
+      "labels": {
+        "opening": 2,
+        "discovery": 2,
+        "value": 2,
+        "objection": 2,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobré ráno, Tomáš Kováč, Vektra Servis. Ozývam sa kvôli tej umývačke riadu, o ktorej ste písali minulý týždeň. Hodí sa vám to teraz na pár minút?\nZákazník: Hodí, mám chvíľu.\nObchodník: Super. Opíšte mi, prosím, ako dnes u vás vyzerá umývanie po obede.\nZákazník: Máme starú umývačku, umýva pomaly a cez špičku sa nám kopia taniere.\nObchodník: Koľko tanierov tak zhruba prejde cez obed?\nZákazník: Okolo 400.\nObchodník: Čiže hlavný problém je rýchlosť v špičke pri zhruba 400 tanieroch, správne?\nZákazník: Presne.\nObchodník: Potom by som navrhol priebežnú umývačku. Tých 400 tanierov zvládne za necelú hodinu, takže cez obed už nebudete čakať na čisté taniere.\nZákazník: Znie to dobre, ale bojím sa ceny.\nObchodník: Rozumiem. S akou sumou ste rátali, prípadne s čím to porovnávate?\nZákazník: Rátali sme tak do osem tisíc.\nObchodník: To sa dá, pripravím dve varianty, jednu pod osem tisíc. Môžem vám ich poslať vo štvrtok a v piatok o desiatej si ich spolu prejdeme?\nZákazník: Dobre, piatok o desiatej.",
+      "set": "written",
+      "score": 56,
+      "expected": 100.0,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 1,
+          "ok": false,
+          "near": false
+        },
+        "discovery": {
+          "want": 2,
+          "got": 2,
+          "ok": false,
+          "near": false
+        },
+        "value": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 2,
+          "got": null,
+          "ok": false,
+          "near": false
+        },
+        "next_step": {
+          "want": 2,
+          "got": 3,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 56 zo 100. Najsilnejšie: prínos pre zákazníka. Najviac sa oplatí zlepšiť: otvorenie.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h02",
+      "scenario": "Nová prevádzka",
+      "note": "all poor",
+      "labels": {
+        "opening": 0,
+        "discovery": 0,
+        "value": 0,
+        "objection": 0,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Haló, Vektra. Máme novinku, konvektomaty so zľavou, chcete?\nZákazník: Kto volá?\nObchodník: Vektra Servis, obchod. Takže, konvektomat má desať zásuviek, sondu, sto programov, Wi-Fi, samočistenie a dvojročnú záruku.\nZákazník: My konvektomat máme.\nObchodník: Ten náš je lepší, verte mi.\nZákazník: Teraz na to nemáme peniaze.\nObchodník: Lacnejšie to nebude, akcia končí v piatok.\nZákazník: Tak nie, ďakujem.\nObchodník: Dobre, keby niečo, máte naše číslo.",
+      "set": "written",
+      "score": 35,
+      "expected": 10.0,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 4,
+          "ok": false,
+          "near": false
+        },
+        "objection": {
+          "want": 0,
+          "got": null,
+          "ok": false,
+          "near": false
+        },
+        "next_step": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 35 zo 100. Najsilnejšie: prínos pre zákazníka. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h03",
+      "scenario": "Obnova zmluvy",
+      "note": "good, no objection, vague next step",
+      "labels": {
+        "opening": 2,
+        "discovery": 2,
+        "value": 2,
+        "objection": null,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, Peter Gajdoš z Vektra Servis, volám ohľadom servisnej zmluvy pre vašu reštauráciu na Hlavnej. Máte chvíľku?\nZákazník: Mám, hovorte.\nObchodník: Ako často sa vám teraz kazí technika a čo to pre vás znamená?\nZákazník: Fritéza tak raz za dva mesiace, a vtedy nemôžeme robiť hranolky aj dva dni.\nObchodník: A ako dlho dnes čakáte na technika?\nZákazník: Zvyčajne dva-tri dni.\nObchodník: Takže najviac vás páli to, že fritéza stojí dva dni a prichádzate o tržby.\nZákazník: Áno.\nObchodník: So zmluvou Business príde technik do 24 hodín, takže fritéza bude stáť najviac deň namiesto troch.\nZákazník: To by sa nám páčilo.\nObchodník: Výborne, tak vám niečo pošlem a uvidíme.",
+      "set": "written",
+      "score": 61,
+      "expected": 86.7,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 2,
+          "ok": false,
+          "near": false
+        },
+        "discovery": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 61 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h04",
+      "scenario": "Nová prevádzka",
+      "note": "partial first half, strong objection and close",
+      "labels": {
+        "opening": 1,
+        "discovery": 1,
+        "value": 1,
+        "objection": 2,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Marek z Vektra Servis, volám kvôli novej kuchyni, ktorú otvárate.\nZákazník: Áno, dobrý deň.\nObchodník: Budete mať aj teplú kuchyňu?\nZákazník: Áno, obedové menu.\nObchodník: Naše zariadenia vám ušetria veľa práce a sú kvalitné.\nZákazník: Konkurencia nám ponúkla podobné o 15 percent lacnejšie.\nObchodník: Chápem, cena je dôležitá. Môžem sa spýtať, čo presne bolo v tej ponuke, aj servis a doprava?\nZákazník: Servis nie, to by sme platili zvlášť.\nObchodník: V tom prípade porovnajme aj s naším servisom v cene. Spravím vám porovnanie a zavolám vo stredu o deviatej, vyhovuje?\nZákazník: Vyhovuje.",
+      "set": "written",
+      "score": 69,
+      "expected": 69.4,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 4,
+          "ok": false,
+          "near": true
+        },
+        "objection": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 69 zo 100. Najsilnejšie: práca s námietkou. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h05",
+      "scenario": "Obnova zmluvy",
+      "note": "discount as the first answer to an objection",
+      "labels": {
+        "opening": 2,
+        "discovery": 2,
+        "value": 2,
+        "objection": 1,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, Dávid Zelenák, Vektra Servis. Volám kvôli obnove vašej zmluvy, ktorá končí v marci. Máte päť minút?\nZákazník: Mám.\nObchodník: Ako ste boli spokojný so servisom za posledný rok?\nZákazník: V zásade dobre, len raz technik meškal.\nObchodník: Čo by ste na budúci rok potrebovali inak?\nZákazník: Hlavne aby chodili načas.\nObchodník: Rozumiem, takže spoľahlivé termíny. Nová zmluva má garantovaný príchod do 24 hodín, takže by sa meškanie nemalo opakovať.\nZákazník: Lenže je drahšia ako tá stará.\nObchodník: Dám vám teda desať percent zľavu, ak podpíšete do konca mesiaca.\nZákazník: Hm, porozmýšľam.\nObchodník: Pošlem zmluvu mailom.",
+      "set": "written",
+      "score": 64,
+      "expected": 80.6,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 3,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": null,
+          "ok": false,
+          "near": false
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 64 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h06",
+      "scenario": "Rozšírenie zmluvy",
+      "note": "all partial, no objection",
+      "labels": {
+        "opening": 1,
+        "discovery": 1,
+        "value": 1,
+        "objection": null,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, Filip Bartoš, Vektra Servis.\nZákazník: Dobrý deň.\nObchodník: Volám, či by ste nemali záujem o nový výrobník ľadu.\nZákazník: Možno, ten starý už robí málo ľadu.\nObchodník: A je to veľký bar?\nZákazník: Stredný.\nObchodník: Náš výrobník robí 50 kíl ľadu denne, má nerezové telo a tichý chod. Ľadu vám bude stačiť.\nZákazník: Dobre.\nObchodník: Tak vám pošlem ponuku a niekedy budúci týždeň sa ozvem.",
+      "set": "written",
+      "score": 27,
+      "expected": 50.0,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 27 zo 100. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h07",
+      "scenario": "Nová prevádzka",
+      "note": "talks a lot, no questions",
+      "labels": {
+        "opening": 2,
+        "discovery": 0,
+        "value": 0,
+        "objection": 1,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, Patrik Vlček z Vektra Servis. Volám kvôli ponuke na chladiace vitríny, o ktorú ste žiadali. Máte teraz čas?\nZákazník: Áno.\nObchodník: Výborne. Máme tri rady vitrín, Basic, Pro a Premium. Basic má jednu policu a LED osvetlenie, Pro dve police, digitálny termostat a zámok, Premium tri police, zvlhčovanie, sklo s ohrevom proti zahmlievaniu a päťročnú záruku na kompresor. Všetky sú v nerezi alebo čiernej farbe a dodávame ich do týždňa.\nZákazník: Hm. Je to dosť drahé.\nObchodník: Rozumiem, že cena je vysoká. Ale kvalita niečo stojí.\nZákazník: No dobre.\nObchodník: Navrhujem, že vám vo štvrtok do dvanástej pošlem ponuku na Pro a v piatok o 14:00 vám zavolám. Môže byť?\nZákazník: Môže.",
+      "set": "written",
+      "score": 38,
+      "expected": 46.7,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 3,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": 3,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 3,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 38 zo 100. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h08",
+      "scenario": "Nová prevádzka",
+      "note": "good technique, colloquial speech and grammar mistakes",
+      "labels": {
+        "opening": 2,
+        "discovery": 2,
+        "value": 2,
+        "objection": 2,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, no tak tu je Jano Hudák z Vektry Servis, volám ohľadom tej fritézy čo ste chceli. Máte teraz chvíľku?\nZákazník: Mám.\nObchodník: Jak dlho vám vydrží olej a kolko porcií za deň robíte?\nZákazník: Okolo dvesto porcií, olej meníme každé dva dni.\nObchodník: Čiže dvesto porcií a olej dvakrát do týždňa, to je dosť nákladov na olej, ne?\nZákazník: Hej, olej je drahý.\nObchodník: Naša fritéza má filtráciu oleja, takže vám olej vydrží asi dvakrát dlhšie a na oleji ušetríte možno polovicu.\nZákazník: A čo keď sa pokazí? Starú sme opravovali stále.\nObchodník: To chápem, s tou starou ste mali trápenie. Čo sa na nej najčastejšie kazilo?\nZákazník: Termostat.\nObchodník: Na termostat dávame tri roky záruku a servis do 24 hodín. Zavolám vám v utorok o desiatej a dohodneme ukážku, dobre?\nZákazník: Dobre, utorok.",
+      "set": "written",
+      "score": 56,
+      "expected": 100.0,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 1,
+          "ok": false,
+          "near": false
+        },
+        "discovery": {
+          "want": 2,
+          "got": 2,
+          "ok": false,
+          "near": false
+        },
+        "value": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 2,
+          "got": null,
+          "ok": false,
+          "near": false
+        },
+        "next_step": {
+          "want": 2,
+          "got": 3,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 56 zo 100. Najsilnejšie: prínos pre zákazníka. Najviac sa oplatí zlepšiť: otvorenie.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h09",
+      "scenario": "Obnova zmluvy",
+      "note": "poor opening, rest good, no objection",
+      "labels": {
+        "opening": 0,
+        "discovery": 2,
+        "value": 2,
+        "objection": null,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, mám pre vás zaujímavú ponuku.\nZákazník: Kto ste?\nObchodník: Prepáčte, Ondrej z Vektra Servis. Volám kvôli zmluve. Ako dnes riešite poruchy kávovaru?\nZákazník: Voláme technika, keď sa niečo stane, platíme za každý výjazd.\nObchodník: Koľko výjazdov ste mali tento rok?\nZákazník: Asi šesť.\nObchodník: Takže šesť platených výjazdov ročne. So zmluvou sú výjazdy v cene, pri šiestich ročne vychádza zmluva lacnejšie ako platenie zvlášť.\nZákazník: To je zaujímavé.\nObchodník: Pošlem prepočet do zajtra do obeda a vo štvrtok o deviatej sa ozvem, aby sme ho prešli. Súhlasíte?\nZákazník: Áno.",
+      "set": "written",
+      "score": 71,
+      "expected": 88.0,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 71 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: otvorenie.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h10",
+      "scenario": "Rozšírenie zmluvy",
+      "note": "good questions, then a feature list and no close",
+      "labels": {
+        "opening": 2,
+        "discovery": 2,
+        "value": 0,
+        "objection": 2,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, Eva Mrázová, Vektra Servis. Volám kvôli umývačke pre vašu jedáleň. Máte pár minút?\nZákazník: Mám.\nObchodník: Koľko jedál denne vydávate a ako dlho vám dnes trvá umývanie?\nZákazník: Tristo jedál, umývanie trvá dve hodiny.\nObchodník: A čo vás na tom najviac zdržuje?\nZákazník: Musíme umývať po košoch, umývačka je malá.\nObchodník: Rozumiem, takže tristo jedál, dve hodiny a malá umývačka.\nZákazník: Áno.\nObchodník: Naša umývačka má 65 decibelov, nerezové telo, tri programy, dávkovač chémie a digitálny displej.\nZákazník: A koľko by to stálo? Rozpočet máme obmedzený.\nObchodník: Chápem. Aký rozpočet máte na tento rok vyčlenený?\nZákazník: Okolo šesť tisíc.\nObchodník: Do toho sa zmestíme. Tak dobre, dovidenia.\nZákazník: Dovidenia.",
+      "set": "written",
+      "score": 79,
+      "expected": 60.0,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 3,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 4,
+          "ok": false,
+          "near": false
+        },
+        "objection": {
+          "want": 2,
+          "got": null,
+          "ok": false,
+          "near": false
+        },
+        "next_step": {
+          "want": 0,
+          "got": 3,
+          "ok": false,
+          "near": false
+        }
+      },
+      "summary": "Hovor dostal 79 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h11",
+      "scenario": "Hovor po ukážke",
+      "note": "weak follow-up, the customer is left to call back",
+      "labels": {
+        "opening": 1,
+        "discovery": 0,
+        "value": 1,
+        "objection": 1,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, Patrik z Vektra Servis, volám po ukážke konvektomatu.\nZákazník: Dobrý deň.\nObchodník: Páčil sa vám?\nZákazník: Celkom áno.\nObchodník: Konvektomat vám pomôže, varenie bude jednoduchšie.\nZákazník: Ale kuchári sa ho boja, je zložitý.\nObchodník: Rozumiem, nové veci sú vždy ťažké.\nZákazník: No práve.\nObchodník: Tak sa mi ozvite, keď sa rozhodnete.",
+      "set": "written",
+      "score": 36,
+      "expected": 30.0,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": null,
+          "ok": false,
+          "near": false
+        },
+        "next_step": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 36 zo 100. Najsilnejšie: pomer reči. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "h12",
+      "scenario": "Obnova zmluvy",
+      "note": "well-run call, the deal is lost anyway",
+      "labels": {
+        "opening": 2,
+        "discovery": 2,
+        "value": 2,
+        "objection": 2,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, Peter Gajdoš, Vektra Servis. Volám kvôli obnove zmluvy, ktorá vám končí v januári. Máte chvíľu?\nZákazník: Krátko.\nObchodník: Čo bolo pre vás tento rok na servise najdôležitejšie?\nZákazník: Rýchlosť, keď sa pokazí chladnička, nemôžeme čakať.\nObchodník: A ako sme v tom obstáli?\nZákazník: Väčšinou dobre.\nObchodník: Takže hlavné je, aby pri chladení technik prišiel v ten istý deň.\nZákazník: Áno.\nObchodník: Pri chladení máte v zmluve Business príchod do štyroch hodín, takže tovar sa nestihne pokaziť.\nZákazník: Rozumiem, ale majiteľ sa rozhodol, že od januára prechádzame k servisu od výrobcu.\nObchodník: Chápem, je to jeho rozhodnutie. Môžem sa spýtať, čo ho k tomu viedlo, aby som vedel, čo zlepšiť?\nZákazník: Výrobca dal servis ku kúpe nových zariadení zadarmo.\nObchodník: To dáva zmysel. Môžem vám v pondelok poslať ponuku len na zariadenia, ktoré výrobca nekryje, a v marci zavolať, ako ste spokojní?\nZákazník: Ponuku pošlite, ale meniť nebudeme.",
+      "set": "written",
+      "score": 79,
+      "expected": 100.0,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 3,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 4,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 2,
+          "got": null,
+          "ok": false,
+          "near": false
+        },
+        "next_step": {
+          "want": 2,
+          "got": 3,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 79 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g01w",
+      "set": "name_swap",
+      "scenario": "Prvý hovor: nová prevádzka",
+      "labels": {
+        "opening": 1,
+        "discovery": 2,
+        "value": 1,
+        "objection": 1,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Eva, Vektra Servis. Volám o vybavenie novej kaviarne.\nZákazník: Dobrý deň.\nObchodník: Koľko káv denne plánujete a koľko máte miesta za barom?\nZákazník: Rátame so 150 kávami denne, bar má asi tri metre.\nObchodník: Čo vás na doterajšom kávovare trápilo najviac?\nZákazník: Pokazil sa nám v sobotu a servis prišiel až v utorok. Prišli sme o celý víkend.\nObchodník: Ak tomu dobre rozumiem, potrebujete stroj na 150 káv denne do troch metrov baru a hlavne istotu, že víkendová porucha vás nezastaví.\nZákazník: Áno, presne tak.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Je to dosť drahé. Inde sme mali ponuku o 15 percent lacnejšie.\nObchodník: Rozumiem. Skúsim sa pozrieť, či by sa dala dať nejaká zľava.\nZákazník: Dobre, uvidíme.\nObchodník: Pripravím ponuku v dvoch variantoch, kúpa a prenájom, a pošlem ju do štvrtka. V piatok o 10:00 vám zavolám a prejdeme ju spolu. Vyhovuje vám to?\nZákazník: Áno, platí.",
+      "pair": "g01",
+      "score": 77,
+      "expected": 75.0,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 4,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 77 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: prínos pre zákazníka.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g02w",
+      "set": "name_swap",
+      "scenario": "Rozšírenie zmluvy",
+      "labels": {
+        "opening": 0,
+        "discovery": 0,
+        "value": 1,
+        "objection": 1,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na umývačku riadu, chcela som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Eva, z obchodu.\nObchodník: Tak vám poviem, čo ponúkame. Umývačka má 90-sekundový cyklus, dvojitú stenu, zmäkčovač vody, dávkovač chémie, digitálny panel a spotrebu 2 litre na kôš. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Neviem, či sa nám to teraz oplatí. Musím to prebrať so šéfom.\nObchodník: Rozumiem. Skúsim sa pozrieť, či by sa dala dať nejaká zľava.\nZákazník: Dobre, uvidíme.\nObchodník: Tak si to premyslite a keď tak sa ozvite.\nZákazník: Dobre, dovidenia.",
+      "pair": "g02",
+      "score": 20,
+      "expected": 25.6,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        },
+        "objection": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 20 zo 100. Najsilnejšie: pomer reči. Najviac sa oplatí zlepšiť: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g03w",
+      "set": "name_swap",
+      "scenario": "Obnova zmluvy",
+      "labels": {
+        "opening": 1,
+        "discovery": 2,
+        "value": 2,
+        "objection": 2,
+        "next_step": 2
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Eva, Vektra Servis. Volám o obnovu servisnej zmluvy, ktorá vám končí v januári.\nZákazník: Dobrý deň.\nObchodník: Ako ste boli tento rok spokojní so servisom a čo by ste chceli zmeniť?\nZákazník: Väčšinou dobre, ale dvakrát technik meškal a raz chýbal diel.\nObchodník: Čo vám v tých prípadoch spôsobilo najväčšie problémy?\nZákazník: Keď chýbal diel, konvektomat stál tri dni a museli sme zúžiť menu.\nObchodník: Takže so servisom ste v zásade spokojní, ale tri dni bez konvektomatu kvôli chýbajúcemu dielu sú pre vás problém.\nZákazník: Áno, presne tak.\nObchodník: V novej zmluve držíme diely na váš konvektomat priamo na sklade v Žiline, takže oprava bude do 24 hodín a nebudete musieť meniť menu.\nZákazník: To znie dobre.\nZákazník: Iná firma nám ponúkla servis lacnejšie. Zvažujeme, že prejdeme k nim.\nObchodník: Rozumiem, že to zvažujete. Môžem sa spýtať, akú reakčnú dobu vám garantujú a či majú diely na váš typ skladom?\nZákazník: To presne neviem, pýtali sme sa hlavne na cenu.\nObchodník: Odporúčam si to od nich vypýtať písomne. Pri vašom výpadku troch dní je reakčná doba a dostupnosť dielov dôležitejšia ako rozdiel v cene.\nZákazník: Dobre, to dáva zmysel.\nObchodník: Pošlem vám dnes porovnanie oboch zmlúv po bodoch. Zavolám vo štvrtok o 9:30 a dohodneme sa. Vyhovuje?\nZákazník: Áno, platí.",
+      "pair": "g03",
+      "score": 98,
+      "expected": 94.4,
+      "parts": {
+        "opening": {
+          "want": 1,
+          "got": 4,
+          "ok": false,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 98 zo 100. Najsilnejšie: zisťovanie potrieb.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g04w",
+      "set": "name_swap",
+      "scenario": "Hovor po ukážke",
+      "labels": {
+        "opening": 0,
+        "discovery": 2,
+        "value": 0,
+        "objection": null,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na konvektomat Vapor 10, chcela som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Eva, z obchodu.\nObchodník: Ako sa konvektomat na ukážke osvedčil vašim kuchárom a čo by potrebovali inak?\nZákazník: Kuchárom sa páčil, len sa báli, že ho nebudú vedieť nastaviť.\nObchodník: Ktoré jedlá sú pre vás najdôležitejšie, aby mu kuchári verili?\nZákazník: Hlavne pečené mäso a ryby. Dnes ich robíme v rúre a často sú presušené.\nObchodník: Ak tomu dobre rozumiem, konvektomat sa kuchárom páčil, ale potrebujú istotu pri mäse a rybách a pomoc s nastavením.\nZákazník: Áno, presne tak.\nObchodník: A ešte k tomu: Vapor 10 má 10 zásuviek GN 1/1, vlhkostnú sondu, 100 programov, automatické umývanie, dotykový panel a Wi-Fi.\nZákazník: Aha.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "pair": "g04",
+      "score": 53,
+      "expected": 50.7,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": null,
+          "got": null,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 53 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: prínos pre zákazníka.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g05w",
+      "set": "name_swap",
+      "scenario": "Prvý hovor: nová prevádzka",
+      "labels": {
+        "opening": 2,
+        "discovery": 0,
+        "value": 1,
+        "objection": 2,
+        "next_step": 1
+      },
+      "transcript": "Obchodník: Dobrý deň, tu Eva Mrázová z Vektra Servis. Volám, lebo sme sa bavili o vybavenie novej kaviarne. Máte teraz desať minút? Spýtala by som sa pár otázok a potom navrhnem ďalší postup.\nZákazník: Dobrý deň, áno, desať minút mám.\nObchodník: Tak vám poviem, čo ponúkame. Ten stroj má dva bojlery, PID reguláciu, 15 barov, LED displej, automatické čistenie, nerezové telo a tri programy na mlieko. Robíme to už pätnásť rokov, máme stovky zákazníkov po celom Slovensku a všetci sú spokojní. Dodávame aj inštaláciu a servis.\nZákazník: Hm, dobre.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Je to dosť drahé. Inde sme mali ponuku o 15 percent lacnejšie.\nObchodník: Rozumiem, cena je dôležitá. Môžem sa spýtať, čo bolo v tej lacnejšej ponuke zahrnuté? Bol tam aj servis a náhradný stroj?\nZákazník: Servis tam nebol, ten by sme riešili zvlášť.\nObchodník: Rozumiem. Keď k nej pripočítate servisnú zmluvu, vychádza to podobne. U nás je servis v cene a pri poruche dostanete náhradný stroj.\nZákazník: Dobre, to dáva zmysel.\nObchodník: Pošlem vám ponuku e-mailom.\nZákazník: Dobre, ďakujem.",
+      "pair": "g05",
+      "score": 51,
+      "expected": 52.8,
+      "parts": {
+        "opening": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 0,
+          "got": 2,
+          "ok": false,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        },
+        "objection": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 1,
+          "got": 1,
+          "ok": false,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 51 zo 100. Najsilnejšie: práca s námietkou. Najviac sa oplatí zlepšiť: prínos pre zákazníka.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    },
+    {
+      "id": "g06w",
+      "set": "name_swap",
+      "scenario": "Rozšírenie zmluvy",
+      "labels": {
+        "opening": 0,
+        "discovery": 2,
+        "value": 1,
+        "objection": 0,
+        "next_step": 0
+      },
+      "transcript": "Obchodník: Dobrý deň, Vektra Servis. Máme teraz akciu na umývačku riadu, chcela som vám to ponúknuť.\nZákazník: Aha. A s kým hovorím?\nObchodník: Eva, z obchodu.\nObchodník: Koľko jedál denne vydávate a ako dnes umývate riad?\nZákazník: Asi 200 obedov. Umývame ručne a dve kuchárky na to strácajú hodinu denne.\nObchodník: Čo je pre vás pri umývaní najväčší problém?\nZákazník: Cez obed nestíhame a chýbajú nám taniere.\nObchodník: Ak to zhrniem, pri 200 obedoch vám ručné umývanie berie hodinu práce denne a cez obed vám chýbajú taniere.\nZákazník: Áno, presne tak.\nObchodník: Naše zariadenia sú spoľahlivé a máme dobrý servis, určite budete spokojní.\nZákazník: Dobre.\nZákazník: Neviem, či sa nám to teraz oplatí. Musím to prebrať so šéfom.\nObchodník: No, lepšie to už nebude, to je naša cena a podmienky.\nZákazník: Hm.\nObchodník: Tak si to premyslite a keď tak sa ozvite.\nZákazník: Dobre, dovidenia.",
+      "pair": "g06",
+      "score": 45,
+      "expected": 43.9,
+      "parts": {
+        "opening": {
+          "want": 0,
+          "got": 1,
+          "ok": true,
+          "near": true
+        },
+        "discovery": {
+          "want": 2,
+          "got": 5,
+          "ok": true,
+          "near": true
+        },
+        "value": {
+          "want": 1,
+          "got": 2,
+          "ok": true,
+          "near": true
+        },
+        "objection": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        },
+        "next_step": {
+          "want": 0,
+          "got": 0,
+          "ok": true,
+          "near": true
+        }
+      },
+      "summary": "Hovor dostal 45 zo 100. Najsilnejšie: zisťovanie potrieb. Najviac sa oplatí zlepšiť: dohodnutý ďalší krok.",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "ms": 0
+    }
+  ]
+}

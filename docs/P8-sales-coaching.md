@@ -40,7 +40,27 @@
 | Rules | default, the demo data, and any Claude error | Text checks a person can read: open questions before the offer, a summary sentence, benefit phrases tied to the customer, empathy plus a question after an objection, a day or time in the last sentence, the rep's share of words. |
 | Claude | `CRM_AI_ENABLED=1` and an API key | `claude-opus-5-5`, `effort: medium`, structured output validated by Pydantic, the rubric and fairness rules in the system prompt, server-side fallback on refusals. |
 
-The rules are deliberately simple. They work on the generated transcripts and give the same result every time, but real calls need the model: people raise objections in ways no keyword list covers. A labelled eval for the Claude reviewer, like the triage eval in P7, is the next step and needs a paid run.
+The rules are deliberately simple. They work on the generated transcripts and give the same result every time, but real calls need the model: people raise objections in ways no keyword list covers. The measured comparison is below.
+
+## Eval
+
+[backend/evals/run_coaching_eval.py](../backend/evals/run_coaching_eval.py) scores each part of a call against a label: good must get 4-5, partial 2-3, poor 0-1, and "no objection" must stay unjudged. Two sets: 24 generated calls (the level of every part is known from the generator) and 12 calls written for the eval in other words ([coaching_cases.jsonl](../backend/evals/coaching_cases.jsonl): colloquial speech with grammar mistakes, a discount as the first answer, a lost deal after a well-run call). The paid run (2026-12-12, `claude-opus-5-5`, effort medium) stopped after 34 of 42 calls because the API key reached its monthly spending limit: 10 of the 12 written calls ran, the name-swap pairs did not.
+
+| On the same 10 written calls | Rules | Claude |
+|---|---|---|
+| Part score in the labelled band | 50 % | 76 % |
+| Within one point of the band | 74 % | 100 % |
+| Rank correlation of the call score with the labels (Spearman) | 0.37 | 0.95 |
+| Good call in colloquial Slovak with grammar mistakes (h08, labels say ~100) | 56 | 78 |
+| Good call in other words than the rules know (h01) | 56 | 93 |
+
+On the 24 generated calls the rules are better in band (78 % vs 66 %), as expected: they were written for those phrasings. Claude is stricter on the "partial" versions (a vague "I'll send you an offer" gets 1, the label says 2-3) and left only 2 of 6 calls without an objection unjudged. All four misses are the same follow-up scenario, where the customer says the cooks were afraid they could not set the oven up: that is a fair reading of a hidden objection, so the label is the weak part there, not the model. The rank correlation is the same (0.89 rules, 0.87 Claude). Cost: $1.40 for 34 calls, about $0.04 a call, median 17 s. Caveats: the written calls and their labels are by Claude, the family that is scored, and 10 calls is a small sample; the name-swap fairness test still has to run (the rules give the same score by construction).
+
+```bash
+uv run python evals/run_coaching_eval.py                        # rules, free
+uv run python evals/run_coaching_eval.py --engine claude        # estimate only (~$1.90 for 42 calls)
+uv run python evals/run_coaching_eval.py --engine claude --yes  # paid run, needs ANTHROPIC_API_KEY
+```
 
 ## Demo data
 
@@ -54,8 +74,9 @@ Each of the five sales people has a skill profile: balanced, good at questions b
 | `backend/src/crm/coaching_data.py` | situations, skill profiles, transcript builder |
 | `backend/src/crm/api/coaching.py` | reps, profile, review detail, simulate a call, feedback ticket, coaching task |
 | `backend/tests/test_coaching.py` | 13 tests |
+| `backend/evals/run_coaching_eval.py`, `coaching_cases.jsonl` | eval: rules vs Claude on labelled calls |
 | `frontend/src/pages/Coaching.tsx` | overview, profile, review |
 
 ## Not in the prototype
 
-Speech-to-text from a real recording, a real phone line, calibration of the rubric with a sales manager on real calls, and a measured eval of the Claude reviewer.
+Speech-to-text from a real recording, a real phone line, calibration of the rubric with a sales manager on real calls, the name-swap fairness pairs of the eval (they did not run before the API limit) and a larger set of real, human-labelled calls.

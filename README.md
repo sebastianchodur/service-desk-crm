@@ -68,7 +68,7 @@ flowchart LR
 - **The review** rates opening, discovery, value for the customer, objection handling, the agreed next step and talk ratio, each 0 to 5 with a quote from the call. The call score (0 to 100) is the weighted average of the parts that could be judged: when the customer raised no objection, that part is "not judged" and its weight goes to the others.
 - **Fair by design:** the call is judged, not the outcome (a lost deal can be a well-run call); accent, dialect and grammar are not judged; everyone gets the same rubric; the rep's score blends call quality (70 %) with closed-deal results (30 %), and a rep with few closed deals has the win rate pulled toward the team average, so one lucky deal does not make a beginner the best.
 - **Who sees what:** the rep gets every review as a ticket and sees their own profile; the sales lead, managers and admins see all five profiles and a short note meant for coaching.
-- **Engines:** a transparent set of text rules (free, used for the demo data and as the fallback) or Claude (`claude-opus-5-5`, `effort: medium`, structured output) with `CRM_AI_ENABLED=1`. Transcripts are generated: five demo skill profiles (balanced, good at questions but weak at closing, talks too much, average, improving) build calls from good, partial and poor versions of each part. Speech-to-text from a real recording is not part of the prototype.
+- **Engines:** a transparent set of text rules (free, used for the demo data and as the fallback) or Claude (`claude-opus-5-5`, `effort: medium`, structured output) with `CRM_AI_ENABLED=1`. Transcripts are generated: five demo skill profiles (balanced, good at questions but weak at closing, talks too much, average, improving) build calls from good, partial and poor versions of each part. Speech-to-text from a real recording is not part of the prototype. Measured below: on calls written in other words Claude ranks calls like the labels (0.95) and the rules do not (0.37).
 
 ![Five sales people with their scores and the rubric](docs/screenshots/p8-coaching.png)
 
@@ -76,6 +76,26 @@ flowchart LR
 |---|---|
 | ![A rep's profile: score, parts of the call, reviewed calls](docs/screenshots/p8-rep-profile.png) | ![One reviewed call with quotes and the transcript](docs/screenshots/p8-review.png) |
 | ![The feedback ticket the rep receives](docs/screenshots/p8-feedback-ticket.png) | <img src="docs/screenshots/p8-mobile-profile.png" width="260" alt="Profile on a phone"> |
+
+### Call review eval
+
+[backend/evals/run_coaching_eval.py](backend/evals/run_coaching_eval.py) scores each part of a call against a label: good must get 4-5, partial 2-3, poor 0-1, and "no objection" must stay unjudged. Two sets: 24 generated calls (the level of every part is known from the generator) and 12 calls written for the eval in other words ([coaching_cases.jsonl](backend/evals/coaching_cases.jsonl): colloquial speech with grammar mistakes, a discount as the first answer, a lost deal after a well-run call). The paid run (2026-12-12, `claude-opus-5-5`, effort medium) stopped after 34 of 42 calls because the API key reached its monthly spending limit: 10 of the 12 written calls ran, the name-swap pairs did not.
+
+| On the same 10 written calls | Rules | Claude |
+|---|---|---|
+| Part score in the labelled band | 50 % | 76 % |
+| Within one point of the band | 74 % | 100 % |
+| Rank correlation of the call score with the labels (Spearman) | 0.37 | 0.95 |
+| Good call in colloquial Slovak with grammar mistakes (h08, labels say ~100) | 56 | 78 |
+| Good call in other words than the rules know (h01) | 56 | 93 |
+
+On the 24 generated calls the rules are better in band (78 % vs 66 %), as expected: they were written for those phrasings. Claude is stricter on the "partial" versions (a vague "I'll send you an offer" gets 1, the label says 2-3) and left only 2 of 6 calls without an objection unjudged. All four misses are the same follow-up scenario, where the customer says the cooks were afraid they could not set the oven up: that is a fair reading of a hidden objection, so the label is the weak part there, not the model. The rank correlation is the same (0.89 rules, 0.87 Claude). Cost: $1.40 for 34 calls, about $0.04 a call, median 17 s. Caveats: the written calls and their labels are by Claude, the family that is scored, and 10 calls is a small sample; the name-swap fairness test still has to run (the rules give the same score by construction).
+
+```bash
+uv run python evals/run_coaching_eval.py                        # rules, free
+uv run python evals/run_coaching_eval.py --engine claude        # estimate only (~$1.90 for 42 calls)
+uv run python evals/run_coaching_eval.py --engine claude --yes  # paid run, needs ANTHROPIC_API_KEY
+```
 
 ## Integrations: business hours, webhooks, n8n, real email, AI triage
 
@@ -113,7 +133,7 @@ flowchart LR
 
 ### Triage eval
 
-[backend/evals](backend/evals) holds 48 labelled emails, eight per department: 9 contain a routing keyword, 23 describe the problem without one, 13 are tricky (a keyword that points to the wrong department, two topics in one mail), 3 are in English. `run_triage_eval.py` scores department, category and priority, and prints the cost estimate before it spends anything.
+[backend/evals](backend/evals) holds 48 labelled emails, eight per department: 9 contain a routing keyword, 23 describe the problem without one, 13 are tricky (a keyword that points to the wrong department, two topics in one mail), 3 are in English. `run_triage_eval.py` scores department, category and priority, and prints the cost estimate before it spends anything. The P8 call reviewer has its own eval, see [Call review eval](#call-review-eval).
 
 | Engine | Department | Category | Priority exact | Priority within one step | Cost |
 |---|---|---|---|---|---|
