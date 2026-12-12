@@ -119,7 +119,7 @@ export type Meta = {
 }
 
 export type SlaClock = { due: string; state: string; remaining_min: number | null }
-export type Sla = { first_response: SlaClock; resolution: SlaClock; overall: string }
+export type Sla = { first_response: SlaClock; resolution: SlaClock; overall: string; calendar?: '24x7' | 'business'; clock_running?: boolean }
 
 export type TicketRow = {
   id: number

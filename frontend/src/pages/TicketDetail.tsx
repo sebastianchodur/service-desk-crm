@@ -302,7 +302,11 @@ function SlaPanel({ t }: { t: TD }) {
         {row('Vyriešenie', t.sla.resolution, t.resolved_at)}
       </div>
       <p className="mt-2 text-[13px] text-muted">
-        Zmluva {TIER[t.company?.tier ?? 'standard']}, priorita {PRIORITY[t.priority].toLowerCase()}. V stave „čaká na zákazníka“ sa čas vyriešenia zastaví.
+        Zmluva {TIER[t.company?.tier ?? 'standard']}, priorita {PRIORITY[t.priority].toLowerCase()}.{' '}
+        {t.sla.calendar === 'business'
+          ? `Čas beží v pracovných hodinách, mimo nich a cez sviatky stojí${t.sla.clock_running === false ? ' (teraz stojí)' : ''}.`
+          : 'Čas beží nonstop.'}{' '}
+        V stave „čaká na zákazníka“ sa čas vyriešenia zastaví.
       </p>
     </Panel>
   )

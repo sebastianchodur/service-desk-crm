@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { api, refreshAll, useData, type CompanyRef, type ContactRef, type Ref, type Template } from '../api'
 import { ago, dateTime } from '../format'
+import { PRIORITY } from '../labels'
 import { Button, Empty, Field, Input, Link, Loading, Modal, PageHeader, Select, Textarea, go, toast, useMeta } from '../ui'
 
 type Mail = {
@@ -22,8 +23,17 @@ type Mail = {
   ticket_id: number | null
   attachments: string[]
   created_at: string
+  transport?: string
+  transport_error?: string | null
 }
 type MailFull = Mail & { body: string; thread: (Mail & { body: string })[] }
+
+const TRANSPORT: Record<string, string> = {
+  queued: 'čaká na odoslanie',
+  smtp: 'odoslané cez SMTP',
+  smtp_failed: 'SMTP chyba',
+  mailpit: 'prijaté zo servera',
+}
 
 const FOLDERS: [string, string][] = [
   ['inbox', 'Prijaté'],
@@ -48,10 +58,15 @@ export function Inbox({ emailId }: { emailId: number | null }) {
   const now = new Date(meta.now)
 
   const simulate = async () => {
-    const r = await api<{ email_id: number; ticket_id: number | null; department: string; rule: string | null }>('/simulate/inbound-email', { method: 'POST' })
+    const r = await api<{ email_id: number | null; ticket_id: number | null; department?: string; rule?: string | null; via: string; to?: string }>('/simulate/inbound-email', { method: 'POST' })
+    if (r.via === 'smtp') {
+      toast(`Zákazník poslal e-mail cez SMTP na ${r.to}. CRM ho zo servera načíta do pár sekúnd.`)
+      setTimeout(refreshAll, 4000)
+      return
+    }
     toast(r.rule ? `Nový e-mail, pravidlo „${r.rule}“ ho poslalo do oddelenia ${r.department} a založilo tiket` : `Nový e-mail v schránke ${r.department}, bez pravidla`)
     refreshAll()
-    go(`/inbox/${r.email_id}`)
+    if (r.email_id) go(`/inbox/${r.email_id}`)
   }
 
   return (
@@ -137,15 +152,32 @@ export function Inbox({ emailId }: { emailId: number | null }) {
   )
 }
 
+type Suggestion = {
+  email_id: number
+  department_id: number
+  department_name: string
+  category: string
+  priority: string
+  reason: string
+  engine: 'rules' | 'claude'
+}
+
 function Reader({ id, onReply }: { id: number; onReply: (d: Draft) => void }) {
   const meta = useMeta()
   const { data: m } = useData<MailFull>(`/emails/${id}`)
+  const [sug, setSug] = useState<Suggestion | null>(null)
   if (!m || m.id !== id) return <Loading />
-  const toTicket = async () => {
-    const r = await api<{ ticket_id: number }>(`/emails/${id}/to-ticket`, { method: 'POST', body: {} })
+  const suggestion = sug?.email_id === id ? sug : null
+  const toTicket = async (s?: Suggestion) => {
+    const body = s ? { department_id: s.department_id, category: s.category, priority: s.priority } : {}
+    const r = await api<{ ticket_id: number }>(`/emails/${id}/to-ticket`, { method: 'POST', body })
     toast('Tiket vytvorený z e-mailu')
     refreshAll()
     go(`/tickets/${r.ticket_id}`)
+  }
+  const suggest = async () => {
+    const r = await api<Omit<Suggestion, 'email_id'>>(`/emails/${id}/triage`, { method: 'POST' })
+    setSug({ ...r, email_id: id })
   }
   const setFlag = async (body: Record<string, unknown>, msg: string) => {
     await api(`/emails/${id}`, { method: 'PATCH', body })
@@ -190,9 +222,14 @@ function Reader({ id, onReply }: { id: number; onReply: (d: Draft) => void }) {
             Odpovedať
           </Button>
           {!m.ticket_id && m.direction === 'in' && (
-            <Button small onClick={toTicket}>
-              Vytvoriť tiket
-            </Button>
+            <>
+              <Button small onClick={suggest}>
+                Navrhnúť zatriedenie
+              </Button>
+              <Button small onClick={() => toTicket()}>
+                Vytvoriť tiket
+              </Button>
+            </>
           )}
           <Button small kind="ghost" onClick={() => setFlag({ starred: !m.starred }, m.starred ? 'Hviezdička odobratá' : 'Označené hviezdičkou')}>
             {m.starred ? 'Bez hviezdičky' : 'Hviezdička'}
@@ -207,6 +244,21 @@ function Reader({ id, onReply }: { id: number; onReply: (d: Draft) => void }) {
           </Button>
         </div>
       </header>
+      {suggestion && !m.ticket_id && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-hover px-4 py-3 text-[14px]">
+          <p>
+            <b>
+              {suggestion.department_name}, {suggestion.category}, priorita {PRIORITY[suggestion.priority].toLowerCase()}
+            </b>
+            <span className="block text-[13px] text-muted">
+              {suggestion.engine === 'claude' ? 'Navrhol Claude' : 'Navrhli pravidlá bez AI'}: {suggestion.reason}
+            </span>
+          </p>
+          <Button small kind="primary" onClick={() => toTicket(suggestion)}>
+            Vytvoriť tiket podľa návrhu
+          </Button>
+        </div>
+      )}
       <ol className="divide-y divide-line">
         {m.thread.map((x) => (
           <li key={x.id} className={`px-4 py-3 ${x.direction === 'out' ? 'bg-hover' : ''}`}>
@@ -216,7 +268,10 @@ function Reader({ id, onReply }: { id: number; onReply: (d: Draft) => void }) {
                 <span className="text-muted"> pre {x.to}</span>
                 {x.cc && <span className="text-muted">, kópia {x.cc}</span>}
               </span>
-              <span className="text-muted">{dateTime(x.created_at)}</span>
+              <span className="text-muted">
+                {dateTime(x.created_at)}
+                {x.transport && TRANSPORT[x.transport] && <span className={x.transport === 'smtp_failed' ? 'text-alert' : ''} title={x.transport_error ?? undefined}>, {TRANSPORT[x.transport]}</span>}
+              </span>
             </div>
             <p className="whitespace-pre-line leading-relaxed">{x.body}</p>
             {x.attachments.length > 0 && <p className="mt-2 text-[13px] text-muted">Prílohy {x.attachments.join(', ')}</p>}

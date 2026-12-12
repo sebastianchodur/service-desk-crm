@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { api, refreshAll, useData, type Template } from '../api'
 import { duration } from '../format'
 import { PRIORITY, ROLE, TIER } from '../labels'
+import { Integrations } from './Integrations'
 import { Button, Field, Input, Loading, Modal, PageHeader, Panel, Select, Tabs, Textarea, go, toast, useMeta, useNames } from '../ui'
 
-type Tab = 'sla' | 'routing' | 'templates' | 'users' | 'departments' | 'data'
-type SlaRule = { id: number; tier: string; priority: string; first_response_min: number; resolution_min: number }
+type Tab = 'sla' | 'routing' | 'templates' | 'users' | 'departments' | 'integrations' | 'data'
+type SlaRule = { id: number; tier: string; priority: string; first_response_min: number; resolution_min: number; calendar: '24x7' | 'business' }
+type Hours = { opens: string; closes: string; workdays: string; days_of_rest: { date: string; name: string }[] }
 type Rule = { id: number; position: number; keyword: string; department_id: number; category: string; priority: string; active: boolean }
 
 export function Settings({ tab }: { tab?: string }) {
@@ -25,13 +27,20 @@ export function Settings({ tab }: { tab?: string }) {
             ['templates', 'Šablóny'],
             ['users', 'Používatelia'],
             ['departments', 'Oddelenia a tímy'],
+            ['integrations', 'Integrácie'],
             ['data', 'Ukážkové dáta'],
           ]}
         />
       </div>
-      {t === 'sla' && <SlaSettings canEdit={canManage} />}
+      {t === 'sla' && (
+        <div className="grid gap-4">
+          <SlaSettings canEdit={canManage} />
+          <BusinessHours canEdit={canManage} />
+        </div>
+      )}
       {t === 'routing' && <Routing canEdit={meta.me.role !== 'agent'} />}
       {t === 'templates' && <Templates />}
+      {t === 'integrations' && <Integrations />}
       {t === 'users' && <Users canEdit={meta.me.role === 'admin'} />}
       {t === 'departments' && <Departments />}
       {t === 'data' && <DataReset canEdit={canManage} />}
@@ -44,10 +53,10 @@ function SlaSettings({ canEdit }: { canEdit: boolean }) {
   const [rows, setRows] = useState<SlaRule[] | null>(null)
   useEffect(() => setRows(data), [data])
   if (!rows) return <Loading />
-  const set = (id: number, k: 'first_response_min' | 'resolution_min', v: number) => setRows(rows.map((r) => (r.id === id ? { ...r, [k]: v } : r)))
+  const set = (id: number, k: 'first_response_min' | 'resolution_min' | 'calendar', v: number | string) => setRows(rows.map((r) => (r.id === id ? { ...r, [k]: v } : r)))
   const save = async () => {
     try {
-      await api('/settings/sla', { method: 'PUT', body: rows.map(({ id, first_response_min, resolution_min }) => ({ id, first_response_min, resolution_min })) })
+      await api('/settings/sla', { method: 'PUT', body: rows.map(({ id, first_response_min, resolution_min, calendar }) => ({ id, first_response_min, resolution_min, calendar })) })
       toast('SLA uložené, platí pre nové tikety a zmeny priority')
       refreshAll()
     } catch (e) {
@@ -62,7 +71,8 @@ function SlaSettings({ canEdit }: { canEdit: boolean }) {
             <th className="px-4 py-2 font-normal">Zmluva</th>
             <th className="px-2 py-2 font-normal">Priorita</th>
             <th className="px-2 py-2 font-normal">Prvá odpoveď do (min)</th>
-            <th className="px-4 py-2 font-normal">Vyriešenie do (min)</th>
+            <th className="px-2 py-2 font-normal">Vyriešenie do (min)</th>
+            <th className="px-4 py-2 font-normal">Čas beží</th>
           </tr>
         </thead>
         <tbody>
@@ -74,15 +84,64 @@ function SlaSettings({ canEdit }: { canEdit: boolean }) {
                 <Input type="number" disabled={!canEdit} value={r.first_response_min} onChange={(e) => set(r.id, 'first_response_min', Number(e.target.value))} className="w-24" aria-label="Prvá odpoveď v minútach" />
                 <span className="ml-2 text-[13px] text-muted">{duration(r.first_response_min)}</span>
               </td>
-              <td className="px-4 py-1.5">
+              <td className="px-2 py-1.5">
                 <Input type="number" disabled={!canEdit} value={r.resolution_min} onChange={(e) => set(r.id, 'resolution_min', Number(e.target.value))} className="w-24" aria-label="Vyriešenie v minútach" />
                 <span className="ml-2 text-[13px] text-muted">{duration(r.resolution_min)}</span>
+              </td>
+              <td className="px-4 py-1.5">
+                {canEdit ? (
+                  <Select value={r.calendar} onChange={(v) => set(r.id, 'calendar', v)} ariaLabel="Kalendár SLA" options={[['24x7', 'nonstop'], ['business', 'v pracovných hodinách']]} />
+                ) : (
+                  <span>{r.calendar === 'business' ? 'v pracovných hodinách' : 'nonstop'}</span>
+                )}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="px-4 py-3 text-[13px] text-muted">Čas sa počíta 24 hodín denne. V stave „čaká na zákazníka“ sa termín vyriešenia posúva o čas čakania.</p>
+      <p className="px-4 py-3 text-[13px] text-muted">Pri pracovných hodinách stojí čas v noci, cez víkend a počas dní pracovného pokoja. V stave „čaká na zákazníka“ sa termín vyriešenia posúva o čas čakania.</p>
+    </Panel>
+  )
+}
+
+function BusinessHours({ canEdit }: { canEdit: boolean }) {
+  const { data } = useData<Hours>('/settings/hours')
+  const [f, setF] = useState<{ opens: string; closes: string } | null>(null)
+  useEffect(() => {
+    if (data) setF({ opens: data.opens, closes: data.closes })
+  }, [data])
+  if (!data || !f) return <Loading />
+  const save = async () => {
+    try {
+      await api('/settings/hours', { method: 'PUT', body: f })
+      toast(`Pracovné hodiny ${f.opens} až ${f.closes}, platia pre nové termíny`)
+      refreshAll()
+    } catch (e) {
+      toast((e as Error).message, true)
+    }
+  }
+  const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('sk-SK', { weekday: 'short', day: 'numeric', month: 'numeric', year: 'numeric' })
+  return (
+    <Panel title="Pracovné hodiny a sviatky" actions={canEdit && <Button kind="primary" small onClick={save}>Uložiť</Button>}>
+      <div className="flex flex-wrap items-end gap-4">
+        <Field label="Otvárame">
+          <Input type="time" disabled={!canEdit} value={f.opens} onChange={(e) => setF({ ...f, opens: e.target.value })} />
+        </Field>
+        <Field label="Zatvárame">
+          <Input type="time" disabled={!canEdit} value={f.closes} onChange={(e) => setF({ ...f, closes: e.target.value })} />
+        </Field>
+        <p className="pb-2 text-[13px] text-muted">Pracovné dni {data.workdays}. Zmena platí pre termíny vypočítané odteraz.</p>
+      </div>
+      <h3 className="mt-4 mb-1 text-[13px] font-semibold">Dni pracovného pokoja (zákon 241/1993 Z. z.)</h3>
+      <ul className="grid gap-x-6 text-[13px] sm:grid-cols-2 lg:grid-cols-3">
+        {data.days_of_rest.map((d) => (
+          <li key={d.date} className="flex justify-between gap-3 border-b border-line py-1">
+            <span>{d.name}</span>
+            <span className="num whitespace-nowrap text-muted">{fmt(d.date)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[13px] text-muted">V roku 2026 nie sú 8. máj a 15. september dňami pracovného pokoja (§ 4b). Sviatky 1. 9., 28. 10. a 17. 11. sú pracovné dni.</p>
     </Panel>
   )
 }
