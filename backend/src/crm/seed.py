@@ -804,6 +804,12 @@ class Seeder:
                     f"Obchod {d.title} {'vyhraný' if stage == 'won' else 'prehraný'}",
                 )
 
+    def coaching(self) -> None:
+        """P8: reviewed sales calls with feedback tickets (rule engine, never a paid call)."""
+        from crm.api.coaching import seed_reviews
+
+        seed_reviews(self.s, self.r, self.now)
+
     def tasks(self, n: int = 190) -> None:
         kinds = list(D.TASK_TITLES)
         for _ in range(n):
@@ -918,6 +924,7 @@ class Seeder:
         self.sms_log()
         self.calls()
         self.deals()
+        self.coaching()
         self.tasks()
         self.knowledge()
         self.views()

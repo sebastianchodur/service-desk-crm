@@ -35,6 +35,7 @@ EVENTS = {
     "ticket.created": "Nový tiket",
     "ticket.escalated": "Eskalovaný tiket",
     "ticket.resolved": "Vyriešený tiket",
+    "call.reviewed": "Ohodnotený obchodný hovor",
     "webhook.test": "Testovacia udalosť",
 }
 RETRY_AFTER = [

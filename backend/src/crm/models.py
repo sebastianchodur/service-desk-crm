@@ -20,7 +20,7 @@ def _email_transport(ctx: Any) -> str:
 
 
 class Base(DeclarativeBase):
-    type_annotation_map = {dict[str, Any]: JSON, list[str]: JSON}  # noqa: RUF012
+    type_annotation_map = {dict[str, Any]: JSON, list[str]: JSON, list[dict[str, Any]]: JSON}  # noqa: RUF012
 
 
 class Department(Base):
@@ -219,6 +219,7 @@ class Call(Base):
     outcome: Mapped[str] = mapped_column(String(16))
     notes: Mapped[str] = mapped_column(Text, default="")
     recording: Mapped[str | None] = mapped_column(String(80))
+    transcript: Mapped[str | None] = mapped_column(Text)  # sales calls reviewed in P8
 
 
 class Deal(Base):
@@ -372,3 +373,22 @@ class WebhookDelivery(Base):
     next_attempt_at: Mapped[datetime | None] = mapped_column(DateTime)
     created_at: Mapped[datetime] = mapped_column(DateTime)
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class CallReview(Base):
+    """P8: the AI (or rule) review of one sales call, sent to the rep as a ticket."""
+
+    __tablename__ = "call_reviews"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    call_id: Mapped[int] = mapped_column(ForeignKey("calls.id"), unique=True)
+    agent_id: Mapped[int] = mapped_column(ForeignKey("agents.id"), index=True)
+    ticket_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"))
+    scenario: Mapped[str] = mapped_column(String(24))
+    engine: Mapped[str] = mapped_column(String(8))  # rules | claude
+    score: Mapped[int] = mapped_column(Integer)  # 0-100
+    criteria: Mapped[list[dict[str, Any]]] = mapped_column(default=list)
+    strengths: Mapped[list[str]] = mapped_column(default=list)
+    improvements: Mapped[list[str]] = mapped_column(default=list)
+    summary: Mapped[str] = mapped_column(Text, default="")
+    manager_note: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime)
