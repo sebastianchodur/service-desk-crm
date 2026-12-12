@@ -392,3 +392,59 @@ class CallReview(Base):
     summary: Mapped[str] = mapped_column(Text, default="")
     manager_note: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+# ---- P9 hiring ----------------------------------------------------------------------------
+class JobOpening(Base):
+    """An open position with the criteria every candidate is measured against."""
+
+    __tablename__ = "job_openings"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key: Mapped[str] = mapped_column(String(24))  # which criteria set in hiring_data
+    title: Mapped[str] = mapped_column(String(120))
+    department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"))
+    hiring_manager_id: Mapped[int] = mapped_column(ForeignKey("agents.id"))
+    location: Mapped[str] = mapped_column(String(80))
+    employment: Mapped[str] = mapped_column(String(40))
+    salary: Mapped[str] = mapped_column(String(60))
+    description: Mapped[str] = mapped_column(Text)
+    criteria: Mapped[list[dict[str, Any]]] = mapped_column(default=list)
+    status: Mapped[str] = mapped_column(String(8), default="open")  # open | closed
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class Candidate(Base):
+    __tablename__ = "candidates"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[int] = mapped_column(ForeignKey("job_openings.id"), index=True)
+    name: Mapped[str] = mapped_column(String(80))
+    email: Mapped[str] = mapped_column(String(120))
+    phone: Mapped[str] = mapped_column(String(32))
+    source: Mapped[str] = mapped_column(String(32))
+    cv_text: Mapped[str] = mapped_column(Text)
+    stage: Mapped[str] = mapped_column(String(10), default="new")
+    # new | screened | interview | offer | hired | rejected
+    stage_reason: Mapped[str | None] = mapped_column(
+        Text
+    )  # why a person moved it, required to reject
+    stage_by_id: Mapped[int | None] = mapped_column(ForeignKey("agents.id"))
+    screen_engine: Mapped[str] = mapped_column(String(8), default="rules")
+    screen_score: Mapped[int] = mapped_column(Integer, default=0)  # 0-100, a suggestion only
+    screen_criteria: Mapped[list[dict[str, Any]]] = mapped_column(default=list)
+    screen_summary: Mapped[str] = mapped_column(Text, default="")
+    missing_musts: Mapped[list[str]] = mapped_column(default=list)
+    applied_at: Mapped[datetime] = mapped_column(DateTime)
+    updated_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class Scorecard(Base):
+    """One interviewer's ratings after an interview, per criterion 1-4."""
+
+    __tablename__ = "scorecards"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    candidate_id: Mapped[int] = mapped_column(ForeignKey("candidates.id"), index=True)
+    interviewer_id: Mapped[int] = mapped_column(ForeignKey("agents.id"))
+    ratings: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    recommendation: Mapped[str] = mapped_column(String(12))  # strong_no | no | yes | strong_yes
+    notes: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime)

@@ -1,6 +1,6 @@
 # Service Desk CRM
 
-**Zhrnutie po slovensky:** Ukážkové CRM a servisný desk pre vymyslenú firmu Vektra Servis, ktorá predáva a servisuje gastro techniku. Má šesť oddelení (Technické centrum, Zákaznícke centrum, IT podpora, Obchodné centrum, Fakturácia, Logistika) a 45 vymyslených používateľov, medzi ktorými sa dá prepínať a vidieť, čo kto smie. Tikety majú SLA termíny, internú poznámku aj odpoveď zákazníkovi, zlúčenie a eskaláciu. K tomu e-mailové schránky so šablónami, simulovaná SMS brána s doručenkami, záznam hovorov s telefónom v prehliadači, firmy a kontakty s celou históriou, obchodné príležitosti, úlohy, znalostná báza, reporty a audit. Druhé kolo pridalo štyri veci: SLA, ktoré beží len v pracovnom čase a pozná slovenské sviatky; webhooky s HMAC podpisom, ktoré prijíma workflow v n8n a posiela e-mail vedúcemu zmeny; skutočný e-mail cez lokálny server Mailpit (SMTP von, prichádzajúca pošta sa sťahuje späť); a návrh zatriedenia e-mailov cez Claude s evalom proti pravidlám (Claude 100 % oddelení, pravidlá 35 %). Všetka pošta zostáva v Mailpite, nikam von neodchádza, a dáta sú vymyslené. Tretie kolo je samostatný projekt P8, ktorý žije v tom istom CRM: hodnotenie obchodných hovorov. Po každom hovore AI (alebo pravidlá bez AI) ohodnotí šesť častí hovoru, obchodník dostane spätnú väzbu ako tiket a vedúci obchodu vidí v profile každého obchodníka skóre 0 až 100 z kvality hovorov a uzavretých obchodov. Spustí sa jedným príkazom `docker compose up`.
+**Zhrnutie po slovensky:** Ukážkové CRM a servisný desk pre vymyslenú firmu Vektra Servis, ktorá predáva a servisuje gastro techniku. Má šesť oddelení (Technické centrum, Zákaznícke centrum, IT podpora, Obchodné centrum, Fakturácia, Logistika) a 45 vymyslených používateľov, medzi ktorými sa dá prepínať a vidieť, čo kto smie. Tikety majú SLA termíny, internú poznámku aj odpoveď zákazníkovi, zlúčenie a eskaláciu. K tomu e-mailové schránky so šablónami, simulovaná SMS brána s doručenkami, záznam hovorov s telefónom v prehliadači, firmy a kontakty s celou históriou, obchodné príležitosti, úlohy, znalostná báza, reporty a audit. Druhé kolo pridalo štyri veci: SLA, ktoré beží len v pracovnom čase a pozná slovenské sviatky; webhooky s HMAC podpisom, ktoré prijíma workflow v n8n a posiela e-mail vedúcemu zmeny; skutočný e-mail cez lokálny server Mailpit (SMTP von, prichádzajúca pošta sa sťahuje späť); a návrh zatriedenia e-mailov cez Claude s evalom proti pravidlám (Claude 100 % oddelení, pravidlá 35 %). Všetka pošta zostáva v Mailpite, nikam von neodchádza, a dáta sú vymyslené. Tretie kolo je samostatný projekt P8, ktorý žije v tom istom CRM: hodnotenie obchodných hovorov. Po každom hovore AI (alebo pravidlá bez AI) ohodnotí šesť častí hovoru, obchodník dostane spätnú väzbu ako tiket a vedúci obchodu vidí v profile každého obchodníka skóre 0 až 100 z kvality hovorov a uzavretých obchodov. Štvrté kolo je projekt P9, nábor v tom istom CRM: tri otvorené pozície, uchádzači vo fázach od prihlášky po nástup, porovnanie životopisu s kritériami pozície (bez mena a osobných údajov, s citátom zo životopisu pri každom kritériu), rovnaké otázky na pohovor pre každého a hodnotiace hárky. Program uchádzačov len zoradí, zamietnuť môže iba človek s napísaným dôvodom. Spustí sa jedným príkazom `docker compose up`.
 
 A service desk and CRM for a made-up company that sells and services kitchen equipment for restaurants and hotels. Six departments, 45 fictional users with roles, and a few months of generated history: 500 tickets (40 of them feedback on sales calls), 478 emails, 294 text messages, 460 calls, 58 companies and 141 contacts. Everything you create (a ticket, a reply, an email, an SMS, a call) shows up in the ticket, in the customer timeline, in the reports and in the audit log. Email goes through a real SMTP server (Mailpit, running locally), and webhooks reach a real n8n workflow; nothing leaves your machine. SMS and phone are simulated.
 
@@ -38,6 +38,7 @@ Decisions and their reasons are in [docs/DECISIONS.md](docs/DECISIONS.md).
 | Audit | Every change with who, when and what, filterable |
 | Settings | SLA targets per tier and priority and whether each runs 24/7 or in business hours, business hours and the list of days of rest, email routing rules, templates, users and roles, departments and teams, integrations (mail server status, webhooks, delivery log with retry), data reset |
 | Obchodné hovory (P8) | Five sales people with a 0-100 score, their profile with the parts of the call and the trend, every reviewed call with quotes and transcript, a button that simulates a sales call and sends the feedback ticket |
+| Nábor (P9) | Three open positions with a stage board, CV screening against the position's criteria with a quote per criterion, blind review, the same interview questions for everyone, scorecards, e-mails to the candidate, onboarding tasks |
 
 The user switcher in the top bar changes who you are. Agents and supervisors see their own department; managers and admins see all of them. Changing SLA targets needs a manager, routing rules a supervisor, roles an admin.
 
@@ -95,6 +96,54 @@ On the 24 generated calls the rules are better in band (78 % vs 66 %), as expect
 uv run python evals/run_coaching_eval.py                        # rules, free
 uv run python evals/run_coaching_eval.py --engine claude        # estimate only (~$1.90 for 42 calls)
 uv run python evals/run_coaching_eval.py --engine claude --yes  # paid run, needs ANTHROPIC_API_KEY
+```
+
+## P9: Hiring
+
+A separate project (P9) built into the CRM as its own section, **Nábor**. Details, criteria and decisions: [docs/P9-hiring.md](docs/P9-hiring.md).
+
+```mermaid
+flowchart LR
+  A["Candidate applies"] --> B["CV without name,<br/>contact, age, address"]
+  B --> S["Screening<br/>Claude or rules, each criterion<br/>meets / partly / not found + quote"]
+  S --> L["Sorted list, missing hard<br/>requirements flagged"]
+  L --> H{"A person decides"}
+  H -- "interview" --> I["Invitation e-mail, same questions<br/>for everyone, scorecards"]
+  H -- "reject, reason required" --> R["Polite e-mail,<br/>reason kept in history"]
+  I --> O["Offer, hired:<br/>onboarding tasks"]
+```
+
+Modelled on how structured hiring works in Greenhouse and Workable: criteria are written before anyone reads a CV, every candidate gets the same interview questions, and interviewers fill in a scorecard each, without seeing each other's ratings first.
+
+- **The screener only sorts.** Each criterion of the position gets *meets*, *partly* or *not found* with a quote from the CV; the match score 0-100 is the weighted sum. A missing hard requirement is flagged on the card, the candidate stays in the list. Moving a candidate to *rejected* needs a person and a written reason (at least 10 characters), and the candidate gets a polite e-mail. Hiring AI is a high-risk use under the EU AI Act (Annex III), so the human decision and the evidence for every point are part of the design, not an option.
+- **Fairness:** name, e-mail, phone, date of birth, address and nationality are removed before the CV is judged; the rules use word stems, so a woman's CV with the same content scores the same (tested on all 729 combinations); a gap between jobs, the school and the writing style are not judged. **Blind review** (on by default) hides the name in the board and the detail and shows the anonymized CV.
+- **Interview kit:** one question per criterion with what a good answer contains, plus a "check this" line where the CV says too little. Scorecards rate each criterion 1-4 with a recommendation; when interviewers disagree, the detail says so.
+- **Who sees what:** managers and admins see every position, a department supervisor the positions of their department, agents none. Every change goes to the audit log and emits `candidate.applied` or `candidate.stage_changed` as a webhook.
+- **Engines:** the text rules (free, used for the demo data and as the fallback) or Claude (`claude-opus-5-5`, `effort: low`, structured output) with `CRM_AI_ENABLED=1`. Demo CVs are generated from *meets / partly / nothing* versions of each criterion, so the right answer is known.
+
+![Three open positions](docs/screenshots/p9-hiring.png)
+
+| | |
+|---|---|
+| ![Stage board of one position, blind review](docs/screenshots/p9-job-board.png) | ![Candidate: screening with quotes, decision, scorecards](docs/screenshots/p9-candidate.png) |
+| <img src="docs/screenshots/p9-mobile-candidate.png" width="260" alt="Candidate on a phone"> | |
+
+### CV screening eval
+
+[backend/evals/run_hiring_eval.py](backend/evals/run_hiring_eval.py) compares the level of every criterion with the label. Three sets: 30 generated CVs, 8 CVs written in other words ([hiring_cases.jsonl](backend/evals/hiring_cases.jsonl): "infolinka" instead of "zákaznícka linka", years written as "6 rokov", "papiere na osobné auto"), and 9 generated CVs again with a woman's name.
+
+| Rules, 2026-12-12 | Generated (30) | Written in other words (8) | Name swap (9) |
+|---|---|---|---|
+| Criteria at the labelled level | 100 % | 85 % | 100 % |
+| Hard requirements met but missed | 0 | 4 | 0 |
+| Score difference man vs woman | | | 0 in all 9 |
+
+The rules are exact on the phrasings they were written for and miss rephrasings: "Od marca 2018 doteraz" is not read as a period, "vodičák B" and "English C1" are not matched, so a strong candidate (w01) scored 45. That is the reason the screener never rejects and why the CV is always shown next to the score. The Claude run (47 CVs, estimate $0.63) has not been made: the API key is at its monthly limit until 2027-01-01. A second number worth watching is the ranking error: in 19 % of pairs a candidate who meets all hard requirements scores below one who does not, because nice-to-haves carry weight; the red "Chýba" line on the card is there for that.
+
+```bash
+uv run python evals/run_hiring_eval.py                        # rules, free
+uv run python evals/run_hiring_eval.py --engine claude        # estimate only
+uv run python evals/run_hiring_eval.py --engine claude --yes  # paid run, needs ANTHROPIC_API_KEY
 ```
 
 ## Integrations: business hours, webhooks, n8n, real email, AI triage
@@ -184,7 +233,7 @@ cd backend && uv run pytest -q && uv run ruff check src tests && uv run mypy src
 cd frontend && npm test && npx oxlint src && npm run build
 ```
 
-74 backend tests cover the P8 call scoring (good beats partial beats poor in every scenario, an unjudged part costs nothing, win-rate shrinkage, fallback from Claude, the feedback ticket, who may see which profile, the coaching task), and the SLA clocks and pausing, business hours across weekends, Easter and the 2026 exceptions, webhook signing, retries and the outbox, SMTP sending and Mailpit import with a fake server, triage with a fake Claude client and its fallback, SMS encoding, segments and delivery, seed determinism, routing, auto-assignment, department visibility, role checks, merge, escalation, bulk changes, calls with follow-ups, report counts after a new ticket, the assistant without a key, and reset. CI runs both suites and checks that the Docker image starts and seeds.
+88 backend tests cover the P9 CV screening (every level found on all generated combinations, the same score for a woman's CV, anonymization, a profile line is not practice, fallback from Claude, a rejection needs a reason, invitation and rejection e-mails, scorecards only after an interview, onboarding tasks, who sees which position), the P8 call scoring (good beats partial beats poor in every scenario, an unjudged part costs nothing, win-rate shrinkage, fallback from Claude, the feedback ticket, who may see which profile, the coaching task), and the SLA clocks and pausing, business hours across weekends, Easter and the 2026 exceptions, webhook signing, retries and the outbox, SMTP sending and Mailpit import with a fake server, triage with a fake Claude client and its fallback, SMS encoding, segments and delivery, seed determinism, routing, auto-assignment, department visibility, role checks, merge, escalation, bulk changes, calls with follow-ups, report counts after a new ticket, the assistant without a key, and reset. CI runs both suites and checks that the Docker image starts and seeds.
 
 ## Stack
 

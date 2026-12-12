@@ -810,6 +810,12 @@ class Seeder:
 
         seed_reviews(self.s, self.r, self.now)
 
+    def hiring(self) -> None:
+        """P9: three open positions with candidates, screened by the rules (never a paid call)."""
+        from crm.api.hiring import seed_hiring
+
+        seed_hiring(self.s, self.r, self.now)
+
     def tasks(self, n: int = 190) -> None:
         kinds = list(D.TASK_TITLES)
         for _ in range(n):
@@ -925,6 +931,7 @@ class Seeder:
         self.calls()
         self.deals()
         self.coaching()
+        self.hiring()
         self.tasks()
         self.knowledge()
         self.views()

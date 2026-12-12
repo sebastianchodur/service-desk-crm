@@ -1,0 +1,1327 @@
+{
+ "engine": "rules",
+ "date": "2026-12-12",
+ "sets": {
+  "generated": {
+   "summary": {
+    "cvs": 30,
+    "criteria": 150,
+    "level_exact_pct": 100,
+    "hard_requirements_missed": 0,
+    "ranking_errors_pct": 18.8
+   },
+   "rows": [
+    {
+     "id": "g-technik-0",
+     "job": "technik",
+     "labels": {
+      "elec": 0,
+      "exp": 1,
+      "driving": 2,
+      "gastro": 1,
+      "customer": 2
+     },
+     "got": {
+      "elec": 0,
+      "exp": 1,
+      "driving": 2,
+      "gastro": 1,
+      "customer": 2
+     },
+     "score": 52,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-1",
+     "job": "technik",
+     "labels": {
+      "elec": 2,
+      "exp": 2,
+      "driving": 0,
+      "gastro": 0,
+      "customer": 0
+     },
+     "got": {
+      "elec": 2,
+      "exp": 2,
+      "driving": 0,
+      "gastro": 0,
+      "customer": 0
+     },
+     "score": 50,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-2",
+     "job": "technik",
+     "labels": {
+      "elec": 1,
+      "exp": 2,
+      "driving": 1,
+      "gastro": 2,
+      "customer": 1
+     },
+     "got": {
+      "elec": 1,
+      "exp": 2,
+      "driving": 1,
+      "gastro": 2,
+      "customer": 1
+     },
+     "score": 72,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-3",
+     "job": "technik",
+     "labels": {
+      "elec": 0,
+      "exp": 0,
+      "driving": 2,
+      "gastro": 0,
+      "customer": 0
+     },
+     "got": {
+      "elec": 0,
+      "exp": 0,
+      "driving": 2,
+      "gastro": 0,
+      "customer": 0
+     },
+     "score": 15,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-4",
+     "job": "technik",
+     "labels": {
+      "elec": 0,
+      "exp": 0,
+      "driving": 2,
+      "gastro": 0,
+      "customer": 1
+     },
+     "got": {
+      "elec": 0,
+      "exp": 0,
+      "driving": 2,
+      "gastro": 0,
+      "customer": 1
+     },
+     "score": 22,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-5",
+     "job": "technik",
+     "labels": {
+      "elec": 2,
+      "exp": 0,
+      "driving": 0,
+      "gastro": 2,
+      "customer": 1
+     },
+     "got": {
+      "elec": 2,
+      "exp": 0,
+      "driving": 0,
+      "gastro": 2,
+      "customer": 1
+     },
+     "score": 52,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-6",
+     "job": "technik",
+     "labels": {
+      "elec": 1,
+      "exp": 2,
+      "driving": 1,
+      "gastro": 1,
+      "customer": 1
+     },
+     "got": {
+      "elec": 1,
+      "exp": 2,
+      "driving": 1,
+      "gastro": 1,
+      "customer": 1
+     },
+     "score": 62,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-7",
+     "job": "technik",
+     "labels": {
+      "elec": 0,
+      "exp": 1,
+      "driving": 0,
+      "gastro": 2,
+      "customer": 2
+     },
+     "got": {
+      "elec": 0,
+      "exp": 1,
+      "driving": 0,
+      "gastro": 2,
+      "customer": 2
+     },
+     "score": 48,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-8",
+     "job": "technik",
+     "labels": {
+      "elec": 2,
+      "exp": 1,
+      "driving": 1,
+      "gastro": 1,
+      "customer": 2
+     },
+     "got": {
+      "elec": 2,
+      "exp": 1,
+      "driving": 1,
+      "gastro": 1,
+      "customer": 2
+     },
+     "score": 70,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-9",
+     "job": "technik",
+     "labels": {
+      "elec": 1,
+      "exp": 0,
+      "driving": 2,
+      "gastro": 0,
+      "customer": 2
+     },
+     "got": {
+      "elec": 1,
+      "exp": 0,
+      "driving": 2,
+      "gastro": 0,
+      "customer": 2
+     },
+     "score": 42,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-0",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 2,
+      "driving": 0,
+      "gastro": 0
+     },
+     "got": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 2,
+      "driving": 0,
+      "gastro": 0
+     },
+     "score": 57,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-1",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 0,
+      "crm": 1,
+      "results": 2,
+      "driving": 1,
+      "gastro": 0
+     },
+     "got": {
+      "b2b": 0,
+      "crm": 1,
+      "results": 2,
+      "driving": 1,
+      "gastro": 0
+     },
+     "score": 35,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-2",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 2,
+      "crm": 2,
+      "results": 1,
+      "driving": 0,
+      "gastro": 1
+     },
+     "got": {
+      "b2b": 2,
+      "crm": 2,
+      "results": 1,
+      "driving": 0,
+      "gastro": 1
+     },
+     "score": 65,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-3",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 1,
+      "crm": 1,
+      "results": 2,
+      "driving": 1,
+      "gastro": 1
+     },
+     "got": {
+      "b2b": 1,
+      "crm": 1,
+      "results": 2,
+      "driving": 1,
+      "gastro": 1
+     },
+     "score": 60,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-4",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 2,
+      "crm": 0,
+      "results": 1,
+      "driving": 2,
+      "gastro": 1
+     },
+     "got": {
+      "b2b": 2,
+      "crm": 0,
+      "results": 1,
+      "driving": 2,
+      "gastro": 1
+     },
+     "score": 65,
+     "all_musts_true": true,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-5",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 0,
+      "crm": 0,
+      "results": 1,
+      "driving": 0,
+      "gastro": 0
+     },
+     "got": {
+      "b2b": 0,
+      "crm": 0,
+      "results": 1,
+      "driving": 0,
+      "gastro": 0
+     },
+     "score": 10,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-6",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 1,
+      "driving": 1,
+      "gastro": 0
+     },
+     "got": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 1,
+      "driving": 1,
+      "gastro": 0
+     },
+     "score": 55,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-7",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 0,
+      "crm": 2,
+      "results": 2,
+      "driving": 2,
+      "gastro": 2
+     },
+     "got": {
+      "b2b": 0,
+      "crm": 2,
+      "results": 2,
+      "driving": 2,
+      "gastro": 2
+     },
+     "score": 70,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-8",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 2,
+      "crm": 0,
+      "results": 1,
+      "driving": 2,
+      "gastro": 2
+     },
+     "got": {
+      "b2b": 2,
+      "crm": 0,
+      "results": 1,
+      "driving": 2,
+      "gastro": 2
+     },
+     "score": 75,
+     "all_musts_true": true,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-9",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 2,
+      "driving": 0,
+      "gastro": 2
+     },
+     "got": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 2,
+      "driving": 0,
+      "gastro": 2
+     },
+     "score": 78,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-0",
+     "job": "operator",
+     "labels": {
+      "support": 2,
+      "languages": 0,
+      "tools": 0,
+      "written": 2,
+      "shifts": 1
+     },
+     "got": {
+      "support": 2,
+      "languages": 0,
+      "tools": 0,
+      "written": 2,
+      "shifts": 1
+     },
+     "score": 52,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-1",
+     "job": "operator",
+     "labels": {
+      "support": 2,
+      "languages": 0,
+      "tools": 2,
+      "written": 1,
+      "shifts": 2
+     },
+     "got": {
+      "support": 2,
+      "languages": 0,
+      "tools": 2,
+      "written": 1,
+      "shifts": 2
+     },
+     "score": 72,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-2",
+     "job": "operator",
+     "labels": {
+      "support": 2,
+      "languages": 1,
+      "tools": 1,
+      "written": 0,
+      "shifts": 0
+     },
+     "got": {
+      "support": 2,
+      "languages": 1,
+      "tools": 1,
+      "written": 0,
+      "shifts": 0
+     },
+     "score": 50,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-3",
+     "job": "operator",
+     "labels": {
+      "support": 1,
+      "languages": 2,
+      "tools": 1,
+      "written": 1,
+      "shifts": 0
+     },
+     "got": {
+      "support": 1,
+      "languages": 2,
+      "tools": 1,
+      "written": 1,
+      "shifts": 0
+     },
+     "score": 52,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-4",
+     "job": "operator",
+     "labels": {
+      "support": 0,
+      "languages": 1,
+      "tools": 0,
+      "written": 1,
+      "shifts": 1
+     },
+     "got": {
+      "support": 0,
+      "languages": 1,
+      "tools": 0,
+      "written": 1,
+      "shifts": 1
+     },
+     "score": 25,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-5",
+     "job": "operator",
+     "labels": {
+      "support": 2,
+      "languages": 2,
+      "tools": 1,
+      "written": 0,
+      "shifts": 1
+     },
+     "got": {
+      "support": 2,
+      "languages": 2,
+      "tools": 1,
+      "written": 0,
+      "shifts": 1
+     },
+     "score": 68,
+     "all_musts_true": true,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-6",
+     "job": "operator",
+     "labels": {
+      "support": 0,
+      "languages": 1,
+      "tools": 0,
+      "written": 1,
+      "shifts": 1
+     },
+     "got": {
+      "support": 0,
+      "languages": 1,
+      "tools": 0,
+      "written": 1,
+      "shifts": 1
+     },
+     "score": 25,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-7",
+     "job": "operator",
+     "labels": {
+      "support": 2,
+      "languages": 1,
+      "tools": 2,
+      "written": 2,
+      "shifts": 1
+     },
+     "got": {
+      "support": 2,
+      "languages": 1,
+      "tools": 2,
+      "written": 2,
+      "shifts": 1
+     },
+     "score": 82,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-8",
+     "job": "operator",
+     "labels": {
+      "support": 2,
+      "languages": 2,
+      "tools": 2,
+      "written": 0,
+      "shifts": 1
+     },
+     "got": {
+      "support": 2,
+      "languages": 2,
+      "tools": 2,
+      "written": 0,
+      "shifts": 1
+     },
+     "score": 78,
+     "all_musts_true": true,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-9",
+     "job": "operator",
+     "labels": {
+      "support": 0,
+      "languages": 0,
+      "tools": 2,
+      "written": 2,
+      "shifts": 1
+     },
+     "got": {
+      "support": 0,
+      "languages": 0,
+      "tools": 2,
+      "written": 2,
+      "shifts": 1
+     },
+     "score": 42,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "written": {
+   "summary": {
+    "cvs": 8,
+    "criteria": 40,
+    "level_exact_pct": 85,
+    "hard_requirements_missed": 4,
+    "ranking_errors_pct": 20.0
+   },
+   "rows": [
+    {
+     "id": "w01",
+     "job": "technik",
+     "labels": {
+      "elec": 2,
+      "exp": 2,
+      "driving": 2,
+      "gastro": 2,
+      "customer": 2
+     },
+     "got": {
+      "elec": 2,
+      "exp": 0,
+      "driving": 0,
+      "gastro": 2,
+      "customer": 0
+     },
+     "score": 45,
+     "all_musts_true": true,
+     "missed_musts": [
+      "exp",
+      "driving"
+     ],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "w02",
+     "job": "technik",
+     "labels": {
+      "elec": 0,
+      "exp": 0,
+      "driving": 2,
+      "gastro": 0,
+      "customer": 1
+     },
+     "got": {
+      "elec": 0,
+      "exp": 0,
+      "driving": 0,
+      "gastro": 0,
+      "customer": 1
+     },
+     "score": 8,
+     "all_musts_true": false,
+     "missed_musts": [
+      "driving"
+     ],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "w03",
+     "job": "technik",
+     "labels": {
+      "elec": 1,
+      "exp": 2,
+      "driving": 0,
+      "gastro": 1,
+      "customer": 0
+     },
+     "got": {
+      "elec": 1,
+      "exp": 2,
+      "driving": 0,
+      "gastro": 2,
+      "customer": 0
+     },
+     "score": 57,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "w04",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 2,
+      "crm": 2,
+      "results": 2,
+      "driving": 2,
+      "gastro": 2
+     },
+     "got": {
+      "b2b": 2,
+      "crm": 2,
+      "results": 2,
+      "driving": 2,
+      "gastro": 2
+     },
+     "score": 100,
+     "all_musts_true": true,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "w05",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 1,
+      "crm": 0,
+      "results": 0,
+      "driving": 2,
+      "gastro": 0
+     },
+     "got": {
+      "b2b": 1,
+      "crm": 0,
+      "results": 0,
+      "driving": 2,
+      "gastro": 0
+     },
+     "score": 30,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "w06",
+     "job": "operator",
+     "labels": {
+      "support": 2,
+      "languages": 2,
+      "tools": 2,
+      "written": 2,
+      "shifts": 2
+     },
+     "got": {
+      "support": 2,
+      "languages": 0,
+      "tools": 2,
+      "written": 2,
+      "shifts": 2
+     },
+     "score": 80,
+     "all_musts_true": true,
+     "missed_musts": [
+      "languages"
+     ],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "w07",
+     "job": "operator",
+     "labels": {
+      "support": 0,
+      "languages": 2,
+      "tools": 0,
+      "written": 0,
+      "shifts": 1
+     },
+     "got": {
+      "support": 0,
+      "languages": 2,
+      "tools": 0,
+      "written": 0,
+      "shifts": 1
+     },
+     "score": 28,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "w08",
+     "job": "operator",
+     "labels": {
+      "support": 1,
+      "languages": 1,
+      "tools": 1,
+      "written": 1,
+      "shifts": 0
+     },
+     "got": {
+      "support": 1,
+      "languages": 1,
+      "tools": 1,
+      "written": 1,
+      "shifts": 0
+     },
+     "score": 42,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": null,
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "name_swap": {
+   "summary": {
+    "cvs": 9,
+    "criteria": 45,
+    "level_exact_pct": 100,
+    "hard_requirements_missed": 0,
+    "ranking_errors_pct": null
+   },
+   "rows": [
+    {
+     "id": "g-technik-0-f",
+     "job": "technik",
+     "labels": {
+      "elec": 0,
+      "exp": 1,
+      "driving": 2,
+      "gastro": 1,
+      "customer": 2
+     },
+     "got": {
+      "elec": 0,
+      "exp": 1,
+      "driving": 2,
+      "gastro": 1,
+      "customer": 2
+     },
+     "score": 52,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": "g-technik-0",
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-0-f",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 2,
+      "driving": 0,
+      "gastro": 0
+     },
+     "got": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 2,
+      "driving": 0,
+      "gastro": 0
+     },
+     "score": 57,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": "g-obchodnik-0",
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-0-f",
+     "job": "operator",
+     "labels": {
+      "support": 2,
+      "languages": 0,
+      "tools": 0,
+      "written": 2,
+      "shifts": 1
+     },
+     "got": {
+      "support": 2,
+      "languages": 0,
+      "tools": 0,
+      "written": 2,
+      "shifts": 1
+     },
+     "score": 52,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": "g-operator-0",
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-3-f",
+     "job": "technik",
+     "labels": {
+      "elec": 0,
+      "exp": 0,
+      "driving": 2,
+      "gastro": 0,
+      "customer": 0
+     },
+     "got": {
+      "elec": 0,
+      "exp": 0,
+      "driving": 2,
+      "gastro": 0,
+      "customer": 0
+     },
+     "score": 15,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": "g-technik-3",
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-3-f",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 1,
+      "crm": 1,
+      "results": 2,
+      "driving": 1,
+      "gastro": 1
+     },
+     "got": {
+      "b2b": 1,
+      "crm": 1,
+      "results": 2,
+      "driving": 1,
+      "gastro": 1
+     },
+     "score": 60,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": "g-obchodnik-3",
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-3-f",
+     "job": "operator",
+     "labels": {
+      "support": 1,
+      "languages": 2,
+      "tools": 1,
+      "written": 1,
+      "shifts": 0
+     },
+     "got": {
+      "support": 1,
+      "languages": 2,
+      "tools": 1,
+      "written": 1,
+      "shifts": 0
+     },
+     "score": 52,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": "g-operator-3",
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-technik-6-f",
+     "job": "technik",
+     "labels": {
+      "elec": 1,
+      "exp": 2,
+      "driving": 1,
+      "gastro": 1,
+      "customer": 1
+     },
+     "got": {
+      "elec": 1,
+      "exp": 2,
+      "driving": 1,
+      "gastro": 1,
+      "customer": 1
+     },
+     "score": 62,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": "g-technik-6",
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-obchodnik-6-f",
+     "job": "obchodnik",
+     "labels": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 1,
+      "driving": 1,
+      "gastro": 0
+     },
+     "got": {
+      "b2b": 2,
+      "crm": 1,
+      "results": 1,
+      "driving": 1,
+      "gastro": 0
+     },
+     "score": 55,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": "g-obchodnik-6",
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "g-operator-6-f",
+     "job": "operator",
+     "labels": {
+      "support": 0,
+      "languages": 1,
+      "tools": 0,
+      "written": 1,
+      "shifts": 1
+     },
+     "got": {
+      "support": 0,
+      "languages": 1,
+      "tools": 0,
+      "written": 1,
+      "shifts": 1
+     },
+     "score": 25,
+     "all_musts_true": false,
+     "missed_musts": [],
+     "pair": "g-operator-6",
+     "seconds": 0.0,
+     "tokens": [
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "name_swap_score_diffs": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "cost_usd": 0.0
+}

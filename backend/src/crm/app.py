@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 
 from crm import hours, mail, webhooks
-from crm.api import admin, coaching, comms, customers, integrations, tickets, work
+from crm.api import admin, coaching, comms, customers, hiring, integrations, tickets, work
 from crm.db import Database
 from crm.models import Agent
 from crm.seed import seed
@@ -73,6 +73,7 @@ def create_app(db: Database | None = None, background: bool = True) -> FastAPI:
         admin.router,
         integrations.router,
         coaching.router,
+        hiring.router,
     ):
         app.include_router(r)
 
