@@ -1,8 +1,8 @@
 # Service Desk CRM
 
-**Zhrnutie po slovensky:** Ukážkové CRM a servisný desk pre vymyslenú firmu Vektra Servis, ktorá predáva a servisuje gastro techniku. Má šesť oddelení (Technické centrum, Zákaznícke centrum, IT podpora, Obchodné centrum, Fakturácia, Logistika) a 45 vymyslených používateľov, medzi ktorými sa dá prepínať a vidieť, čo kto smie. Tikety majú SLA termíny, internú poznámku aj odpoveď zákazníkovi, zlúčenie a eskaláciu. K tomu e-mailové schránky so šablónami, simulovaná SMS brána s doručenkami, záznam hovorov s telefónom v prehliadači, firmy a kontakty s celou históriou, obchodné príležitosti, úlohy, znalostná báza, reporty a audit. Druhé kolo pridalo štyri veci: SLA, ktoré beží len v pracovnom čase a pozná slovenské sviatky; webhooky s HMAC podpisom, ktoré prijíma workflow v n8n a posiela e-mail vedúcemu zmeny; skutočný e-mail cez lokálny server Mailpit (SMTP von, prichádzajúca pošta sa sťahuje späť); a návrh zatriedenia e-mailov cez Claude s evalom proti pravidlám (Claude 100 % oddelení, pravidlá 35 %). Všetka pošta zostáva v Mailpite, nikam von neodchádza, a dáta sú vymyslené. Spustí sa jedným príkazom `docker compose up`.
+**Zhrnutie po slovensky:** Ukážkové CRM a servisný desk pre vymyslenú firmu Vektra Servis, ktorá predáva a servisuje gastro techniku. Má šesť oddelení (Technické centrum, Zákaznícke centrum, IT podpora, Obchodné centrum, Fakturácia, Logistika) a 45 vymyslených používateľov, medzi ktorými sa dá prepínať a vidieť, čo kto smie. Tikety majú SLA termíny, internú poznámku aj odpoveď zákazníkovi, zlúčenie a eskaláciu. K tomu e-mailové schránky so šablónami, simulovaná SMS brána s doručenkami, záznam hovorov s telefónom v prehliadači, firmy a kontakty s celou históriou, obchodné príležitosti, úlohy, znalostná báza, reporty a audit. Druhé kolo pridalo štyri veci: SLA, ktoré beží len v pracovnom čase a pozná slovenské sviatky; webhooky s HMAC podpisom, ktoré prijíma workflow v n8n a posiela e-mail vedúcemu zmeny; skutočný e-mail cez lokálny server Mailpit (SMTP von, prichádzajúca pošta sa sťahuje späť); a návrh zatriedenia e-mailov cez Claude s evalom proti pravidlám (Claude 100 % oddelení, pravidlá 35 %). Všetka pošta zostáva v Mailpite, nikam von neodchádza, a dáta sú vymyslené. Tretie kolo je samostatný projekt P8, ktorý žije v tom istom CRM: hodnotenie obchodných hovorov. Po každom hovore AI (alebo pravidlá bez AI) ohodnotí šesť častí hovoru, obchodník dostane spätnú väzbu ako tiket a vedúci obchodu vidí v profile každého obchodníka skóre 0 až 100 z kvality hovorov a uzavretých obchodov. Spustí sa jedným príkazom `docker compose up`.
 
-A service desk and CRM for a made-up company that sells and services kitchen equipment for restaurants and hotels. Six departments, 45 fictional users with roles, and a few months of generated history: 460 tickets, 478 emails, 294 text messages, 420 calls, 58 companies and 141 contacts. Everything you create (a ticket, a reply, an email, an SMS, a call) shows up in the ticket, in the customer timeline, in the reports and in the audit log. Email goes through a real SMTP server (Mailpit, running locally), and webhooks reach a real n8n workflow; nothing leaves your machine. SMS and phone are simulated.
+A service desk and CRM for a made-up company that sells and services kitchen equipment for restaurants and hotels. Six departments, 45 fictional users with roles, and a few months of generated history: 500 tickets (40 of them feedback on sales calls), 478 emails, 294 text messages, 460 calls, 58 companies and 141 contacts. Everything you create (a ticket, a reply, an email, an SMS, a call) shows up in the ticket, in the customer timeline, in the reports and in the audit log. Email goes through a real SMTP server (Mailpit, running locally), and webhooks reach a real n8n workflow; nothing leaves your machine. SMS and phone are simulated.
 
 ![Ticket list with saved views, status counts and filters](docs/screenshots/tickets.png)
 
@@ -37,6 +37,7 @@ Decisions and their reasons are in [docs/DECISIONS.md](docs/DECISIONS.md).
 | Reports | Volume per day, SLA % per department, backlog age, categories, channels, CSAT, agent leaderboard, call, SMS and email stats, pipeline |
 | Audit | Every change with who, when and what, filterable |
 | Settings | SLA targets per tier and priority and whether each runs 24/7 or in business hours, business hours and the list of days of rest, email routing rules, templates, users and roles, departments and teams, integrations (mail server status, webhooks, delivery log with retry), data reset |
+| Obchodné hovory (P8) | Five sales people with a 0-100 score, their profile with the parts of the call and the trend, every reviewed call with quotes and transcript, a button that simulates a sales call and sends the feedback ticket |
 
 The user switcher in the top bar changes who you are. Agents and supervisors see their own department; managers and admins see all of them. Changing SLA targets needs a manager, routing rules a supervisor, roles an admin.
 
@@ -49,6 +50,32 @@ The user switcher in the top bar changes who you are. Agents and supervisors see
 On a phone the tables collapse to the columns that matter and the menu moves behind a button:
 
 <img src="docs/screenshots/mobile-tickets.png" width="260" alt="Ticket list on a phone"> <img src="docs/screenshots/mobile-ticket.png" width="260" alt="Ticket detail on a phone">
+
+## P8: Sales call coaching
+
+A separate project (P8) built into the CRM as its own section, **Obchodné hovory**. Details, rubric and decisions: [docs/P8-sales-coaching.md](docs/P8-sales-coaching.md).
+
+```mermaid
+flowchart LR
+  R["Rep makes a sales call"] --> T["Transcript"]
+  T --> AI["Review<br/>Claude or rules, 6 parts, 0-5 each, with quotes"]
+  AI --> TK["Feedback ticket<br/>assigned to the rep"]
+  AI --> P["Rep profile<br/>score 0-100, trend, strengths"]
+  AI -- "score under 60" --> TS["Coaching task<br/>for the sales lead"]
+  AI -- "webhook call.reviewed" --> N["n8n or any receiver"]
+```
+
+- **The review** rates opening, discovery, value for the customer, objection handling, the agreed next step and talk ratio, each 0 to 5 with a quote from the call. The call score (0 to 100) is the weighted average of the parts that could be judged: when the customer raised no objection, that part is "not judged" and its weight goes to the others.
+- **Fair by design:** the call is judged, not the outcome (a lost deal can be a well-run call); accent, dialect and grammar are not judged; everyone gets the same rubric; the rep's score blends call quality (70 %) with closed-deal results (30 %), and a rep with few closed deals has the win rate pulled toward the team average, so one lucky deal does not make a beginner the best.
+- **Who sees what:** the rep gets every review as a ticket and sees their own profile; the sales lead, managers and admins see all five profiles and a short note meant for coaching.
+- **Engines:** a transparent set of text rules (free, used for the demo data and as the fallback) or Claude (`claude-opus-5-5`, `effort: medium`, structured output) with `CRM_AI_ENABLED=1`. Transcripts are generated: five demo skill profiles (balanced, good at questions but weak at closing, talks too much, average, improving) build calls from good, partial and poor versions of each part. Speech-to-text from a real recording is not part of the prototype.
+
+![Five sales people with their scores and the rubric](docs/screenshots/p8-coaching.png)
+
+| | |
+|---|---|
+| ![A rep's profile: score, parts of the call, reviewed calls](docs/screenshots/p8-rep-profile.png) | ![One reviewed call with quotes and the transcript](docs/screenshots/p8-review.png) |
+| ![The feedback ticket the rep receives](docs/screenshots/p8-feedback-ticket.png) | <img src="docs/screenshots/p8-mobile-profile.png" width="260" alt="Profile on a phone"> |
 
 ## Integrations: business hours, webhooks, n8n, real email, AI triage
 
@@ -137,7 +164,7 @@ cd backend && uv run pytest -q && uv run ruff check src tests && uv run mypy src
 cd frontend && npm test && npx oxlint src && npm run build
 ```
 
-61 backend tests cover the SLA clocks and pausing, business hours across weekends, Easter and the 2026 exceptions, webhook signing, retries and the outbox, SMTP sending and Mailpit import with a fake server, triage with a fake Claude client and its fallback, SMS encoding, segments and delivery, seed determinism, routing, auto-assignment, department visibility, role checks, merge, escalation, bulk changes, calls with follow-ups, report counts after a new ticket, the assistant without a key, and reset. CI runs both suites and checks that the Docker image starts and seeds.
+74 backend tests cover the P8 call scoring (good beats partial beats poor in every scenario, an unjudged part costs nothing, win-rate shrinkage, fallback from Claude, the feedback ticket, who may see which profile, the coaching task), and the SLA clocks and pausing, business hours across weekends, Easter and the 2026 exceptions, webhook signing, retries and the outbox, SMTP sending and Mailpit import with a fake server, triage with a fake Claude client and its fallback, SMS encoding, segments and delivery, seed determinism, routing, auto-assignment, department visibility, role checks, merge, escalation, bulk changes, calls with follow-ups, report counts after a new ticket, the assistant without a key, and reset. CI runs both suites and checks that the Docker image starts and seeds.
 
 ## Stack
 
