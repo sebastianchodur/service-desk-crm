@@ -14,3 +14,16 @@ Defaults chosen without asking, with the reason. Newest at the bottom.
 | 2026-12-11 | Seed data generated relative to "now" from a fixed seed | The dashboard always shows today's work, and the same seed gives the same story. |
 | 2026-12-11 | The Claude assistant is off unless `CRM_AI_ENABLED=1` and a key are set, with a rule-based fallback | No paid calls by default. The page works the same way with or without a key. |
 | 2026-12-11 | Hash routing and one global refresh counter instead of a router and a data library | Fewer dependencies. After any change every visible list reloads, which is enough at this data size. |
+| 2026-12-12 | SLA rules choose 24/7 or business hours; business hours skip Slovak days of rest | Replaces the 24/7-only decision above. The holiday list comes from Act 241/1993 Coll. § 2 as published on Slov-Lex, with Easter computed. The 2026 amendment (§ 4b) makes 8 May and 15 September working days in 2026 only, so exceptions are kept per year. |
+| 2026-12-12 | Premium runs 24/7, Business and Standard in business hours | Premium contracts pay for round-the-clock service; the others match the office hours of the service desk. |
+| 2026-12-12 | The container sets `TZ=Europe/Bratislava` | Business hours are local time. In UTC an 08:00 opening would be 09:00 in winter and 10:00 in summer. |
+| 2026-12-12 | Webhooks use an outbox table written in the same transaction, sent by a background loop | An event exists if and only if the change committed. A failing receiver never slows down or breaks the user's request. |
+| 2026-12-12 | Webhook signature `t=<time>,v1=<HMAC-SHA256 of "t.body">`, 5 minute tolerance | The Stripe scheme: well known, the timestamp stops replays, and the receiver checks the raw body before parsing it. |
+| 2026-12-12 | Retries after 30 s, 2 min, 10 min, 1 h, then failed; manual retry in Settings | Covers a receiver restart or a short outage without hammering it. Five attempts keep the log readable. |
+| 2026-12-12 | Mailpit as the mail server; incoming mail read through its HTTP API | Real SMTP that never delivers outside the machine. Mailpit has no IMAP, so the reader uses the API; an IMAP reader would replace one class. |
+| 2026-12-12 | Mail is imported once, keyed by `mailpit:<id>`; `[TK-xxxxx]` in the subject joins a ticket | Polling must be safe to repeat. The ticket tag is how most help desks thread replies without relying on mail headers. |
+| 2026-12-12 | Seed and reset never send mail | Hundreds of generated emails must not flood Mailpit on every reset. |
+| 2026-12-12 | n8n container bootstraps itself: first start, stop, import credential and workflow, publish, start | n8n creates its encryption key on first start, and importing before that fails. This makes `docker compose up` give a working workflow with no clicks. |
+| 2026-12-12 | Claude triage with structured output, rules as fallback, off without a key | Same rule as the assistant: no paid calls by default, and the desk keeps working when the API fails. |
+| 2026-12-12 | A schema change drops and reseeds the demo database at start | It is demo data. A migration tool would add more code than this project has tables. |
+| 2026-12-12 | The eval prints a cost estimate and needs `--yes` before calling Claude | A paid run has to be a decision. The full run cost $0.35. |

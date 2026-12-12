@@ -1,3 +1,8 @@
+# The CRM with its integrations, all local:
+#   app      http://localhost:8020  CRM (API and web UI)
+#   mailpit  http://localhost:8025  mail server for testing: catches every e-mail, sends nothing out
+#   n8n      http://localhost:5678  automation: receives CRM webhooks, e-mails the shift lead
+# `docker compose up -d app` starts the CRM alone; its e-mails then stay in the demo database.
 services:
   app:
     build: .
@@ -5,11 +10,49 @@ services:
       - "8020:8020"
     volumes:
       - crmdata:/app/data
-    # Optional: CRM_AI_ENABLED=1 and ANTHROPIC_API_KEY in .env turn on the Claude assistant.
-    # Without them the assistant uses simple rules and nothing leaves the container.
+    environment:
+      CRM_SMTP_HOST: mailpit
+      CRM_SMTP_PORT: "1025"
+      CRM_MAILPIT_API: http://mailpit:8025
+      CRM_N8N_ENABLED: "1"
+      CRM_N8N_WEBHOOK_URL: http://n8n:5678/webhook/crm-events
+      CRM_WEBHOOK_SECRET: ${CRM_WEBHOOK_SECRET:-local-demo-only-change-me}
+    # Optional: CRM_AI_ENABLED=1 and ANTHROPIC_API_KEY in .env turn on Claude.
+    # Without them the assistant and triage use simple rules and nothing leaves your machine.
     env_file:
       - path: .env
         required: false
 
+  mailpit:
+    image: axllent/mailpit:v1.35
+    ports:
+      - "8025:8025"  # web UI and API
+      - "1025:1025"  # SMTP, e.g. to write to the CRM from your own mail client
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+      MP_MAX_MESSAGES: "2000"
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.5.6
+    ports:
+      - "5678:5678"
+    entrypoint: ["/bin/sh", "/import/entrypoint.sh"]
+    volumes:
+      - ./n8n:/import:ro
+      - n8ndata:/home/node/.n8n
+    environment:
+      CRM_WEBHOOK_SECRET: ${CRM_WEBHOOK_SECRET:-local-demo-only-change-me}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:-local-demo-only-change-me-n8n}
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      GENERIC_TIMEZONE: Europe/Bratislava
+      TZ: Europe/Bratislava
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      WEBHOOK_URL: http://localhost:5678/
+
 volumes:
   crmdata:
+  n8ndata:

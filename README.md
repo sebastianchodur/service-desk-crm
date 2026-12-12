@@ -1,14 +1,20 @@
 # Service Desk CRM
 
-**Zhrnutie po slovensky:** Ukážkové CRM a servisný desk pre vymyslenú firmu Vektra Servis, ktorá predáva a servisuje gastro techniku. Má šesť oddelení (Technické centrum, Zákaznícke centrum, IT podpora, Obchodné centrum, Fakturácia, Logistika) a 45 vymyslených používateľov, medzi ktorými sa dá prepínať a vidieť, čo kto smie. Tikety majú SLA termíny, internú poznámku aj odpoveď zákazníkovi, zlúčenie a eskaláciu. K tomu e-mailové schránky so šablónami, simulovaná SMS brána s doručenkami, záznam hovorov s telefónom v prehliadači, firmy a kontakty s celou históriou, obchodné príležitosti, úlohy, znalostná báza, reporty a audit. Nič sa skutočne neodosiela a všetky dáta sú vymyslené. Spustí sa jedným príkazom `docker compose up`.
+**Zhrnutie po slovensky:** Ukážkové CRM a servisný desk pre vymyslenú firmu Vektra Servis, ktorá predáva a servisuje gastro techniku. Má šesť oddelení (Technické centrum, Zákaznícke centrum, IT podpora, Obchodné centrum, Fakturácia, Logistika) a 45 vymyslených používateľov, medzi ktorými sa dá prepínať a vidieť, čo kto smie. Tikety majú SLA termíny, internú poznámku aj odpoveď zákazníkovi, zlúčenie a eskaláciu. K tomu e-mailové schránky so šablónami, simulovaná SMS brána s doručenkami, záznam hovorov s telefónom v prehliadači, firmy a kontakty s celou históriou, obchodné príležitosti, úlohy, znalostná báza, reporty a audit. Druhé kolo pridalo štyri veci: SLA, ktoré beží len v pracovnom čase a pozná slovenské sviatky; webhooky s HMAC podpisom, ktoré prijíma workflow v n8n a posiela e-mail vedúcemu zmeny; skutočný e-mail cez lokálny server Mailpit (SMTP von, prichádzajúca pošta sa sťahuje späť); a návrh zatriedenia e-mailov cez Claude s evalom proti pravidlám (Claude 100 % oddelení, pravidlá 35 %). Všetka pošta zostáva v Mailpite, nikam von neodchádza, a dáta sú vymyslené. Spustí sa jedným príkazom `docker compose up`.
 
-A service desk and CRM for a made-up company that sells and services kitchen equipment for restaurants and hotels. Six departments, 45 fictional users with roles, and a few months of generated history: 460 tickets, 478 emails, 294 text messages, 420 calls, 58 companies and 141 contacts. Everything you create (a ticket, a reply, an email, an SMS, a call) shows up in the ticket, in the customer timeline, in the reports and in the audit log. Nothing leaves the app: email, SMS and phone are simulated.
+A service desk and CRM for a made-up company that sells and services kitchen equipment for restaurants and hotels. Six departments, 45 fictional users with roles, and a few months of generated history: 460 tickets, 478 emails, 294 text messages, 420 calls, 58 companies and 141 contacts. Everything you create (a ticket, a reply, an email, an SMS, a call) shows up in the ticket, in the customer timeline, in the reports and in the audit log. Email goes through a real SMTP server (Mailpit, running locally), and webhooks reach a real n8n workflow; nothing leaves your machine. SMS and phone are simulated.
 
 ![Ticket list with saved views, status counts and filters](docs/screenshots/tickets.png)
 
 ```bash
-docker compose up --build      # then open http://localhost:8020
+docker compose up --build
 ```
+
+| Port | What |
+|---|---|
+| http://localhost:8020 | the CRM |
+| http://localhost:8025 | Mailpit: every email the CRM and n8n send, and the place to send mail *to* the CRM (SMTP on port 1025) |
+| http://localhost:5678 | n8n with the `CRM udalosti` workflow already imported and published (n8n asks you to create a local owner account on first visit) |
 
 The first start fills `data/crm.sqlite` (in a Docker volume) with the demo data. **Settings, Ukážkové dáta** resets it at any time.
 
@@ -30,7 +36,7 @@ Decisions and their reasons are in [docs/DECISIONS.md](docs/DECISIONS.md).
 | Knowledge base | Articles per department, views and helpful votes, used from the ticket composer |
 | Reports | Volume per day, SLA % per department, backlog age, categories, channels, CSAT, agent leaderboard, call, SMS and email stats, pipeline |
 | Audit | Every change with who, when and what, filterable |
-| Settings | SLA targets per tier and priority, email routing rules, templates, users and roles, departments and teams, data reset |
+| Settings | SLA targets per tier and priority and whether each runs 24/7 or in business hours, business hours and the list of days of rest, email routing rules, templates, users and roles, departments and teams, integrations (mail server status, webhooks, delivery log with retry), data reset |
 
 The user switcher in the top bar changes who you are. Agents and supervisors see their own department; managers and admins see all of them. Changing SLA targets needs a manager, routing rules a supervisor, roles an admin.
 
@@ -44,19 +50,73 @@ On a phone the tables collapse to the columns that matter and the menu moves beh
 
 <img src="docs/screenshots/mobile-tickets.png" width="260" alt="Ticket list on a phone"> <img src="docs/screenshots/mobile-ticket.png" width="260" alt="Ticket detail on a phone">
 
+## Integrations: business hours, webhooks, n8n, real email, AI triage
+
+```mermaid
+flowchart LR
+  C["Customer mail client"] -- SMTP --> MP[("Mailpit<br/>:1025 SMTP, :8025 UI/API")]
+  MP -- "HTTP API, every 3 s" --> CRM["CRM<br/>routing or Claude triage"]
+  CRM -- "SMTP replies" --> MP
+  CRM -- "outbox row in the same transaction" --> OB[("webhook_deliveries")]
+  OB -- "POST, X-CRM-Signature HMAC-SHA256<br/>retry 30 s, 2 min, 10 min, 1 h" --> N8N["n8n workflow<br/>verify signature, 200 or 401"]
+  N8N -- "escalated or urgent: SMTP" --> MP
+```
+
+**SLA in business hours.** Each SLA rule says whether its clock runs 24/7 or in business hours (Mon to Fri, 08:00 to 16:00 by default, editable in Settings). Business hours skip Slovak days of rest from Act 241/1993 Coll. § 2, with Easter computed, and they follow the 2026 amendment (§ 4b): 8 May and 15 September are working days in 2026 only. Premium contracts run 24/7, Business and Standard run in business hours. A Standard ticket that arrives on Saturday at 08:45 with an 8 hour target is due on Monday at 16:00. The ticket page says whether the clock is running right now.
+
+![SLA settings with the clock column and business hours](docs/screenshots/settings-sla.png)
+
+**Webhooks.** Ticket created, escalated and resolved events (plus a test event) are written to an outbox table in the same database transaction as the change, so an event is never sent for a change that rolled back, and never lost for one that committed. A background loop posts them with an `X-CRM-Signature: t=<unix time>,v1=<hex>` header, an HMAC-SHA256 of `"<t>.<raw body>"` with the webhook's secret, the same scheme Stripe uses. Failed deliveries retry after 30 s, 2 min, 10 min and 1 h, then stop as failed; Settings shows every attempt and can retry one by hand. The second webhook in the screenshot points at a host that does not exist, to show a retry waiting.
+
+![Integrations: mail server status, webhooks, delivery log](docs/screenshots/settings-integrations.png)
+
+**n8n.** The compose file starts n8n 3.5 with the workflow from [n8n/crm-events.json](n8n/crm-events.json) imported and published. A Code node recomputes the signature from the raw body and rejects anything older than 5 minutes or with a wrong signature with 401. Valid events get 200 at once; escalations and new urgent tickets then send an email to the shift lead through Mailpit.
+
+| | |
+|---|---|
+| ![The n8n workflow](docs/screenshots/n8n-workflow.png) | ![A run that verified the signature and sent the email](docs/screenshots/n8n-execution.png) |
+
+**Real email.** When `CRM_SMTP_HOST` is set (compose sets it), agent replies leave through SMTP and incoming mail is read from Mailpit's HTTP API every 3 seconds. Mailpit has no IMAP, so the reader uses its API; an IMAP reader would replace one small class. Each message is imported once (keyed by its Mailpit id). Mail to a department mailbox becomes a ticket; a reply whose subject carries `[TK-24363]` joins that ticket and reopens it. "Simulate inbound email" now really sends a message to Mailpit, so you can watch it arrive.
+
+| | |
+|---|---|
+| ![Mailpit with customer mail, replies and n8n notifications](docs/screenshots/mailpit-inbox.png) | ![The notification n8n sent](docs/screenshots/mailpit-n8n-notification.png) |
+
+**AI triage.** "Navrhnúť zatriedenie" on an email suggests department, category and priority with a one-line reason, and "Vytvoriť tiket podľa návrhu" creates the ticket with it. With `CRM_AI_ENABLED=1` and an API key, new inbound mail is triaged by Claude (`claude-opus-5-5`, `effort: low`, structured output validated by Pydantic) and the ticket gets an internal note saying so. Without a key, or on any error, the keyword rules decide, as before.
+
+### Triage eval
+
+[backend/evals](backend/evals) holds 48 labelled emails, eight per department: 9 contain a routing keyword, 23 describe the problem without one, 13 are tricky (a keyword that points to the wrong department, two topics in one mail), 3 are in English. `run_triage_eval.py` scores department, category and priority, and prints the cost estimate before it spends anything.
+
+| Engine | Department | Category | Priority exact | Priority within one step | Cost |
+|---|---|---|---|---|---|
+| Keyword rules, 48 cases | 35 % | 21 % | 54 % | 96 % | free |
+| Keyword rules, the 35 seed email templates | 54 % | 17 % | 60 % | 97 % | free |
+| Claude `claude-opus-5-5`, effort low, 48 cases | **100 %** | **98 %** | **88 %** | 100 % | $0.35 for the run (69k input, 3.5k output tokens), median 1.4 s per email |
+
+The rules get all keyword cases right and only 5 of 23 cases without a keyword, 3 of 13 tricky ones and none in English. Two caveats: the cases were written for this project by Claude, the same model family that is scored, so they likely read easier to it than real customer mail would; and 48 cases is small, so one mistake moves a score by 2 points. Results are in [backend/evals/results](backend/evals/results).
+
+```bash
+cd backend
+uv run python evals/run_triage_eval.py --engine rules
+uv run python evals/run_triage_eval.py --engine claude          # prints the estimate only
+uv run python evals/run_triage_eval.py --engine claude --yes    # needs ANTHROPIC_API_KEY, about $0.35
+```
+
 ## How it works
 
 ```mermaid
 flowchart LR
   UI["React UI<br/>hash routes, one global refresh"] -- "JSON, header X-Agent-Id" --> API["FastAPI<br/>tickets, comms, customers, work, admin"]
   API --> DB[("SQLite<br/>one file")]
-  API --> SLA["SLA clocks<br/>pause on pending"]
+  API --> SLA["SLA clocks<br/>24/7 or business hours, pause on pending"]
+  API --> OUT["Outbox<br/>webhooks, SMTP"]
   API --> SMS["Simulated SMS gateway<br/>segments, price, delivery"]
-  API -. "optional, off by default" .-> AI["Claude assistant<br/>summary and reply draft"]
+  API -. "optional, off by default" .-> AI["Claude<br/>summary, reply draft, triage"]
 ```
 
-- **SLA.** Each ticket gets a first response and a resolution deadline from the rule for its company tier (Premium, Business, Standard) and priority. Time counts 24/7. The last quarter of a window is "at risk". While a ticket waits for the customer the resolution clock stops, and the deadline moves by the time it waited. Changing priority recomputes the deadlines.
-- **Routing and assignment.** Inbound email is matched against keyword rules in order; the first match picks department, category and priority. New tickets go to the least loaded active agent in the team or department. Escalation moves the ticket to the supervisor of the target department.
+- **SLA.** Each ticket gets a first response and a resolution deadline from the rule for its company tier (Premium, Business, Standard) and priority. The rule also says whether time counts 24/7 or only in business hours (see above). The last quarter of a window is "at risk". While a ticket waits for the customer the resolution clock stops, and the deadline moves by the time it waited. Changing priority recomputes the deadlines.
+- **Routing and assignment.** Inbound email is matched against keyword rules in order; the first match picks department, category and priority. With AI enabled, Claude decides instead and the rules are the fallback. New tickets go to the least loaded active agent in the team or department. Escalation moves the ticket to the supervisor of the target department.
 - **SMS gateway.** Messages are checked for a valid +421 or +420 number and for the contact's SMS consent. Delivery is computed lazily from the creation time: queued, sent after 2 s, delivered after 6 s. Numbers ending in 99 fail at the operator, so the failure path is visible too.
 - **Demo data.** One seeded generator (`random.Random(7)`) builds everything relative to the current time, so the dashboard always looks like today. The same seed gives the same companies, people and tickets.
 - **AI assistant (optional).** The ticket page can summarize a ticket or draft a reply. Without a key it uses simple rules. With `CRM_AI_ENABLED=1` and `ANTHROPIC_API_KEY` in `.env` it calls Claude (`claude-opus-5-5`, `effort: low`) and falls back to the rules on any error. See [.env.example](.env.example).
@@ -64,7 +124,7 @@ flowchart LR
 ## Run without Docker
 
 ```bash
-cd backend && uv sync && uv run crm serve          # API and built UI on :8020
+cd backend && uv sync && uv run crm serve          # API and built UI on :8020 (simulated mail, no SMTP)
 cd frontend && npm install && npm run dev          # dev server on :5180, proxies /api
 ```
 
@@ -77,10 +137,10 @@ cd backend && uv run pytest -q && uv run ruff check src tests && uv run mypy src
 cd frontend && npm test && npx oxlint src && npm run build
 ```
 
-28 backend tests cover the SLA clocks and pausing, SMS encoding, segments and delivery, seed determinism, routing, auto-assignment, department visibility, role checks, merge, escalation, bulk changes, calls with follow-ups, report counts after a new ticket, the assistant without a key, and reset. CI runs both suites and checks that the Docker image starts and seeds.
+61 backend tests cover the SLA clocks and pausing, business hours across weekends, Easter and the 2026 exceptions, webhook signing, retries and the outbox, SMTP sending and Mailpit import with a fake server, triage with a fake Claude client and its fallback, SMS encoding, segments and delivery, seed determinism, routing, auto-assignment, department visibility, role checks, merge, escalation, bulk changes, calls with follow-ups, report counts after a new ticket, the assistant without a key, and reset. CI runs both suites and checks that the Docker image starts and seeds.
 
 ## Stack
 
-Python 3.12, FastAPI, SQLAlchemy 2, SQLite, uv, ruff, mypy, pytest. React 19, TypeScript, Vite, Tailwind CSS 4, IBM Plex Sans, vitest, oxlint. Docker and GitHub Actions.
+Python 3.12, FastAPI, SQLAlchemy 2, SQLite, uv, ruff, mypy, pytest. React 19, TypeScript, Vite, Tailwind CSS 4, IBM Plex Sans, vitest, oxlint. Mailpit, n8n, Docker and GitHub Actions.
 
 All companies, people, phone numbers and emails are invented. Domains end in `.demo`.

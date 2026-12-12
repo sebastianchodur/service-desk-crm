@@ -1,0 +1,236 @@
+{
+  "id": "crmEventsFlow01",
+  "name": "CRM udalosti: overenie podpisu a oznámenie e-mailom",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Bratislava"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Webhook z CRM",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "5b0c7a52-3d0e-4c39-9d1a-7c3a0e5f2b11",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "crm-events",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "name": "Overiť podpis",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Overí podpis CRM: HMAC-SHA256(secret, \"<t>.<surové telo>\") a vek správy do 5 minút.\nconst crypto = require('crypto');\nconst item = $input.first();\nconst headers = item.json.headers || {};\nconst secret = $env.CRM_WEBHOOK_SECRET || '';\nconst parts = Object.fromEntries(\n  String(headers['x-crm-signature'] || '').split(',').map((p) => p.split('=', 2)),\n);\nconst raw = await this.helpers.getBinaryDataBuffer(0, 'data');\nconst expected = crypto.createHmac('sha256', secret).update(`${parts.t}.`).update(raw).digest('hex');\nconst fresh = Math.abs(Date.now() / 1000 - Number(parts.t)) < 300;\nconst given = String(parts.v1 || '');\nconst valid =\n  fresh && given.length === expected.length &&\n  crypto.timingSafeEqual(Buffer.from(given), Buffer.from(expected));\nlet body = {};\ntry { body = JSON.parse(raw.toString('utf8')); } catch (e) { body = {}; }\nconst d = body.data || {};\nconst notify = valid && (body.event === 'ticket.escalated' || (body.event === 'ticket.created' && d.priority === 'urgent'));\nreturn [{ json: { valid, notify, event: body.event, delivery: headers['x-crm-delivery'], data: d } }];\n"
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Podpis platí?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "n4",
+      "name": "Odpovedať 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, delivery: $json.delivery } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "n5",
+      "name": "Odmietnuť 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'neplatný podpis' } }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    },
+    {
+      "id": "n6",
+      "name": "Treba oznámiť?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $('Overiť podpis').first().json.notify }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "n7",
+      "name": "E-mail vedúcemu smeny",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1200,
+        -180
+      ],
+      "parameters": {
+        "fromEmail": "n8n@vektra-servis.demo",
+        "toEmail": "veduci-smeny@vektra-servis.demo",
+        "subject": "={{ ($('Overiť podpis').first().json.event === 'ticket.escalated' ? 'Eskalácia' : 'Urgentný tiket') + ' ' + $('Overiť podpis').first().json.data.number + ': ' + $('Overiť podpis').first().json.data.subject }}",
+        "emailFormat": "text",
+        "text": "={{ [\n  ($('Overiť podpis').first().json.event === 'ticket.escalated' ? 'Tiket bol eskalovaný.' : 'Prišiel urgentný tiket.'),\n  '',\n  'Tiket: ' + $('Overiť podpis').first().json.data.number + ' – ' + $('Overiť podpis').first().json.data.subject,\n  'Oddelenie: ' + ($('Overiť podpis').first().json.data.department_name || $('Overiť podpis').first().json.data.department),\n  'Priorita: ' + ({ low: 'nízka', normal: 'normálna', high: 'vysoká', urgent: 'urgentná' }[$('Overiť podpis').first().json.data.priority] || $('Overiť podpis').first().json.data.priority),\n  'Zákazník: ' + ($('Overiť podpis').first().json.data.company || 'bez firmy') + ' (' + ($('Overiť podpis').first().json.data.company_tier || '-') + ')',\n  'Rieši: ' + ($('Overiť podpis').first().json.data.assignee || 'nepridelené'),\n  'Termín vyriešenia: ' + DateTime.fromISO($('Overiť podpis').first().json.data.resolution_due).toFormat('d. M. yyyy HH:mm'),\n  '',\n  'Otvoriť v CRM: ' + $('Overiť podpis').first().json.data.url,\n  '',\n  'Odoslal n8n workflow „CRM udalosti“, doručenie ' + $('Overiť podpis').first().json.delivery + '.'\n].join('\\n') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "smtp": {
+          "id": "mailpitSmtp00001",
+          "name": "Mailpit SMTP (lokálny, bez hesla)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook z CRM": {
+      "main": [
+        [
+          {
+            "node": "Overiť podpis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Overiť podpis": {
+      "main": [
+        [
+          {
+            "node": "Podpis platí?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Podpis platí?": {
+      "main": [
+        [
+          {
+            "node": "Odpovedať 200",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Odmietnuť 401",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odpovedať 200": {
+      "main": [
+        [
+          {
+            "node": "Treba oznámiť?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Treba oznámiť?": {
+      "main": [
+        [
+          {
+            "node": "E-mail vedúcemu smeny",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  }
+}
