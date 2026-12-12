@@ -3,6 +3,7 @@ import { api, refreshAll, useData, useVersion, type Meta } from './api'
 import { ROLE } from './labels'
 import { Audit } from './pages/Audit'
 import { Calls, DialerHost } from './pages/Calls'
+import { Coaching } from './pages/Coaching'
 import { Companies, CompanyDetail } from './pages/Companies'
 import { Contacts } from './pages/Contacts'
 import { Dashboard } from './pages/Dashboard'
@@ -27,6 +28,7 @@ const NAV: [string, string][] = [
   ['companies', 'Firmy'],
   ['contacts', 'Kontakty'],
   ['pipeline', 'Obchod'],
+  ['coaching', 'Obchodné hovory'],
   ['tasks', 'Úlohy a kalendár'],
   ['kb', 'Znalostná báza'],
   ['reports', 'Reporty'],
@@ -86,6 +88,8 @@ function Page({ route }: { route: string[] }) {
       return <Contacts contactId={id ? Number(id) : null} />
     case 'pipeline':
       return <Pipeline />
+    case 'coaching':
+      return <Coaching route={route} />
     case 'tasks':
       return <Tasks />
     case 'kb':

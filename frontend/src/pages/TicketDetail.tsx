@@ -86,7 +86,7 @@ function Conversation({ t }: { t: TD }) {
               </li>
             )
           const who =
-            m.kind === 'customer' ? `${m.author ?? 'Zákazník'}, zákazník` : m.kind === 'note' ? `${m.author}, interná poznámka` : `${m.author}, odpoveď`
+            m.kind === 'customer' ? `${m.author ?? 'Zákazník'}, zákazník` : m.kind === 'note' ? `${m.author ?? 'Systém'}, interná poznámka` : `${m.author ?? 'Systém'}, odpoveď`
           return (
             <li key={m.id} className={`border-b border-line px-4 py-3 last:border-0 ${m.kind === 'note' ? 'bg-[#fbf7ec]' : ''}`}>
               <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
