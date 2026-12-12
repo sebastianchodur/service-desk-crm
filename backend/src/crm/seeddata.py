@@ -973,6 +973,9 @@ SLA_RULES: list[tuple[str, str, int, int]] = [
     ("standard", "low", 24 * 60, 168 * 60),
 ]
 
+# Premium contracts are served around the clock, the others in business hours.
+SLA_CALENDAR = {"premium": "24x7", "business": "business", "standard": "business"}
+
 # keyword, department code, category, priority
 ROUTING_RULES: list[tuple[str, str, str, str]] = [
     ("nechladí", "TECH", "Porucha chladenia", "urgent"),

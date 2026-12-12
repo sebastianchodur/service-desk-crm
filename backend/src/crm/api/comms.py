@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import random
+import re
+import smtplib
 from collections import Counter
 from datetime import datetime, timedelta
 from typing import Any
@@ -12,7 +14,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
-from crm import clock, sms
+from crm import clock, hours, mail, sla, sms, triage
 from crm.api.core import DB, Lookup, Me, audit, iso, template_values, visible_departments
 from crm.api.tickets import TicketCreate, create_ticket, send_sms
 from crm.models import (
@@ -54,6 +56,8 @@ def email_row(e: Email, lk: Lookup) -> dict[str, Any]:
         "ticket_id": e.ticket_id,
         "attachments": e.attachments,
         "created_at": iso(e.created_at),
+        "transport": e.transport,
+        "transport_error": e.transport_error,
     }
 
 
@@ -227,6 +231,7 @@ def send_email(data: EmailIn, s: DB, me: Me) -> dict[str, Any]:
 class ToTicketIn(BaseModel):
     department_id: int | None = None
     priority: str | None = None
+    category: str | None = None
 
 
 def route(s: Session, text: str) -> RoutingRule | None:
@@ -237,6 +242,33 @@ def route(s: Session, text: str) -> RoutingRule | None:
         if r.keyword.lower() in low:
             return r
     return None
+
+
+def triage_rules(s: Session) -> list[triage.Rule]:
+    codes = {d.id: d.code for d in s.scalars(select(Department))}
+    return [
+        (r.keyword, codes[r.department_id], r.category, r.priority)
+        for r in s.scalars(
+            select(RoutingRule).where(RoutingRule.active.is_(True)).order_by(RoutingRule.position)
+        )
+    ]
+
+
+def dept_by_code(s: Session, code: str) -> Department:
+    d = s.scalars(select(Department).where(Department.code == code)).first()
+    assert d is not None
+    return d
+
+
+@router.post("/emails/{eid}/triage")
+def triage_email(eid: int, s: DB, me: Me) -> dict[str, Any]:
+    """Suggest department, category and priority. Claude when switched on, else rules."""
+    e = s.get(Email, eid)
+    if e is None:
+        raise HTTPException(404, "E-mail neexistuje")
+    r = triage.triage(e.subject, e.body, triage_rules(s))
+    d = dept_by_code(s, r.department)
+    return {**r.as_dict(), "department_id": d.id, "department_name": d.name}
 
 
 @router.post("/emails/{eid}/to-ticket")
@@ -258,7 +290,7 @@ def email_to_ticket(eid: int, body: ToTicketIn, s: DB, me: Me) -> dict[str, Any]
             department_id=body.department_id
             or (rule.department_id if rule else e.mailbox_department_id),
             priority=body.priority or (rule.priority if rule else "normal"),
-            category=rule.category if rule else "Všeobecné",
+            category=body.category or (rule.category if rule else "Všeobecné"),
             channel="email",
             attachments=e.attachments,
         ),
@@ -269,70 +301,178 @@ def email_to_ticket(eid: int, body: ToTicketIn, s: DB, me: Me) -> dict[str, Any]
     return {"ticket_id": t.id}
 
 
-@router.post("/simulate/inbound-email")
-def simulate_inbound_email(s: DB, me: Me) -> dict[str, Any]:
-    """A customer writes in. Routing rules pick the department and create a ticket."""
-    r = random.Random()
-    contact = r.choice(list(s.scalars(select(Contact))))
-    code = r.choice(list(TICKET_SCENARIOS))
-    _cat, subject, body, _w, _tags = r.choice(TICKET_SCENARIOS[code])
+TICKET_TAG = re.compile(r"\[(TK-\d+)\]")
+
+
+def receive_email(
+    s: Session,
+    *,
+    from_name: str,
+    from_addr: str,
+    dept: Department | None,
+    subject: str,
+    body: str,
+    transport: str = "demo",
+    external_id: str | None = None,
+) -> dict[str, Any]:
+    """One inbound e-mail, from the simulator or from the mail server.
+
+    A [TK-…] tag in the subject joins the e-mail to that ticket and reopens it when it
+    was waiting or resolved. Otherwise routing rules may create a new ticket; without a
+    matching rule the e-mail waits in the department inbox.
+    """
     now = clock.now()
-    rule = route(s, f"{subject} {body}")
-    dept = (
-        s.get(Department, rule.department_id)
-        if rule
-        else s.scalars(select(Department).where(Department.code == "CUST")).first()
+    contact = s.scalars(select(Contact).where(Contact.email == from_addr.lower())).first()
+    tag = TICKET_TAG.search(subject)
+    existing = (
+        s.scalars(select(Ticket).where(Ticket.number == tag.group(1))).first() if tag else None
     )
+    rule = None if existing else route(s, f"{subject} {body}")
+    # (department id, priority, category, how) when a new ticket should be created
+    plan: tuple[int, str, str, str] | None = None
+    ai_reason = None
+    if existing is None and triage.ai_enabled():
+        r = triage.triage(subject, body, triage_rules(s))
+        if r.engine == "claude":
+            plan = (dept_by_code(s, r.department).id, r.priority, r.category, "AI triáž")
+            ai_reason = r.reason
+    if plan is None and rule:
+        plan = (rule.department_id, rule.priority, rule.category, f"pravidlo „{rule.keyword}“")
+    if existing:
+        dept = s.get(Department, existing.department_id)
+    elif plan:
+        dept = s.get(Department, plan[0])
+    if dept is None:
+        dept = s.scalars(select(Department).where(Department.code == "CUST")).first()
     assert dept is not None
+    display = contact.name if contact else (from_name or from_addr)
     e = Email(
         thread_key=f"in-{int(now.timestamp())}",
         direction="in",
         folder="inbox",
         mailbox_department_id=dept.id,
-        from_addr=f"{contact.name} <{contact.email}>",
+        from_addr=f"{display} <{from_addr}>",
         to_addr=dept.mailbox,
-        subject=subject,
+        subject=subject[:200],
         body=body,
         read=False,
-        company_id=contact.company_id,
-        contact_id=contact.id,
+        company_id=contact.company_id if contact else None,
+        contact_id=contact.id if contact else None,
         created_at=now,
+        transport=transport,
+        external_id=external_id,
     )
     s.add(e)
     s.flush()
+    e.thread_key = f"in-{e.id}"  # unique: several e-mails can arrive in the same second
     ticket_id = None
-    if rule:
+    how = "bez pravidla"
+    if existing:
+        t = existing
+        s.add(
+            TicketMessage(
+                ticket_id=t.id,
+                kind="customer",
+                contact_id=contact.id if contact else None,
+                body=body,
+                created_at=now,
+            )
+        )
+        if t.status in sla.PAUSED_STATUSES | sla.DONE_STATUSES | {"on_hold"}:
+            t.sla_paused_at, t.resolution_due = sla.on_status_change(
+                t.status,
+                "open",
+                paused_at=t.sla_paused_at,
+                resolution_due=t.resolution_due,
+                now=now,
+                cal=hours.calendar(t.sla_calendar),
+            )
+            s.add(
+                TicketMessage(
+                    ticket_id=t.id,
+                    kind="system",
+                    body="Zákazník odpovedal e-mailom, tiket je znova otvorený.",
+                    created_at=now,
+                )
+            )
+            t.status, t.resolved_at = "open", None
+        t.updated_at = now
+        e.ticket_id = ticket_id = t.id
+        e.thread_key = f"th-{t.id}"
+        how = f"odpoveď k {t.number}"
+    elif plan:
+        dept_id, prio, cat, how = plan
         t = create_ticket(
             s,
             None,
             TicketCreate(
-                subject=subject,
+                subject=subject[:200],
                 body=body,
-                contact_id=contact.id,
-                department_id=rule.department_id,
-                priority=rule.priority,
-                category=rule.category,
+                contact_id=contact.id if contact else None,
+                department_id=dept_id,
+                priority=prio,
+                category=cat,
                 channel="email",
             ),
         )
+        if ai_reason:
+            s.add(
+                TicketMessage(
+                    ticket_id=t.id,
+                    kind="note",
+                    body=f"Zatriedil Claude ({triage.MODEL}): {ai_reason}",
+                    created_at=now,
+                )
+            )
         e.ticket_id = ticket_id = t.id
         e.thread_key = f"th-{t.id}"
-    audit(
-        s,
-        None,
-        "email.received",
-        "email",
-        e.id,
-        f"Prijatý e-mail od {contact.name}"
-        + (f", pravidlo „{rule.keyword}“" if rule else ", bez pravidla"),
-    )
-    s.commit()
+    audit(s, None, "email.received", "email", e.id, f"Prijatý e-mail od {display}, {how}")
     return {
         "email_id": e.id,
         "ticket_id": ticket_id,
         "department": dept.name,
         "rule": rule.keyword if rule else None,
+        "engine": "claude" if ai_reason else "rules",
+        "joined": existing is not None,
     }
+
+
+@router.post("/simulate/inbound-email")
+def simulate_inbound_email(s: DB, me: Me) -> dict[str, Any]:
+    """A customer writes in. With a mail server the e-mail really goes through SMTP and
+    the background loop picks it up; without one it is stored directly."""
+    r = random.Random()
+    contact = r.choice(list(s.scalars(select(Contact))))
+    code = r.choice(list(TICKET_SCENARIOS))
+    _cat, subject, body, _w, _tags = r.choice(TICKET_SCENARIOS[code])
+    if mail.enabled():
+        rule = route(s, f"{subject} {body}")
+        target = s.get(Department, rule.department_id) if rule else None
+        target = target or s.scalars(select(Department).where(Department.code == "CUST")).first()
+        assert target is not None
+        try:
+            mail.smtp_send(
+                mail.customer_message(contact.name, contact.email, target.mailbox, subject, body)
+            )
+        except (OSError, smtplib.SMTPException) as err:
+            raise HTTPException(502, f"SMTP server neodpovedá: {err}") from err
+        return {
+            "email_id": None,
+            "ticket_id": None,
+            "via": "smtp",
+            "to": target.mailbox,
+            "subject": subject,
+        }
+    result = receive_email(
+        s,
+        from_name=contact.name,
+        from_addr=contact.email,
+        dept=None,
+        subject=subject,
+        body=body,
+    )
+    s.commit()
+    return {**result, "via": "demo"}
 
 
 # ---- templates ---------------------------------------------------------------------------

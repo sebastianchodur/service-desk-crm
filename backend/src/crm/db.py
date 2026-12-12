@@ -6,7 +6,7 @@ import os
 from collections.abc import Iterator
 from pathlib import Path
 
-from sqlalchemy import Engine, create_engine, event
+from sqlalchemy import Engine, create_engine, event, inspect
 from sqlalchemy.orm import Session, sessionmaker
 
 from crm.models import Base
@@ -41,6 +41,20 @@ class Database:
 
     def drop_all(self) -> None:
         Base.metadata.drop_all(self.engine)
+
+    def schema_outdated(self) -> bool:
+        """True when the file has tables from an older version (a table or column is missing)."""
+        insp = inspect(self.engine)
+        existing = set(insp.get_table_names())
+        if not existing:
+            return False
+        for table in Base.metadata.sorted_tables:
+            if table.name not in existing:
+                return True
+            have = {c["name"] for c in insp.get_columns(table.name)}
+            if any(col.name not in have for col in table.columns):
+                return True
+        return False
 
     def session(self) -> Iterator[Session]:
         with self.sessions() as s:

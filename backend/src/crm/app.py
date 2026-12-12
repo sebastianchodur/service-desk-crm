@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
+import logging
 import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -12,7 +15,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 
-from crm.api import admin, comms, customers, tickets, work
+from crm import hours, mail, webhooks
+from crm.api import admin, comms, customers, integrations, tickets, work
 from crm.db import Database
 from crm.models import Agent
 from crm.seed import seed
@@ -22,20 +26,53 @@ WEB_DIST = Path(
 )
 
 
-def create_app(db: Database | None = None) -> FastAPI:
+log = logging.getLogger("crm")
+
+
+def create_app(db: Database | None = None, background: bool = True) -> FastAPI:
+    """`background=False` turns off the webhook sender loop (tests drive it by hand)."""
     database = db or Database()
+
+    def send_due() -> None:
+        with database.sessions() as s:
+            webhooks.dispatch_due(s)
+            mail.tick(s)
+
+    async def sender_loop() -> None:
+        while True:
+            try:
+                await asyncio.to_thread(send_due)
+            except Exception:  # keep the loop alive; the next round tries again
+                log.exception("webhook sender failed")
+            await asyncio.sleep(3)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        if database.schema_outdated():
+            # A demo database from an older version: rebuild it from the seed.
+            database.drop_all()
         database.create_all()
         with database.sessions() as s:
             if not s.scalar(select(func.count()).select_from(Agent)):
                 seed(s)
+            hours.load(s)
+        task = asyncio.create_task(sender_loop()) if background else None
         yield
+        if task:
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
 
     app = FastAPI(title="Service Desk CRM", version="0.1.0", lifespan=lifespan)
     app.state.db = database
-    for r in (tickets.router, comms.router, customers.router, work.router, admin.router):
+    for r in (
+        tickets.router,
+        comms.router,
+        customers.router,
+        work.router,
+        admin.router,
+        integrations.router,
+    ):
         app.include_router(r)
 
     @app.get("/api/health")

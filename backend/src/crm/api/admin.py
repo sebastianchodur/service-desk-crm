@@ -10,7 +10,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 
-from crm import assist, clock
+from crm import assist, clock, hours, sla
 from crm.api.core import (
     DB,
     OPEN_STATUSES,
@@ -421,6 +421,7 @@ def get_sla(s: DB, me: Me) -> list[dict[str, Any]]:
             "priority": r.priority,
             "first_response_min": r.first_response_min,
             "resolution_min": r.resolution_min,
+            "calendar": r.calendar,
         }
         for r in s.scalars(select(SlaRule).order_by(SlaRule.id))
     ]
@@ -430,6 +431,7 @@ class SlaIn(BaseModel):
     id: int
     first_response_min: int = Field(ge=5)
     resolution_min: int = Field(ge=15)
+    calendar: str | None = Field(default=None, pattern="^(24x7|business)$")
 
 
 @router.put("/settings/sla")
@@ -437,9 +439,11 @@ def put_sla(rules: list[SlaIn], s: DB, me: Me) -> list[dict[str, Any]]:
     require(me, "manager")
     for r in rules:
         row = s.get(SlaRule, r.id)
-        if row and (row.first_response_min, row.resolution_min) != (
+        cal = r.calendar or (row.calendar if row else "24x7")
+        if row and (row.first_response_min, row.resolution_min, row.calendar) != (
             r.first_response_min,
             r.resolution_min,
+            cal,
         ):
             if r.resolution_min < r.first_response_min:
                 raise HTTPException(422, "Vyriešenie nemôže byť skôr ako prvá odpoveď")
@@ -449,11 +453,42 @@ def put_sla(rules: list[SlaIn], s: DB, me: Me) -> list[dict[str, Any]]:
                 "settings.sla",
                 "sla",
                 row.id,
-                f"SLA {row.tier}/{row.priority}: {r.first_response_min} min / {r.resolution_min} min",
+                f"SLA {row.tier}/{row.priority} na {r.first_response_min} a {r.resolution_min} min ({cal})",
             )
             row.first_response_min, row.resolution_min = r.first_response_min, r.resolution_min
+            row.calendar = cal
     s.commit()
     return get_sla(s, me)
+
+
+@router.get("/settings/hours")
+def get_hours(s: DB, me: Me) -> dict[str, Any]:
+    """Business hours and the Slovak days of rest for this year and the next one."""
+    year = clock.now().year
+    days = [
+        {"date": d.isoformat(), "name": name}
+        for y in (year, year + 1)
+        for d, name in sla.days_of_rest(y).items()
+    ]
+    return {**hours.as_dict(), "workdays": "Po až Pi", "days_of_rest": days}
+
+
+class HoursIn(BaseModel):
+    opens: str = Field(pattern=r"^\d{2}:\d{2}$")
+    closes: str = Field(pattern=r"^\d{2}:\d{2}$")
+
+
+@router.put("/settings/hours")
+def put_hours(body: HoursIn, s: DB, me: Me) -> dict[str, Any]:
+    """New hours apply to deadlines computed from now on; existing deadlines stay."""
+    require(me, "manager")
+    try:
+        hours.save(s, body.opens, body.closes)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    audit(s, me, "settings.hours", "sla", None, f"Pracovné hodiny {body.opens} až {body.closes}")
+    s.commit()
+    return get_hours(s, me)
 
 
 @router.get("/settings/routing")
@@ -544,5 +579,6 @@ def reset(request: Request, s: DB, me: Me) -> dict[str, Any]:
     db.create_all()
     with db.sessions() as fresh:
         seed(fresh)
+        hours.load(fresh)
         n = fresh.scalar(select(func.count()).select_from(Ticket))
     return {"ok": True, "tickets": n}

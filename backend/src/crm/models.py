@@ -9,6 +9,16 @@ from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, Stri
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
+def _email_transport(ctx: Any) -> str:
+    """New outgoing sent mail waits for SMTP when a mail server is configured."""
+    from crm import mail
+
+    p = ctx.get_current_parameters()
+    if mail.should_queue() and p.get("direction") == "out" and p.get("folder") == "sent":
+        return "queued"
+    return "demo"
+
+
 class Base(DeclarativeBase):
     type_annotation_map = {dict[str, Any]: JSON, list[str]: JSON}  # noqa: RUF012
 
@@ -129,6 +139,7 @@ class Ticket(Base):
     merged_into_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"))
     escalated: Mapped[bool] = mapped_column(Boolean, default=False)
     satisfaction: Mapped[int | None] = mapped_column(Integer)  # 1-5 after resolution
+    sla_calendar: Mapped[str] = mapped_column(String(10), default="24x7")  # 24x7 | business
 
 
 class TicketMessage(Base):
@@ -163,6 +174,10 @@ class Email(Base):
     ticket_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"))
     attachments: Mapped[list[str]] = mapped_column(default=list)
     created_at: Mapped[datetime] = mapped_column(DateTime)
+    # demo: stored only | queued: waiting for SMTP | smtp: sent | smtp_failed | mailpit: received
+    transport: Mapped[str] = mapped_column(String(12), default=_email_transport)
+    transport_error: Mapped[str | None] = mapped_column(String(300))
+    external_id: Mapped[str | None] = mapped_column(String(80), index=True)
 
 
 class Sms(Base):
@@ -285,6 +300,7 @@ class SlaRule(Base):
     priority: Mapped[str] = mapped_column(String(8))
     first_response_min: Mapped[int] = mapped_column(Integer)
     resolution_min: Mapped[int] = mapped_column(Integer)
+    calendar: Mapped[str] = mapped_column(String(10), default="24x7")  # 24x7 | business
 
 
 class RoutingRule(Base):
@@ -318,3 +334,41 @@ class AuditLog(Base):
     entity: Mapped[str] = mapped_column(String(20))
     entity_id: Mapped[int | None] = mapped_column(Integer)
     summary: Mapped[str] = mapped_column(String(300))
+
+
+class Setting(Base):
+    """Small key-value settings, e.g. business hours."""
+
+    __tablename__ = "settings"
+    key: Mapped[str] = mapped_column(String(40), primary_key=True)
+    value: Mapped[dict[str, Any]] = mapped_column(default=dict)
+
+
+class Webhook(Base):
+    """An outbound webhook: CRM events are POSTed as signed JSON to the URL."""
+
+    __tablename__ = "webhooks"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(80))
+    url: Mapped[str] = mapped_column(String(300))
+    secret: Mapped[str] = mapped_column(String(80))  # HMAC key, generated per webhook
+    events: Mapped[list[str]] = mapped_column(default=list)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class WebhookDelivery(Base):
+    """One event for one webhook, with its retry state."""
+
+    __tablename__ = "webhook_deliveries"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    webhook_id: Mapped[int] = mapped_column(ForeignKey("webhooks.id"))
+    event: Mapped[str] = mapped_column(String(40))
+    payload: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    status: Mapped[str] = mapped_column(String(10), default="pending")  # pending|delivered|failed
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    response_code: Mapped[int | None] = mapped_column(Integer)
+    error: Mapped[str | None] = mapped_column(String(300))
+    next_attempt_at: Mapped[datetime | None] = mapped_column(DateTime)
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+    delivered_at: Mapped[datetime | None] = mapped_column(DateTime)

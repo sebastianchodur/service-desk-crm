@@ -242,3 +242,29 @@ def test_reset_restores_seed(client: TestClient) -> None:
     r = client.post("/api/admin/reset", headers=as_user(ADMIN))
     assert r.status_code == 200
     assert r.json()["tickets"] > 300
+
+
+def test_business_tier_ticket_uses_business_hours(client: TestClient) -> None:
+    companies = client.get("/api/companies?page_size=100").json()["items"]
+    std = next(c for c in companies if c["tier"] == "standard")
+    prem = next(c for c in companies if c["tier"] == "premium")
+    assert new_ticket(client, company_id=std["id"])["sla"]["calendar"] == "business"
+    assert new_ticket(client, company_id=prem["id"])["sla"]["calendar"] == "24x7"
+
+
+def test_business_hours_settings(client: TestClient) -> None:
+    h = client.get("/api/settings/hours").json()
+    assert h["opens"] == "08:00" and any(d["name"] == "Veľký piatok" for d in h["days_of_rest"])
+    body = {"opens": "07:30", "closes": "15:30"}
+    assert (
+        client.put("/api/settings/hours", json=body, headers=as_user(AGENT_TECH)).status_code == 403
+    )
+    assert (
+        client.put("/api/settings/hours", json=body, headers=as_user(MANAGER)).json()["opens"]
+        == "07:30"
+    )
+    bad = {"opens": "16:00", "closes": "08:00"}
+    assert client.put("/api/settings/hours", json=bad, headers=as_user(MANAGER)).status_code == 422
+    client.put(
+        "/api/settings/hours", json={"opens": "08:00", "closes": "16:00"}, headers=as_user(MANAGER)
+    )

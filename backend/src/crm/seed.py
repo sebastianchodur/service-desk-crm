@@ -12,8 +12,8 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
+from crm import hours, mail, sla, sms, webhooks
 from crm import seeddata as D
-from crm import sla, sms
 from crm.models import (
     Agent,
     Article,
@@ -29,6 +29,7 @@ from crm.models import (
     Order,
     RoutingRule,
     SavedView,
+    Setting,
     SlaRule,
     Sms,
     Task,
@@ -170,7 +171,16 @@ class Seeder:
 
     def rules(self) -> None:
         for tier, prio, fr, res in D.SLA_RULES:
-            self.s.add(SlaRule(tier=tier, priority=prio, first_response_min=fr, resolution_min=res))
+            self.s.add(
+                SlaRule(
+                    tier=tier,
+                    priority=prio,
+                    first_response_min=fr,
+                    resolution_min=res,
+                    calendar=D.SLA_CALENDAR[tier],
+                )
+            )
+        self.s.add(Setting(key=hours.KEY, value=dict(hours.DEFAULT)))
         for i, (kw, code, cat, prio) in enumerate(D.ROUTING_RULES):
             self.s.add(
                 RoutingRule(
@@ -315,7 +325,8 @@ class Seeder:
             prio = self.r.choices(["low", "normal", "high", "urgent"], weights=pw)[0]
             created = self.past(DAYS, 1.6)
             target = self.sla_map[(company.tier, prio)]
-            first_due, res_due = sla.deadlines(created, target)
+            cal_name = D.SLA_CALENDAR[company.tier]
+            first_due, res_due = sla.deadlines(created, target, hours.calendar(cal_name))
             age_h = (self.now - created).total_seconds() / 3600
             channel = self.r.choices(
                 ["email", "phone", "web", "sms", "chat"], weights=[9, 6, 4, 1, 2]
@@ -393,6 +404,7 @@ class Seeder:
                 first_responded_at=first_resp,
                 resolved_at=resolved_at,
                 sla_paused_at=paused,
+                sla_calendar=cal_name,
                 satisfaction=self.r.choices([5, 4, 3, 2, 1], weights=[10, 6, 2, 1, 1])[0]
                 if resolved_at and self.r.random() < 0.55
                 else None,
@@ -910,10 +922,13 @@ class Seeder:
         self.knowledge()
         self.views()
         self.logins()
+        webhooks.seed_hooks(self.s, self.now)
         self.s.commit()
 
 
 def seed(s: Session, *, seed: int = 7, now: datetime | None = None) -> None:
     from crm import clock
 
-    Seeder(s, seed, now or clock.now()).run()
+    hours.reset_default()  # the demo data always uses the default business hours
+    with mail.suppressed():
+        Seeder(s, seed, now or clock.now()).run()

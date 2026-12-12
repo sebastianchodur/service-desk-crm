@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
-from crm import assist, clock, sla, sms
+from crm import assist, clock, hours, sla, sms, webhooks
 from crm.api.core import (
     DB,
     OPEN_STATUSES,
@@ -19,7 +19,7 @@ from crm.api.core import (
     Me,
     audit,
     iso,
-    sla_target,
+    sla_rule,
     ticket_row,
     ticket_sla,
     visible_departments,
@@ -224,8 +224,8 @@ def create_ticket(
         raise HTTPException(422, "Neznáma priorita")
     if s.get(Department, data.department_id) is None:
         raise HTTPException(422, "Neznáme oddelenie")
-    target = sla_target(s, company.tier if company else "standard", data.priority)
-    first_due, res_due = sla.deadlines(now, target)
+    target, cal_name = sla_rule(s, company.tier if company else "standard", data.priority)
+    first_due, res_due = sla.deadlines(now, target, hours.calendar(cal_name))
     assignee = s.get(Agent, data.assignee_id) if data.assignee_id else None
     if assignee is None and data.auto_assign:
         assignee = auto_assignee(s, data.department_id, data.team_id)
@@ -249,6 +249,7 @@ def create_ticket(
         updated_at=now,
         first_response_due=first_due,
         resolution_due=res_due,
+        sla_calendar=cal_name,
     )
     s.add(t)
     s.flush()
@@ -265,6 +266,7 @@ def create_ticket(
     )
     who = me.name if me else "systém"
     audit(s, me, "ticket.created", "ticket", t.id, f"{t.number} vytvoril(a) {who}")
+    webhooks.emit_ticket(s, "ticket.created", t)
     if assignee:
         audit(
             s,
@@ -489,15 +491,22 @@ def apply_changes(s: Session, t: Ticket, ch: TicketPatch, me: Agent) -> list[str
     now = clock.now()
     lk = Lookup(s)
     done: list[str] = []
+    resolved_now = False
     if ch.status and ch.status != t.status:
         if ch.status not in STATUSES:
             raise HTTPException(422, "Neznámy stav")
         old = t.status
         t.sla_paused_at, t.resolution_due = sla.on_status_change(
-            old, ch.status, paused_at=t.sla_paused_at, resolution_due=t.resolution_due, now=now
+            old,
+            ch.status,
+            paused_at=t.sla_paused_at,
+            resolution_due=t.resolution_due,
+            now=now,
+            cal=hours.calendar(t.sla_calendar),
         )
         if ch.status in sla.DONE_STATUSES and t.resolved_at is None:
             t.resolved_at = now
+            resolved_now = True
         if ch.status not in sla.DONE_STATUSES:
             t.resolved_at = None
         t.status = ch.status
@@ -506,8 +515,11 @@ def apply_changes(s: Session, t: Ticket, ch: TicketPatch, me: Agent) -> list[str
         if ch.priority not in PRIORITIES:
             raise HTTPException(422, "Neznáma priorita")
         company = s.get(Company, t.company_id) if t.company_id else None
-        target = sla_target(s, company.tier if company else "standard", ch.priority)
-        t.first_response_due, t.resolution_due = sla.deadlines(t.created_at, target)
+        target, cal_name = sla_rule(s, company.tier if company else "standard", ch.priority)
+        t.sla_calendar = cal_name
+        t.first_response_due, t.resolution_due = sla.deadlines(
+            t.created_at, target, hours.calendar(cal_name)
+        )
         done.append(f"priorita {PRIO_SK[t.priority]} → {PRIO_SK[ch.priority]}")
         t.priority = ch.priority
     if ch.department_id and ch.department_id != t.department_id:
@@ -564,6 +576,8 @@ def apply_changes(s: Session, t: Ticket, ch: TicketPatch, me: Agent) -> list[str
             else "ticket.updated"
         )
         audit(s, me, action, "ticket", t.id, f"{t.number}, {text}")
+    if resolved_now:
+        webhooks.emit_ticket(s, "ticket.resolved", t)
     return done
 
 
@@ -718,6 +732,7 @@ def escalate(tid: int, body: EscalateIn, s: DB, me: Me) -> dict[str, Any]:
         )
     )
     audit(s, me, "ticket.escalated", "ticket", t.id, f"{t.number} eskalovaný z {old} do {new}")
+    webhooks.emit_ticket(s, "ticket.escalated", t)
     s.commit()
     return ticket_detail(s, t, me)
 

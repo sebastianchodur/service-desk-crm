@@ -19,7 +19,7 @@ from crm.db import Database
 @pytest.fixture(scope="module")
 def client(tmp_path_factory: pytest.TempPathFactory) -> Iterator[TestClient]:
     path: Path = tmp_path_factory.mktemp("db") / "crm.sqlite"
-    app = create_app(Database(f"sqlite:///{path}"))
+    app = create_app(Database(f"sqlite:///{path}"), background=False)
     with TestClient(app) as c:
         yield c
 

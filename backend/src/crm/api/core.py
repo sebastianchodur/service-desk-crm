@@ -10,7 +10,7 @@ from fastapi import Depends, Header, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from crm import clock, sla
+from crm import clock, hours, sla
 from crm.models import (
     Agent,
     AuditLog,
@@ -120,6 +120,7 @@ def ticket_sla(t: Ticket, now: datetime | None = None) -> dict[str, Any]:
         resolved_at=t.resolved_at,
         paused_at=t.sla_paused_at,
         now=now or clock.now(),
+        cal=hours.calendar(t.sla_calendar),
     )
 
 
@@ -149,12 +150,17 @@ def ticket_row(t: Ticket, lk: Lookup, now: datetime) -> dict[str, Any]:
 
 
 def sla_target(s: Session, tier: str, priority: str) -> sla.Target:
+    return sla_rule(s, tier, priority)[0]
+
+
+def sla_rule(s: Session, tier: str, priority: str) -> tuple[sla.Target, str]:
+    """Target and calendar name ("24x7" or "business") for a tier and priority."""
     rule = s.scalars(
         select(SlaRule).where(SlaRule.tier == tier, SlaRule.priority == priority)
     ).first()
     if rule is None:
-        return sla.Target(8 * 60, 72 * 60)
-    return sla.Target(rule.first_response_min, rule.resolution_min)
+        return sla.Target(8 * 60, 72 * 60), "business"
+    return sla.Target(rule.first_response_min, rule.resolution_min), rule.calendar
 
 
 def template_values(
