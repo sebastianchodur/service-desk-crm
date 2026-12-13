@@ -38,6 +38,7 @@ EVENTS = {
     "call.reviewed": "Ohodnotený obchodný hovor",
     "candidate.applied": "Nový uchádzač o prácu",
     "candidate.stage_changed": "Uchádzač v ďalšej fáze náboru",
+    "knowledge.gap": "Otázka, na ktorú znalostná báza nemá odpoveď",
     "webhook.test": "Testovacia udalosť",
 }
 RETRY_AFTER = [

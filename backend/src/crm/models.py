@@ -20,7 +20,12 @@ def _email_transport(ctx: Any) -> str:
 
 
 class Base(DeclarativeBase):
-    type_annotation_map = {dict[str, Any]: JSON, list[str]: JSON, list[dict[str, Any]]: JSON}  # noqa: RUF012
+    type_annotation_map = {  # noqa: RUF012
+        dict[str, Any]: JSON,
+        list[str]: JSON,
+        list[int]: JSON,
+        list[dict[str, Any]]: JSON,
+    }
 
 
 class Department(Base):
@@ -447,4 +452,61 @@ class Scorecard(Base):
     ratings: Mapped[dict[str, Any]] = mapped_column(default=dict)
     recommendation: Mapped[str] = mapped_column(String(12))  # strong_no | no | yes | strong_yes
     notes: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+# ---- P10 learning -------------------------------------------------------------------------
+class QuizQuestion(Base):
+    """A multiple-choice question about one knowledge base article."""
+
+    __tablename__ = "quiz_questions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    article_id: Mapped[int] = mapped_column(ForeignKey("articles.id"), index=True)
+    question: Mapped[str] = mapped_column(Text)
+    options: Mapped[list[str]] = mapped_column(default=list)
+    correct: Mapped[int] = mapped_column(Integer)  # index into options
+    source: Mapped[str] = mapped_column(String(8), default="manual")  # manual | claude
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class LearningAssignment(Base):
+    """A learning path given to one person, e.g. the TECH path for a new technician."""
+
+    __tablename__ = "learning_assignments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    agent_id: Mapped[int] = mapped_column(ForeignKey("agents.id"), index=True)
+    path_key: Mapped[str] = mapped_column(String(12))
+    assigned_by_id: Mapped[int | None] = mapped_column(ForeignKey("agents.id"))
+    assigned_at: Mapped[datetime] = mapped_column(DateTime)
+    due_at: Mapped[datetime] = mapped_column(DateTime)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class CardState(Base):
+    """Where one person stands with one question: Leitner box 1-4 and when it is due again."""
+
+    __tablename__ = "card_states"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    agent_id: Mapped[int] = mapped_column(ForeignKey("agents.id"), index=True)
+    question_id: Mapped[int] = mapped_column(ForeignKey("quiz_questions.id"), index=True)
+    box: Mapped[int] = mapped_column(Integer, default=1)  # 4 = learned
+    due_at: Mapped[datetime] = mapped_column(DateTime)
+    right: Mapped[int] = mapped_column(Integer, default=0)
+    wrong: Mapped[int] = mapped_column(Integer, default=0)
+    last_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class AskLog(Base):
+    """A question asked to the learning bot and what it answered."""
+
+    __tablename__ = "ask_logs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    agent_id: Mapped[int] = mapped_column(ForeignKey("agents.id"), index=True)
+    question: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text, default="")
+    article_ids: Mapped[list[int]] = mapped_column(default=list)
+    answered: Mapped[bool] = mapped_column(Boolean, default=False)  # False = knowledge gap
+    engine: Mapped[str] = mapped_column(String(8), default="rules")
+    helpful: Mapped[bool | None] = mapped_column(Boolean)
+    resolved: Mapped[bool] = mapped_column(Boolean, default=False)  # gap closed by a new article
     created_at: Mapped[datetime] = mapped_column(DateTime)

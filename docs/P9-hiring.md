@@ -10,7 +10,7 @@
 4. The hiring manager sees the stage board: New, Screened, Interview, Offer, Hired, Rejected. Cards show the match score and missing hard requirements; names are hidden while blind review is on.
 5. Interview: the candidate gets an invitation e-mail and the hiring manager a calendar task. The detail shows one question per criterion with what a good answer contains, and a "check this" line where the CV says too little.
 6. Each interviewer fills in a scorecard: every criterion 1 (does not meet) to 4 (excellent) and a recommendation from "definitely not" to "definitely yes". Disagreement is flagged.
-7. Reject needs a written reason and sends a polite e-mail; the reason stays in the history so it can be explained. Hired creates four onboarding tasks for the hiring manager (access, safety training, a mentor week, a talk after the first month).
+7. Reject needs a written reason and sends a polite e-mail; the reason stays in the history so it can be explained. Hired creates five onboarding tasks for the hiring manager (access, safety training, a mentor week, a talk after the first month, and assigning the department course in Zaškolenie, see [P10](P10-learning.md)).
 
 ## Positions and criteria
 

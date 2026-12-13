@@ -816,6 +816,12 @@ class Seeder:
 
         seed_hiring(self.s, self.r, self.now)
 
+    def learning(self) -> None:
+        """P10: quiz questions, learning paths with progress, questions asked to the bot."""
+        from crm.api.learning import seed_learning
+
+        seed_learning(self.s, self.r, self.now)
+
     def tasks(self, n: int = 190) -> None:
         kinds = list(D.TASK_TITLES)
         for _ in range(n):
@@ -934,6 +940,7 @@ class Seeder:
         self.hiring()
         self.tasks()
         self.knowledge()
+        self.learning()
         self.views()
         self.logins()
         webhooks.seed_hooks(self.s, self.now)

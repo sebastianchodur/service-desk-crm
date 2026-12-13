@@ -1,0 +1,306 @@
+{
+ "engine": "rules",
+ "date": "2026-12-13",
+ "thresholds": [
+  4.0,
+  0.15
+ ],
+ "summary": {
+  "answered_right": "18/28",
+  "wrong_answers": 3,
+  "said_dont_know_correctly": "6/8",
+  "said_dont_know_but_answer_exists": 9,
+  "score": 18
+ },
+ "cost_usd": 0.0,
+ "rows": [
+  {
+   "id": "q01",
+   "question": "Zákazníkovi nechladí chladnička v kuchyni, čo mám skontrolovať?",
+   "article": "Chladiaci box nechladí: postup pred výjazdom",
+   "got": "Chladiaci box nechladí: postup pred výjazdom",
+   "grade": "right",
+   "answer": "Skontrolujte, či dvere tesnia a nie sú zamrznuté."
+  },
+  {
+   "id": "q02",
+   "question": "Kedy je teplota v chladiacom boxe už urgentná?",
+   "article": "Chladiaci box nechladí: postup pred výjazdom",
+   "got": "Chladiaci box nechladí: postup pred výjazdom",
+   "grade": "right",
+   "answer": "Ak teplota stúpa nad 8 °C, založte tiket s prioritou urgentná a ponúknite náhradné chladenie."
+  },
+  {
+   "id": "q03",
+   "question": "Barista Pro hlási E21, čo to je?",
+   "article": "Kódy chýb kávovaru Barista Pro",
+   "got": "Kódy chýb kávovaru Barista Pro",
+   "grade": "right",
+   "answer": "E21 chyba mlynčeka."
+  },
+  {
+   "id": "q04",
+   "question": "kavovar ukazuje chybu e12",
+   "article": "Kódy chýb kávovaru Barista Pro",
+   "got": "Kódy chýb kávovaru Barista Pro",
+   "grade": "right",
+   "answer": "E12 nízky tlak vody, skontrolovať ventil a filter."
+  },
+  {
+   "id": "q05",
+   "question": "Koľko trvá servisná prehliadka konvektomatu Vapor?",
+   "article": "Ročná prehliadka konvektomatu Vapor 10",
+   "got": "Ročná prehliadka konvektomatu Vapor 10",
+   "grade": "right",
+   "answer": "Prehliadka trvá 90 minút."
+  },
+  {
+   "id": "q06",
+   "question": "Čo všetko sa robí pri ročnom servise konvektomatu?",
+   "article": "Ročná prehliadka konvektomatu Vapor 10",
+   "got": null,
+   "grade": "abstain_miss",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q07",
+   "question": "Aký diel objednať na tesnenie dverí umývačky Hydra?",
+   "article": "Výmena tesnenia dvierok Hydra 600",
+   "got": "Výmena tesnenia dvierok Hydra 600",
+   "grade": "right",
+   "answer": "Diel č."
+  },
+  {
+   "id": "q08",
+   "question": "Zákazník sa sťažuje, že oprava nevydržala, ako to zapíšem?",
+   "article": "Ako evidovať reklamáciu opravy",
+   "got": null,
+   "grade": "abstain_miss",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q09",
+   "question": "Do kedy môže zákazník reklamovať opravu?",
+   "article": "Ako evidovať reklamáciu opravy",
+   "got": "Ako evidovať reklamáciu opravy",
+   "grade": "right",
+   "answer": "Reklamácia opravy platí 90 dní od výjazdu."
+  },
+  {
+   "id": "q10",
+   "question": "Aký je rozdiel medzi Business a Premium?",
+   "article": "Rozdiely medzi zmluvami Business a Premium",
+   "got": "Rozdiely medzi zmluvami Business a Premium",
+   "grade": "right",
+   "answer": "Business: zásah do 8 hodín v pracovné dni."
+  },
+  {
+   "id": "q11",
+   "question": "Ako rýchlo musíme prísť k premium zákazníkovi v noci?",
+   "article": "Rozdiely medzi zmluvami Business a Premium",
+   "got": "Rozdiely medzi zmluvami Business a Premium",
+   "grade": "right",
+   "answer": "Premium: zásah do 4 hodín, 24/7, náhradné zariadenie zdarma."
+  },
+  {
+   "id": "q12",
+   "question": "Koľko bodov potrebujem na výjazd zadarmo?",
+   "article": "Pravidlá vernostného programu",
+   "got": "Pravidlá vernostného programu",
+   "grade": "right",
+   "answer": "1 000 bodov = servisný výjazd zdarma."
+  },
+  {
+   "id": "q13",
+   "question": "Prepadávajú vernostné body?",
+   "article": "Pravidlá vernostného programu",
+   "got": "Pravidlá vernostného programu",
+   "grade": "right",
+   "answer": "Body platia 24 mesiacov."
+  },
+  {
+   "id": "q14",
+   "question": "Zákazník je nahnevaný a chce zľavu za meškanie, čo mu napíšem?",
+   "article": "Ako odpovedať na sťažnosť",
+   "got": null,
+   "grade": "abstain_miss",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q15",
+   "question": "Pokladňa po výpadku elektriny nejde zapnúť",
+   "article": "Pokladnica T15 po výpadku prúdu nenabehne",
+   "got": "Pokladnica T15 po výpadku prúdu nenabehne",
+   "grade": "right",
+   "answer": "Podržte tlačidlo napájania 15 sekúnd."
+  },
+  {
+   "id": "q16",
+   "question": "Na T15 svieti iba modré svetielko",
+   "article": "Pokladnica T15 po výpadku prúdu nenabehne",
+   "got": "Pokladnica T15 po výpadku prúdu nenabehne",
+   "grade": "right",
+   "answer": "Ak svieti len modrá dióda, pripojte sa na diaľku a spustite opravu systému z menu Servis."
+  },
+  {
+   "id": "q17",
+   "question": "Prevádzke vypadol internet, môže ďalej blokovať?",
+   "article": "Offline režim eKasa",
+   "got": null,
+   "grade": "abstain_miss",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q18",
+   "question": "Je platný bloček, ktorý pokladnica vydala bez internetu?",
+   "article": "Offline režim eKasa",
+   "got": "Offline režim eKasa",
+   "grade": "right",
+   "answer": "Zákazníka upozornite, že offline bloček je platný."
+  },
+  {
+   "id": "q19",
+   "question": "Akú wifinu nastaviť pre pokladne v reštaurácii?",
+   "article": "Odporúčané nastavenie Wi-Fi v prevádzke",
+   "got": "Odporúčané nastavenie Wi-Fi v prevádzke",
+   "grade": "right",
+   "answer": "Samostatná sieť pre pokladnice, pásmo 5 GHz, pevný kanál, prístupový bod najviac 10 m od kuchynského displeja."
+  },
+  {
+   "id": "q20",
+   "question": "Zákazník zabudol heslo do portálu",
+   "article": "Obnova prístupu do zákazníckeho portálu",
+   "got": null,
+   "grade": "abstain_miss",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q21",
+   "question": "Čo musí byť v cenovej ponuke na vybavenie kuchyne?",
+   "article": "Šablóna ponuky na vybavenie prevádzky",
+   "got": "Šablóna ponuky na vybavenie prevádzky",
+   "grade": "right",
+   "answer": "Ponuka obsahuje zoznam zariadení, prenájom alebo kúpu, servisnú zmluvu a termín dodania."
+  },
+  {
+   "id": "q22",
+   "question": "Akú zľavu dáme reťazcu so siedmimi reštauráciami?",
+   "article": "Zľavy pre siete prevádzok",
+   "got": null,
+   "grade": "abstain_miss",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q23",
+   "question": "Kto schváli väčšiu zľavu pre sieť?",
+   "article": "Zľavy pre siete prevádzok",
+   "got": "Zľavy pre siete prevádzok",
+   "grade": "right",
+   "answer": "Vyššiu zľavu schvaľuje manažér obchodu."
+  },
+  {
+   "id": "q24",
+   "question": "Ako opraviť chybnú faktúru, keď sme fakturovali viac?",
+   "article": "Ako vystaviť dobropis",
+   "got": null,
+   "grade": "abstain_miss",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q25",
+   "question": "Zákazník nezaplatil faktúru, kedy mu pošleme upomienku?",
+   "article": "Postup pri upomienkach",
+   "got": "Postup pri upomienkach",
+   "grade": "right",
+   "answer": "upomienka 7 dní po splatnosti, 2."
+  },
+  {
+   "id": "q26",
+   "question": "Kde zistím, kde je balík pre zákazníka?",
+   "article": "Sledovanie zásielky u dopravcu",
+   "got": null,
+   "grade": "abstain_miss",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q27",
+   "question": "Zákazník chce vrátiť diel, ktorý nepotreboval",
+   "article": "Vrátenie dielu",
+   "got": null,
+   "grade": "abstain_miss",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q28",
+   "question": "Prišla rozbitá zásielka, čo má zákazník urobiť?",
+   "article": "Poškodenie pri preprave",
+   "got": "Sledovanie zásielky u dopravcu",
+   "grade": "wrong",
+   "answer": "Číslo zásielky je v objednávke."
+  },
+  {
+   "id": "q29",
+   "question": "Koľko dní dovolenky mám nárok?",
+   "article": null,
+   "got": null,
+   "grade": "abstain_ok",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q30",
+   "question": "Ako nastaviť konvektomat na nočné pečenie?",
+   "article": null,
+   "got": null,
+   "grade": "abstain_ok",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q31",
+   "question": "Aké je heslo na firemnú wifinu pre hostí?",
+   "article": null,
+   "got": null,
+   "grade": "abstain_ok",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q32",
+   "question": "Kto je vedúci logistiky?",
+   "article": null,
+   "got": null,
+   "grade": "abstain_ok",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q33",
+   "question": "Ako vymeniť bojler v kávovare Barista Pro?",
+   "article": null,
+   "got": "Kódy chýb kávovaru Barista Pro",
+   "grade": "wrong",
+   "answer": "E05 prehriatie bojlera."
+  },
+  {
+   "id": "q34",
+   "question": "Môžem si zobrať služobné auto cez víkend?",
+   "article": null,
+   "got": null,
+   "grade": "abstain_ok",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  },
+  {
+   "id": "q35",
+   "question": "Aká je cena servisnej zmluvy Premium?",
+   "article": null,
+   "got": "Rozdiely medzi zmluvami Business a Premium",
+   "grade": "wrong",
+   "answer": "Premium: zásah do 4 hodín, 24/7, náhradné zariadenie zdarma."
+  },
+  {
+   "id": "q36",
+   "question": "Ako dlho trvá doprava do Košíc?",
+   "article": null,
+   "got": null,
+   "grade": "abstain_ok",
+   "answer": "Toto v znalostnej báze nie je, preto nehádam. Otázku som zapísal ako medzeru v znalostiach, vedúci oddelenia ju uvidí. Zatiaľ sa opýtajte skúsenejšieho kolegu."
+  }
+ ]
+}

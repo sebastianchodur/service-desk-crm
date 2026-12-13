@@ -41,6 +41,7 @@ ONBOARDING = [
     ("Pripraviť prístupy do CRM a e-mail", 0),
     ("Školenie BOZP a bezpečnosť práce", 1),
     ("Prvý týždeň s mentorom: zoznámenie s tímom a postupmi", 2),
+    ("Prideliť zaškolenie oddelenia v sekcii Zaškolenie", 2),
     ("Rozhovor po prvom mesiaci", 30),
 ]
 
