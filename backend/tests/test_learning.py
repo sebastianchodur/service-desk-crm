@@ -108,7 +108,23 @@ def test_lesson_quiz_moves_cards_and_review(client: TestClient) -> None:
     assert after["lessons"][0]["done"]
 
 
+def publish(client: TestClient, title: str) -> None:
+    """The seed leaves about one article in ten as a draft, which one depends on the day."""
+    a = next(
+        x
+        for x in client.get("/api/articles", headers=as_user(ADMIN)).json()["items"]
+        if x["title"] == title
+    )
+    full = client.get(f"/api/articles/{a['id']}", headers=as_user(ADMIN)).json()
+    keys = ("title", "category", "department_id", "body", "visibility")
+    body = {k: full[k] for k in keys} | {"status": "published"}
+    assert (
+        client.put(f"/api/articles/{a['id']}", json=body, headers=as_user(ADMIN)).status_code == 200
+    )
+
+
 def test_ask_logs_gap_for_the_supervisor(client: TestClient) -> None:
+    publish(client, "Pravidlá vernostného programu")
     ok = client.post(
         "/api/learning/ask",
         json={"question": "Ako dlho platia vernostné body?"},
