@@ -69,3 +69,9 @@ Defaults chosen without asking, with the reason. Newest at the bottom.
 | 2026-12-13 | A confirmed payment teaches the CRM the company's account | Customers often pay without a symbol from the same account; the next payment then matches without a person. |
 | 2026-12-13 | Statement lines are keyed by the bank reference (or date, amount, symbol, account and message) | Banks and people import overlapping statements; a payment must not be booked twice. |
 | 2026-12-13 | Rules only, no model | Matching and approvals must be exact and explainable, and the API key is at its limit until 1 January 2027. |
+| 2026-12-13 | The MCP server calls the CRM's REST API as one user instead of reading the database | Rights, visibility and business rules stay in one place; a second copy in the server would drift. |
+| 2026-12-13 | MCP tools are read-only unless CRM_MCP_WRITE=1, and the default user is a supervisor, not the admin | Least privilege: an assistant should start with what it needs to answer questions. |
+| 2026-12-13 | A reply to a customer and an approval decision need a second call with confirm=true | What leaves the company or moves money is confirmed by a person, whatever the client's own permission settings are. |
+| 2026-12-13 | Customer messages are returned as untrusted_customer_text | Tickets and e-mails are written by outsiders; marking them makes prompt injection visible to the model and to the reader of the tool output. |
+| 2026-12-13 | Requests from the MCP server carry X-Client: mcp and the audit log marks them | It must be possible to tell later what a person did and what an assistant did in their name. |
+| 2026-12-13 | No .mcp.json in the repository; connecting is one claude mcp add command in the docs | Adding a tool server to someone's assistant should be their own decision. |

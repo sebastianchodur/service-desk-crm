@@ -9,8 +9,9 @@ import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
@@ -20,6 +21,7 @@ from crm.api import (
     admin,
     coaching,
     comms,
+    core,
     customers,
     finance,
     hiring,
@@ -78,6 +80,15 @@ def create_app(db: Database | None = None, background: bool = True) -> FastAPI:
 
     app = FastAPI(title="Service Desk CRM", version="0.1.0", lifespan=lifespan)
     app.state.db = database
+
+    @app.middleware("http")
+    async def remember_client(request: Request, call_next: Any) -> Any:
+        token = core.CLIENT.set(request.headers.get("x-client", "")[:20])
+        try:
+            return await call_next(request)
+        finally:
+            core.CLIENT.reset(token)
+
     for r in (
         tickets.router,
         comms.router,

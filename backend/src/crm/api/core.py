@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from contextvars import ContextVar
 from datetime import datetime
 from typing import Annotated, Any
 
@@ -24,6 +25,10 @@ from crm.models import (
 
 ROLE_RANK = {"agent": 0, "supervisor": 1, "manager": 2, "admin": 3}
 OPEN_STATUSES = {"new", "open", "pending", "on_hold"}
+
+# Which client made the request (header X-Client); set by a middleware in app.py.
+# The MCP server sends "mcp", so the audit log shows what an AI assistant did.
+CLIENT: ContextVar[str] = ContextVar("crm_client", default="")
 
 
 def get_session(request: Request) -> Iterator[Session]:
@@ -66,7 +71,7 @@ def audit(
             action=action,
             entity=entity,
             entity_id=eid,
-            summary=text,
+            summary=(text + " (cez AI asistenta, MCP)" if CLIENT.get() == "mcp" else text)[:300],
         )
     )
 
