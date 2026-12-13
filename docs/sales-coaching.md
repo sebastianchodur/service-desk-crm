@@ -1,6 +1,6 @@
-# P8 Sales call coaching
+# Sales call coaching
 
-**Zhrnutie po slovensky:** Prototyp hodnotenia obchodných hovorov, postavený ako samostatná sekcia „Obchodné hovory“ v CRM z projektu P7. Obchodník zavolá zákazníkovi, prepis hovoru ohodnotí Claude (alebo sada pravidiel bez AI) v šiestich častiach, obchodník dostane spätnú väzbu ako tiket a vedúci obchodu vidí v profile každého z piatich obchodníkov skóre 0 až 100. Hodnotí sa priebeh hovoru, nie jeho výsledok, každý bod má citát z hovoru a pri malom počte obchodov sa úspešnosť ťahá k priemeru tímu. Prepisy sú vymyslené, skutočný hovor a prepis z nahrávky prototyp nerieši.
+**Zhrnutie po slovensky:** Prototyp hodnotenia obchodných hovorov, postavený ako samostatná sekcia „Obchodné hovory“ v CRM. Obchodník zavolá zákazníkovi, prepis hovoru ohodnotí Claude (alebo sada pravidiel bez AI) v šiestich častiach, obchodník dostane spätnú väzbu ako tiket a vedúci obchodu vidí v profile každého z piatich obchodníkov skóre 0 až 100. Hodnotí sa priebeh hovoru, nie jeho výsledok, každý bod má citát z hovoru a pri malom počte obchodov sa úspešnosť ťahá k priemeru tímu. Prepisy sú vymyslené, skutočný hovor a prepis z nahrávky prototyp nerieši.
 
 ## The flow
 

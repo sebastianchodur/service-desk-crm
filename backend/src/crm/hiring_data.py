@@ -1,4 +1,4 @@
-"""P9 hiring: the open positions, their criteria and the parts the demo CVs are built from.
+"""Hiring: the open positions, their criteria and the parts the demo CVs are built from.
 
 Every criterion has three versions of what a CV can say about it: 2 meets it, 1 partly,
 0 says nothing useful. The demo candidates and the eval build CVs from these versions, so

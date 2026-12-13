@@ -1,6 +1,6 @@
-# P11 Voice agent
+# Voice agent
 
-**Zhrnutie po slovensky:** Prototyp hlasového asistenta na jednom telefónnom čísle, postavený ako sekcia „Hlasová linka“ v CRM z projektu P7. Volajúci si vyberie linku: 1 zákaznícka linka (faktúry, stav objednávky, otázky k produktom a zmluvám), 2 predaj (cenník a objednávka tovaru), 3 technická podpora (poruchy a chybové kódy). Asistent rieši, čo vie z dát CRM a znalostnej bázy. Keď sa nepohne ďalej, keď rada nepomohla, keď volajúci chce človeka, pri zľave alebo pri nebezpečenstve (dym, iskrenie, plyn), prepojí hovor na človeka z príslušného oddelenia a pošle mu zhrnutie a prepis. Telefonát je simulovaný v prehliadači: hovoriť sa dá mikrofónom (Chrome) alebo písať a asistent odpovedá hlasom. Predvolene beží na pravidlách, Claude s nástrojmi do CRM sa zapína v `.env`. Dáta sú vymyslené.
+**Zhrnutie po slovensky:** Prototyp hlasového asistenta na jednom telefónnom čísle, postavený ako sekcia „Hlasová linka“ v CRM. Volajúci si vyberie linku: 1 zákaznícka linka (faktúry, stav objednávky, otázky k produktom a zmluvám), 2 predaj (cenník a objednávka tovaru), 3 technická podpora (poruchy a chybové kódy). Asistent rieši, čo vie z dát CRM a znalostnej bázy. Keď sa nepohne ďalej, keď rada nepomohla, keď volajúci chce človeka, pri zľave alebo pri nebezpečenstve (dym, iskrenie, plyn), prepojí hovor na človeka z príslušného oddelenia a pošle mu zhrnutie a prepis. Telefonát je simulovaný v prehliadači: hovoriť sa dá mikrofónom (Chrome) alebo písať a asistent odpovedá hlasom. Predvolene beží na pravidlách, Claude s nástrojmi do CRM sa zapína v `.env`. Dáta sú vymyslené.
 
 ## The flow
 
@@ -20,7 +20,7 @@
 
 ## Engines
 
-- **Rules** (default, free): keyword intents, a small state per call (cart, waiting for a yes, misses), the knowledge base search from P10 (BM25 with the same "I don't know" threshold), product matching by word stems with the quantity said before the product.
+- **Rules** (default, free): keyword intents, a small state per call (cart, waiting for a yes, misses), the knowledge base search of the learning bot (BM25 with the same "I don't know" threshold), product matching by word stems with the quantity said before the product.
 - **Claude** (`claude-opus-5-5`, `effort: low` for a short spoken reply) with `CRM_AI_ENABLED=1`: a manual tool-use loop per caller turn with the line's tools only (`orders`, `knowledge`, `find_company`, `catalog`, `create_order`, `transfer`, `end_call`). The prompt keeps answers to two sentences, facts only from tools, and the same hand-over rules. `create_order` refuses without `confirmed_by_caller` and takes prices from the price list, not from the model. Any error or refusal falls back to the rules for that turn. **Not run against the API yet** (the key is at its limit until 2027-01-01); tests use a fake client.
 - **Voice:** the browser's Web Speech API, speech recognition in `sk-SK` (Chrome, Edge) and speech synthesis. The server only sees text.
 

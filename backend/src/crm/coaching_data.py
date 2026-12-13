@@ -1,4 +1,4 @@
-"""P8: building blocks for made-up sales call transcripts.
+"""Building blocks for made-up sales call transcripts.
 
 A transcript is put together from five parts of a sales call (opening, discovery, value,
 objection, next step). Each part exists in three versions: 2 = done well, 1 = done

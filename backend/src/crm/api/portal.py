@@ -1,4 +1,4 @@
-"""P12 customer portal: what a customer may see and do, for their own company only.
+"""Customer portal: what a customer may see and do, for their own company only.
 
 The portal is a separate app at /portal with its own sign-in: no password, a one-time link
 sent by e-mail (valid 15 minutes, single use), then an HttpOnly session cookie. Every query
@@ -91,7 +91,7 @@ TIER = {
 
 
 def customer_tickets(company_id: int) -> tuple[ColumnElement[bool], ...]:
-    """The company's tickets the customer may see: not internal ones like call coaching (P8)."""
+    """The company's tickets the customer may see: not internal ones like call coaching."""
     return (Ticket.company_id == company_id, Ticket.category.not_in(INTERNAL_CATEGORIES))
 
 
@@ -661,7 +661,7 @@ def contracts(c: Customer, s: DB) -> dict[str, Any]:
     }
 
 
-# ---- help: public articles and the bot from P10 --------------------------------------------
+# ---- help: public articles and the learning bot --------------------------------------------
 def public_articles(s: Session) -> list[Article]:
     return list(
         s.scalars(

@@ -1,4 +1,4 @@
-"""P10 learning bot: answers from the knowledge base with a source, quizzes, spaced repetition.
+"""Learning bot: answers from the knowledge base with a source, quizzes, spaced repetition.
 
 The bot only answers from published knowledge base articles and always names the article.
 When no article fits, it says so instead of guessing, and the question becomes a knowledge

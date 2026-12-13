@@ -805,31 +805,31 @@ class Seeder:
                 )
 
     def coaching(self) -> None:
-        """P8: reviewed sales calls with feedback tickets (rule engine, never a paid call)."""
+        """Reviewed sales calls with feedback tickets (rule engine, never a paid call)."""
         from crm.api.coaching import seed_reviews
 
         seed_reviews(self.s, self.r, self.now)
 
     def hiring(self) -> None:
-        """P9: three open positions with candidates, screened by the rules (never a paid call)."""
+        """Three open positions with candidates, screened by the rules (never a paid call)."""
         from crm.api.hiring import seed_hiring
 
         seed_hiring(self.s, self.r, self.now)
 
     def learning(self) -> None:
-        """P10: quiz questions, learning paths with progress, questions asked to the bot."""
+        """Quiz questions, learning paths with progress, questions asked to the bot."""
         from crm.api.learning import seed_learning
 
         seed_learning(self.s, self.r, self.now)
 
     def voice(self) -> None:
-        """P11: calls to the virtual agent on the three lines, played through the rules."""
+        """Calls to the virtual agent on the three lines, played through the rules."""
         from crm.api.voice import seed_voice
 
         seed_voice(self.s, self.r, self.now)
 
     def portal(self) -> None:
-        """P12: equipment per company, who may sign in to the portal, paid invoices."""
+        """Equipment per company, who may sign in to the portal, paid invoices."""
         from crm.api.portal import seed_portal
 
         seed_portal(self.s, self.r, self.now)

@@ -108,7 +108,7 @@ def create_app(db: Database | None = None, background: bool = True) -> FastAPI:
             if path and file.is_file() and WEB_DIST in file.resolve().parents:
                 return FileResponse(file)
             if path.split("/")[0] == "portal" and (WEB_DIST / "portal.html").exists():
-                return FileResponse(WEB_DIST / "portal.html")  # P12: the customers' own app
+                return FileResponse(WEB_DIST / "portal.html")  # the customers' own app
             return FileResponse(WEB_DIST / "index.html")
 
     return app

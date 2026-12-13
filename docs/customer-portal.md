@@ -1,6 +1,6 @@
-# P12 Customer portal
+# Customer portal
 
-**Zhrnutie po slovensky:** Zákaznícky portál pre firmy, ktoré Vektra Servis servisuje. Je to samostatná aplikácia na adrese `/portal` nad tými istými dátami ako CRM z projektu P7. Zákazník sa prihlási bez hesla odkazom z e-mailu. Potom vidí:
+**Zhrnutie po slovensky:** Zákaznícky portál pre firmy, ktoré Vektra Servis servisuje. Je to samostatná aplikácia na adrese `/portal` nad tými istými dátami ako CRM. Zákazník sa prihlási bez hesla odkazom z e-mailu. Potom vidí:
 - svoje hlásenia so stavom a termínom;
 - zariadenia so zárukou a dátumom prehliadky;
 - objednávky a faktúry vrátane tých po splatnosti;
@@ -11,7 +11,7 @@ Môže nahlásiť poruchu (téma, zariadenie, naliehavosť), odpovedať na hlás
 
 | | | |
 |---|---|---|
-| <img src="screenshots/p12-mobile-login.png" width="240" alt="Sign-in on a phone"> | <img src="screenshots/p12-mobile-new.png" width="240" alt="A new request on a phone"> | ![A request with the conversation](screenshots/p12-ticket.png) |
+| <img src="screenshots/portal-mobile-login.png" width="240" alt="Sign-in on a phone"> | <img src="screenshots/portal-mobile-new.png" width="240" alt="A new request on a phone"> | ![A request with the conversation](screenshots/portal-ticket.png) |
 
 ## What the customer can do
 
@@ -51,8 +51,8 @@ An urgent request therefore also reaches the shift lead through n8n. The machine
 - **Session cookie.** It is `HttpOnly`, `SameSite=Lax` and limited to `/api/portal`, and lasts 7 days. Signing out ends it on the server.
 - **The login answers the same for every e-mail,** so nobody can find out who is a customer.
 - **Every query is filtered by the signed-in contact's company.** Another company's request returns 404, as if it did not exist.
-- **The customer sees only replies to them.** Internal notes, the priority, the assignee and internal tickets (call coaching from P8) are not sent to the portal at all. They are not merely hidden in the page.
-- **Orders take prices from the price list**, with at most 50 pieces per item. This is the same `place_order` the voice line (P11) uses.
+- **The customer sees only replies to them.** Internal notes, the priority, the assignee and internal tickets (call coaching) are not sent to the portal at all. They are not merely hidden in the page.
+- **Orders take prices from the price list**, with at most 50 pieces per item. This is the same `place_order` the voice line uses.
 - **The sign-in e-mail goes straight to SMTP** and not into the CRM mailbox, so agents never see a working link.
 
 Two things exist only for the demo:
@@ -68,7 +68,7 @@ The knowledge base had articles written for agents, and their visibility was ran
 - three articles that suit customers as they are stay public;
 - eight new guides written for customers are added, for example "Kávovar Barista Pro hlási chybu E12" and "Chladiaca vitrína alebo box nechladí".
 
-The portal answers questions and suggests guides with the P10 search, which uses the same "I don't know" threshold. It searches only the published public articles and shows the whole guide. The P10 evaluation gives the same result as before the change.
+The portal answers questions and suggests guides with the learning bot's search, which uses the same "I don't know" threshold. It searches only the published public articles and shows the whole guide. The learning bot's evaluation gives the same result as before the change.
 
 ## Tests
 

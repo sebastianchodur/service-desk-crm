@@ -1,4 +1,4 @@
-"""P12 customer portal: sign-in by link, and a customer sees only their own company."""
+"""Customer portal: sign-in by link, and a customer sees only their own company."""
 
 from __future__ import annotations
 

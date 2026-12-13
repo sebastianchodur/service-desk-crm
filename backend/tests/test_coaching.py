@@ -1,4 +1,4 @@
-"""P8 sales call coaching: scoring rules, fairness, the feedback ticket and who sees what."""
+"""Sales call coaching: scoring rules, fairness, the feedback ticket and who sees what."""
 
 from __future__ import annotations
 

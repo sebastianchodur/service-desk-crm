@@ -1,4 +1,4 @@
-"""P10 learning: learning paths and the quiz questions written for the knowledge base articles.
+"""Learning: learning paths and the quiz questions written for the knowledge base articles.
 
 Questions are written by hand, two per article, as a trainer would: each has one answer
 that the article states and three wrong answers that sound plausible. Claude can draft more

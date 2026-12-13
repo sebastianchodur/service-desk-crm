@@ -93,7 +93,7 @@ class Contact(Base):
     is_primary: Mapped[bool] = mapped_column(Boolean, default=False)
     sms_opt_in: Mapped[bool] = mapped_column(Boolean, default=True)
     tags: Mapped[list[str]] = mapped_column(default=list)
-    portal_access: Mapped[bool] = mapped_column(Boolean, default=False)  # P12 customer portal
+    portal_access: Mapped[bool] = mapped_column(Boolean, default=False)  # customer portal
     company: Mapped[Company] = relationship()
 
 
@@ -150,7 +150,7 @@ class Ticket(Base):
     merged_into_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"))
     escalated: Mapped[bool] = mapped_column(Boolean, default=False)
     satisfaction: Mapped[int | None] = mapped_column(Integer)  # 1-5 after resolution
-    equipment_id: Mapped[int | None] = mapped_column(ForeignKey("equipment.id"))  # P12
+    equipment_id: Mapped[int | None] = mapped_column(ForeignKey("equipment.id"))  # customer portal
     sla_calendar: Mapped[str] = mapped_column(String(10), default="24x7")  # 24x7 | business
 
 
@@ -231,7 +231,7 @@ class Call(Base):
     outcome: Mapped[str] = mapped_column(String(16))
     notes: Mapped[str] = mapped_column(Text, default="")
     recording: Mapped[str | None] = mapped_column(String(80))
-    transcript: Mapped[str | None] = mapped_column(Text)  # sales calls reviewed in P8
+    transcript: Mapped[str | None] = mapped_column(Text)  # sales calls reviewed by call coaching
 
 
 class Deal(Base):
@@ -388,7 +388,7 @@ class WebhookDelivery(Base):
 
 
 class CallReview(Base):
-    """P8: the AI (or rule) review of one sales call, sent to the rep as a ticket."""
+    """The AI (or rule) review of one sales call, sent to the rep as a ticket."""
 
     __tablename__ = "call_reviews"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -406,7 +406,7 @@ class CallReview(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime)
 
 
-# ---- P9 hiring ----------------------------------------------------------------------------
+# ---- hiring ----------------------------------------------------------------------------
 class JobOpening(Base):
     """An open position with the criteria every candidate is measured against."""
 
@@ -462,7 +462,7 @@ class Scorecard(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime)
 
 
-# ---- P10 learning -------------------------------------------------------------------------
+# ---- learning -------------------------------------------------------------------------
 class QuizQuestion(Base):
     """A multiple-choice question about one knowledge base article."""
 
@@ -520,7 +520,7 @@ class AskLog(Base):
 
 
 class VoiceCall(Base):
-    """P11: one call to the virtual agent, from the line menu to the end or the hand-over."""
+    """One call to the virtual agent, from the line menu to the end or the hand-over."""
 
     __tablename__ = "voice_calls"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -555,7 +555,7 @@ class VoiceTurn(Base):
 
 
 class Equipment(Base):
-    """P12: a machine the company has from us: what, where, warranty and service dates."""
+    """A machine the company has from us: what, where, warranty and service dates."""
 
     __tablename__ = "equipment"
     id: Mapped[int] = mapped_column(primary_key=True)

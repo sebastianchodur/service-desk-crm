@@ -1,4 +1,4 @@
-"""P9 hiring: CV screening, fairness, the human decision, e-mails and visibility."""
+"""Hiring: CV screening, fairness, the human decision, e-mails and visibility."""
 
 from __future__ import annotations
 

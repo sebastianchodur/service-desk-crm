@@ -1,4 +1,4 @@
-"""P8 Sales call coaching API: reps, their scores, call reviews and a simulated call.
+"""Sales call coaching API: reps, their scores, call reviews and a simulated call.
 
 Flow: a rep makes a sales call -> the transcript is reviewed (Claude or rules) -> the rep
 gets the feedback as a ticket in the sales department -> the sales lead sees the score in

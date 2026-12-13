@@ -1,7 +1,7 @@
-"""P10 Learning API: learning paths over the knowledge base, quizzes, review and the ask bot.
+"""Learning API: learning paths over the knowledge base, quizzes, review and the ask bot.
 
 Flow: a supervisor gives a person a learning path (a new hire gets one from the onboarding
-task of P9) -> the person reads each article and answers its questions -> wrong answers come
+task of hiring) -> the person reads each article and answers its questions -> wrong answers come
 back on day 1, 3 and 7 (Leitner boxes) -> any time they can ask the bot, which answers only
 from the knowledge base with the article named, or says it does not know -> questions it
 could not answer are knowledge gaps the supervisor sees next to the most missed questions.

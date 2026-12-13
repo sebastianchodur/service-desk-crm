@@ -1,4 +1,4 @@
-"""P8 Sales call coaching: review a sales call and score the rep, fairly.
+"""Sales call coaching: review a sales call and score the rep, fairly.
 
 A review rates six parts of the call from 0 to 5 against one rubric. The call score
 (0 to 100) is the weighted average of the parts that could be judged. A part that did

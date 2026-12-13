@@ -1,4 +1,4 @@
-"""Placing an order, shared by the voice line (P11) and the customer portal (P12)."""
+"""Placing an order, shared by the voice line and the customer portal."""
 
 from __future__ import annotations
 

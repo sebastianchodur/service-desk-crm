@@ -1,4 +1,4 @@
-"""P9 Hiring API: positions, candidates, CV screening, interview kits and scorecards.
+"""Hiring API: positions, candidates, CV screening, interview kits and scorecards.
 
 Flow: a candidate applies -> the CV is anonymized and compared with the position's
 criteria (Claude or rules) -> the candidate gets a confirmation e-mail -> a person moves the

@@ -1,4 +1,4 @@
-"""P11 voice agent: the simulated phone line, its calls and what the agent may do in the CRM."""
+"""Voice agent: the simulated phone line, its calls and what the agent may do in the CRM."""
 
 from __future__ import annotations
 

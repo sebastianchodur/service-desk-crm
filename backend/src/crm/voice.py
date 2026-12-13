@@ -1,4 +1,4 @@
-"""P11 voice agent: one phone number, three lines, a virtual agent until it cannot help.
+"""Voice agent: one phone number, three lines, a virtual agent until it cannot help.
 
 The caller picks a line (1 customer line, 2 sales, 3 technical support). The agent answers
 from the CRM (orders, invoices, the knowledge base) and can place an order. Whenever it

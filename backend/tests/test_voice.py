@@ -1,4 +1,4 @@
-"""P11 voice agent: answers what it can, places orders, hands over to a person when it cannot."""
+"""Voice agent: answers what it can, places orders, hands over to a person when it cannot."""
 
 from __future__ import annotations
 

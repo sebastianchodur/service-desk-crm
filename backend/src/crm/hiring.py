@@ -1,4 +1,4 @@
-"""P9 hiring: compare a CV with the criteria of a position, fairly, and prepare the interview.
+"""Hiring: compare a CV with the criteria of a position, fairly, and prepare the interview.
 
 The screener only suggests. It sorts candidates and shows, for every criterion, a quote
 from the CV, but it never rejects anyone: moving a candidate to "rejected" needs a person

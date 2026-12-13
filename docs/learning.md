@@ -1,10 +1,10 @@
-# P10 Learning bot
+# Learning bot
 
-**Zhrnutie po slovensky:** Prototyp zaškolenia, postavený ako samostatná sekcia „Zaškolenie“ v CRM z projektu P7. Každé oddelenie má kurz zo svojich článkov znalostnej bázy (plus dva spoločné: zmluvy a sťažnosti). Lekcia je článok a dve otázky s výberom odpovede; po odpovedi človek vidí vetu z článku, ktorá ju dokazuje. Pokazená otázka sa vráti zajtra, správna o 3 dni, potom o týždeň, potom o mesiac (Leitnerove krabice). Bot odpovedá na otázky len z článkov, vždy povie zdroj a keď odpoveď v článkoch nie je, povie „nehádam“ a otázku zapíše vedúcemu ako medzeru v znalostnej báze. Vedúci vidí pokrok tímu, najčastejšie chyby v testoch a otázky bez odpovede, a prideľuje kurzy. Nový zamestnanec z náboru (P9) dostane úlohu prideliť mu kurz. Dáta sú vymyslené.
+**Zhrnutie po slovensky:** Prototyp zaškolenia, postavený ako samostatná sekcia „Zaškolenie“ v CRM. Každé oddelenie má kurz zo svojich článkov znalostnej bázy (plus dva spoločné: zmluvy a sťažnosti). Lekcia je článok a dve otázky s výberom odpovede; po odpovedi človek vidí vetu z článku, ktorá ju dokazuje. Pokazená otázka sa vráti zajtra, správna o 3 dni, potom o týždeň, potom o mesiac (Leitnerove krabice). Bot odpovedá na otázky len z článkov, vždy povie zdroj a keď odpoveď v článkoch nie je, povie „nehádam“ a otázku zapíše vedúcemu ako medzeru v znalostnej báze. Vedúci vidí pokrok tímu, najčastejšie chyby v testoch a otázky bez odpovede, a prideľuje kurzy. Nový zamestnanec z náboru dostane úlohu prideliť mu kurz. Dáta sú vymyslené.
 
 ## The flow
 
-1. A supervisor assigns a department course with a due date (default 14 days). Hiring someone in P9 adds this as an onboarding task.
+1. A supervisor assigns a department course with a due date (default 14 days). Hiring someone in Nábor adds this as an onboarding task.
 2. The person opens a lesson: the article on the left, two multiple-choice questions on the right. The right answer is not sent to the browser before answering.
 3. After each answer the lesson shows whether it was right, the correct option, and the sentence from the article that holds it ("V článku: …").
 4. A lesson is done when every question was answered right at least once; the course is done when every lesson is.

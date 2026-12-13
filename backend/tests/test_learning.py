@@ -1,4 +1,4 @@
-"""P10 learning bot: answers with a source or "I don't know", quizzes, review, the team view."""
+"""Learning bot: answers with a source or "I don't know", quizzes, review, the team view."""
 
 from __future__ import annotations
 

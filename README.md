@@ -1,6 +1,6 @@
 # Service Desk CRM
 
-**Zhrnutie po slovensky:** Ukážkové CRM a servisný desk pre vymyslenú firmu Vektra Servis, ktorá predáva a servisuje gastro techniku. Má šesť oddelení (Technické centrum, Zákaznícke centrum, IT podpora, Obchodné centrum, Fakturácia, Logistika) a 45 vymyslených používateľov, medzi ktorými sa dá prepínať a vidieť, čo kto smie. Tikety majú SLA termíny, internú poznámku aj odpoveď zákazníkovi, zlúčenie a eskaláciu. K tomu e-mailové schránky so šablónami, simulovaná SMS brána s doručenkami, záznam hovorov s telefónom v prehliadači, firmy a kontakty s celou históriou, obchodné príležitosti, úlohy, znalostná báza, reporty a audit. Druhé kolo pridalo štyri veci: SLA, ktoré beží len v pracovnom čase a pozná slovenské sviatky; webhooky s HMAC podpisom, ktoré prijíma workflow v n8n a posiela e-mail vedúcemu zmeny; skutočný e-mail cez lokálny server Mailpit (SMTP von, prichádzajúca pošta sa sťahuje späť); a návrh zatriedenia e-mailov cez Claude s evalom proti pravidlám (Claude 100 % oddelení, pravidlá 35 %). Všetka pošta zostáva v Mailpite, nikam von neodchádza, a dáta sú vymyslené. Tretie kolo je samostatný projekt P8, ktorý žije v tom istom CRM: hodnotenie obchodných hovorov. Po každom hovore AI (alebo pravidlá bez AI) ohodnotí šesť častí hovoru, obchodník dostane spätnú väzbu ako tiket a vedúci obchodu vidí v profile každého obchodníka skóre 0 až 100 z kvality hovorov a uzavretých obchodov. Štvrté kolo je projekt P9, nábor v tom istom CRM: tri otvorené pozície, uchádzači vo fázach od prihlášky po nástup, porovnanie životopisu s kritériami pozície (bez mena a osobných údajov, s citátom zo životopisu pri každom kritériu), rovnaké otázky na pohovor pre každého a hodnotiace hárky. Program uchádzačov len zoradí, zamietnuť môže iba človek s napísaným dôvodom. Piate kolo je projekt P10, zaškolenie v tom istom CRM: kurz pre každé oddelenie z článkov znalostnej bázy, krátke testy s vetou z článku ako vysvetlením, opakovanie v intervaloch (zajtra, o 3 dni, o týždeň, o mesiac) a bot, ktorý odpovedá len z článkov, vždy povie zdroj a keď odpoveď nepozná, povie to a otázku zapíše vedúcemu ako medzeru v znalostiach. Šieste kolo je projekt P11, hlasový asistent na jednom telefónnom čísle s tromi linkami (zákaznícka, predaj, technická podpora): vybaví faktúry, stav objednávky, technické rady zo znalostnej bázy a objednávku tovaru, a keď sa nepohne ďalej, prepojí na človeka so zhrnutím. Telefonát je simulovaný v prehliadači. Siedme kolo je projekt P12, zákaznícky portál na adrese `/portal`: zákazník sa prihlási odkazom z e-mailu, vidí svoje hlásenia, zariadenia so zárukou a prehliadkami, objednávky, faktúry a zmluvu, nahlási poruchu (portál mu medzitým ponúkne návod), odpovie, ohodnotí a objedná tovar. Nikdy nevidí cudzie firmy ani interné poznámky. Ôsme kolo pridalo sekciu Financie: schvaľovanie faktúr dodávateľov, výdavkov a dobropisov v krokoch podľa sumy (nikto neschvaľuje vlastnú žiadosť), výpis z banky spárovaný s vydanými faktúrami podľa variabilného symbolu, známeho účtu alebo mena a sumy (pri mene a sume len návrh pre človeka) a upomienky neplatičom. Spustí sa jedným príkazom `docker compose up`.
+**Zhrnutie po slovensky:** Ukážkové CRM a servisný desk pre vymyslenú firmu Vektra Servis, ktorá predáva a servisuje gastro techniku. Má šesť oddelení (Technické centrum, Zákaznícke centrum, IT podpora, Obchodné centrum, Fakturácia, Logistika) a 45 vymyslených používateľov, medzi ktorými sa dá prepínať a vidieť, čo kto smie. Tikety majú SLA termíny, internú poznámku aj odpoveď zákazníkovi, zlúčenie a eskaláciu. K tomu e-mailové schránky so šablónami, simulovaná SMS brána s doručenkami, záznam hovorov s telefónom v prehliadači, firmy a kontakty s celou históriou, obchodné príležitosti, úlohy, znalostná báza, reporty a audit. Druhé kolo pridalo štyri veci: SLA, ktoré beží len v pracovnom čase a pozná slovenské sviatky; webhooky s HMAC podpisom, ktoré prijíma workflow v n8n a posiela e-mail vedúcemu zmeny; skutočný e-mail cez lokálny server Mailpit (SMTP von, prichádzajúca pošta sa sťahuje späť); a návrh zatriedenia e-mailov cez Claude s evalom proti pravidlám (Claude 100 % oddelení, pravidlá 35 %). Všetka pošta zostáva v Mailpite, nikam von neodchádza, a dáta sú vymyslené. Tretie kolo pridalo hodnotenie obchodných hovorov. Po každom hovore AI (alebo pravidlá bez AI) ohodnotí šesť častí hovoru, obchodník dostane spätnú väzbu ako tiket a vedúci obchodu vidí v profile každého obchodníka skóre 0 až 100 z kvality hovorov a uzavretých obchodov. Štvrté kolo pridalo nábor: tri otvorené pozície, uchádzači vo fázach od prihlášky po nástup, porovnanie životopisu s kritériami pozície (bez mena a osobných údajov, s citátom zo životopisu pri každom kritériu), rovnaké otázky na pohovor pre každého a hodnotiace hárky. Program uchádzačov len zoradí, zamietnuť môže iba človek s napísaným dôvodom. Piate kolo pridalo zaškolenie: kurz pre každé oddelenie z článkov znalostnej bázy, krátke testy s vetou z článku ako vysvetlením, opakovanie v intervaloch (zajtra, o 3 dni, o týždeň, o mesiac) a bot, ktorý odpovedá len z článkov, vždy povie zdroj a keď odpoveď nepozná, povie to a otázku zapíše vedúcemu ako medzeru v znalostiach. Šieste kolo pridalo hlasového asistenta na jednom telefónnom čísle s tromi linkami (zákaznícka, predaj, technická podpora): vybaví faktúry, stav objednávky, technické rady zo znalostnej bázy a objednávku tovaru, a keď sa nepohne ďalej, prepojí na človeka so zhrnutím. Telefonát je simulovaný v prehliadači. Siedme kolo pridalo zákaznícky portál na adrese `/portal`: zákazník sa prihlási odkazom z e-mailu, vidí svoje hlásenia, zariadenia so zárukou a prehliadkami, objednávky, faktúry a zmluvu, nahlási poruchu (portál mu medzitým ponúkne návod), odpovie, ohodnotí a objedná tovar. Nikdy nevidí cudzie firmy ani interné poznámky. Ôsme kolo pridalo sekciu Financie: schvaľovanie faktúr dodávateľov, výdavkov a dobropisov v krokoch podľa sumy (nikto neschvaľuje vlastnú žiadosť), výpis z banky spárovaný s vydanými faktúrami podľa variabilného symbolu, známeho účtu alebo mena a sumy (pri mene a sume len návrh pre človeka) a upomienky neplatičom. Spustí sa jedným príkazom `docker compose up`.
 
 A service desk and CRM for a made-up company that sells and services kitchen equipment for restaurants and hotels. Six departments, 45 fictional users with roles, and a few months of generated history: 500 tickets (40 of them feedback on sales calls), 478 emails, 294 text messages, 460 calls, 58 companies and 141 contacts. Everything you create (a ticket, a reply, an email, an SMS, a call) shows up in the ticket, in the customer timeline, in the reports and in the audit log. Email goes through a real SMTP server (Mailpit, running locally), and webhooks reach a real n8n workflow; nothing leaves your machine. SMS and phone are simulated.
 
@@ -37,11 +37,11 @@ Decisions and their reasons are in [docs/DECISIONS.md](docs/DECISIONS.md).
 | Reports | Volume per day, SLA % per department, backlog age, categories, channels, CSAT, agent leaderboard, call, SMS and email stats, pipeline |
 | Audit | Every change with who, when and what, filterable |
 | Settings | SLA targets per tier and priority and whether each runs 24/7 or in business hours, business hours and the list of days of rest, email routing rules, templates, users and roles, departments and teams, integrations (mail server status, webhooks, delivery log with retry), data reset |
-| Obchodné hovory (P8) | Five sales people with a 0-100 score, their profile with the parts of the call and the trend, every reviewed call with quotes and transcript, a button that simulates a sales call and sends the feedback ticket |
-| Nábor (P9) | Three open positions with a stage board, CV screening against the position's criteria with a quote per criterion, blind review, the same interview questions for everyone, scorecards, e-mails to the candidate, onboarding tasks |
-| Zákaznícky portál (P12) | A separate app at `/portal` for customers: sign-in by e-mail link, their requests with status and promised time, machines with warranty and service dates, orders, invoices and contracts; new requests with a matching guide shown while typing; replies, ratings and orders; never another company's data or internal notes |
-| Hlasová linka (P11) | One phone number with three lines and a virtual agent: invoices and order status, advice from the knowledge base, orders taken by phone, and a hand-over to a person with a summary when it cannot go on; voice in and out in the browser |
-| Zaškolenie (P10) | A course per department built from the knowledge base, lessons with a quiz that quotes the article, spaced review, a bot that answers only from the articles with the source or says it does not know, and a team view with progress, most missed questions and knowledge gaps |
+| Obchodné hovory | Five sales people with a 0-100 score, their profile with the parts of the call and the trend, every reviewed call with quotes and transcript, a button that simulates a sales call and sends the feedback ticket |
+| Nábor | Three open positions with a stage board, CV screening against the position's criteria with a quote per criterion, blind review, the same interview questions for everyone, scorecards, e-mails to the candidate, onboarding tasks |
+| Zákaznícky portál | A separate app at `/portal` for customers: sign-in by e-mail link, their requests with status and promised time, machines with warranty and service dates, orders, invoices and contracts; new requests with a matching guide shown while typing; replies, ratings and orders; never another company's data or internal notes |
+| Hlasová linka | One phone number with three lines and a virtual agent: invoices and order status, advice from the knowledge base, orders taken by phone, and a hand-over to a person with a summary when it cannot go on; voice in and out in the browser |
+| Zaškolenie | A course per department built from the knowledge base, lessons with a quiz that quotes the article, spaced review, a bot that answers only from the articles with the source or says it does not know, and a team view with progress, most missed questions and knowledge gaps |
 | Financie | Supplier invoices, expenses and credit notes approved step by step by amount, nobody approving their own; a bank statement CSV matched to our invoices (variable symbol, a known account, or name and amount as a suggestion for a person), partial payments and overpayments, outgoing money without an approval flagged; unpaid invoices and three levels of e-mail reminders |
 
 The user switcher in the top bar changes who you are. Agents and supervisors see their own department; managers and admins see all of them. Changing SLA targets needs a manager, routing rules a supervisor, roles an admin.
@@ -56,9 +56,9 @@ On a phone the tables collapse to the columns that matter and the menu moves beh
 
 <img src="docs/screenshots/mobile-tickets.png" width="260" alt="Ticket list on a phone"> <img src="docs/screenshots/mobile-ticket.png" width="260" alt="Ticket detail on a phone">
 
-## P8: Sales call coaching
+## Sales call coaching
 
-A separate project (P8) built into the CRM as its own section, **Obchodné hovory**. Details, rubric and decisions: [docs/P8-sales-coaching.md](docs/P8-sales-coaching.md).
+Built into the CRM as its own section, **Obchodné hovory**. Details, rubric and decisions: [docs/sales-coaching.md](docs/sales-coaching.md).
 
 ```mermaid
 flowchart LR
@@ -75,12 +75,12 @@ flowchart LR
 - **Who sees what:** the rep gets every review as a ticket and sees their own profile; the sales lead, managers and admins see all five profiles and a short note meant for coaching.
 - **Engines:** a transparent set of text rules (free, used for the demo data and as the fallback) or Claude (`claude-opus-5-5`, `effort: medium`, structured output) with `CRM_AI_ENABLED=1`. Transcripts are generated: five demo skill profiles (balanced, good at questions but weak at closing, talks too much, average, improving) build calls from good, partial and poor versions of each part. Speech-to-text from a real recording is not part of the prototype. Measured below: on calls written in other words Claude ranks calls like the labels (0.95) and the rules do not (0.37).
 
-![Five sales people with their scores and the rubric](docs/screenshots/p8-coaching.png)
+![Five sales people with their scores and the rubric](docs/screenshots/coaching.png)
 
 | | |
 |---|---|
-| ![A rep's profile: score, parts of the call, reviewed calls](docs/screenshots/p8-rep-profile.png) | ![One reviewed call with quotes and the transcript](docs/screenshots/p8-review.png) |
-| ![The feedback ticket the rep receives](docs/screenshots/p8-feedback-ticket.png) | <img src="docs/screenshots/p8-mobile-profile.png" width="260" alt="Profile on a phone"> |
+| ![A rep's profile: score, parts of the call, reviewed calls](docs/screenshots/coaching-rep-profile.png) | ![One reviewed call with quotes and the transcript](docs/screenshots/coaching-review.png) |
+| ![The feedback ticket the rep receives](docs/screenshots/coaching-feedback-ticket.png) | <img src="docs/screenshots/coaching-mobile-profile.png" width="260" alt="Profile on a phone"> |
 
 ### Call review eval
 
@@ -102,9 +102,9 @@ uv run python evals/run_coaching_eval.py --engine claude        # estimate only 
 uv run python evals/run_coaching_eval.py --engine claude --yes  # paid run, needs ANTHROPIC_API_KEY
 ```
 
-## P9: Hiring
+## Hiring
 
-A separate project (P9) built into the CRM as its own section, **Nábor**. Details, criteria and decisions: [docs/P9-hiring.md](docs/P9-hiring.md).
+Built into the CRM as its own section, **Nábor**. Details, criteria and decisions: [docs/hiring.md](docs/hiring.md).
 
 ```mermaid
 flowchart LR
@@ -125,12 +125,12 @@ Modelled on how structured hiring works in Greenhouse and Workable: criteria are
 - **Who sees what:** managers and admins see every position, a department supervisor the positions of their department, agents none. Every change goes to the audit log and emits `candidate.applied` or `candidate.stage_changed` as a webhook.
 - **Engines:** the text rules (free, used for the demo data and as the fallback) or Claude (`claude-opus-5-5`, `effort: low`, structured output) with `CRM_AI_ENABLED=1`. Demo CVs are generated from *meets / partly / nothing* versions of each criterion, so the right answer is known.
 
-![Three open positions](docs/screenshots/p9-hiring.png)
+![Three open positions](docs/screenshots/hiring.png)
 
 | | |
 |---|---|
-| ![Stage board of one position, blind review](docs/screenshots/p9-job-board.png) | ![Candidate: screening with quotes, decision, scorecards](docs/screenshots/p9-candidate.png) |
-| <img src="docs/screenshots/p9-mobile-candidate.png" width="260" alt="Candidate on a phone"> | |
+| ![Stage board of one position, blind review](docs/screenshots/hiring-job-board.png) | ![Candidate: screening with quotes, decision, scorecards](docs/screenshots/hiring-candidate.png) |
+| <img src="docs/screenshots/hiring-mobile-candidate.png" width="260" alt="Candidate on a phone"> | |
 
 ### CV screening eval
 
@@ -177,9 +177,9 @@ flowchart LR
 | ![Approvals waiting for the head of accounting](docs/screenshots/finance-approvals.png) | ![A bank statement matched to invoices](docs/screenshots/finance-bank.png) |
 | ![One request with its approval steps](docs/screenshots/finance-approval.png) | ![Unpaid invoices and reminders](docs/screenshots/finance-receivables.png) |
 
-## P12: Customer portal
+## Customer portal
 
-A separate project (P12): the customers' own app at **http://localhost:8020/portal** on the same data. Details: [docs/P12-customer-portal.md](docs/P12-customer-portal.md).
+The customers' own app at **http://localhost:8020/portal** on the same data. Details: [docs/customer-portal.md](docs/customer-portal.md).
 
 ```mermaid
 flowchart LR
@@ -196,13 +196,13 @@ flowchart LR
 
 | | |
 |---|---|
-| ![Portal overview](docs/screenshots/p12-home.png) | ![A new request with a matching guide](docs/screenshots/p12-new.png) |
-| ![Machines with warranty and service dates](docs/screenshots/p12-equipment.png) | ![Orders and invoices](docs/screenshots/p12-orders.png) |
-| <img src="docs/screenshots/p12-mobile.png" width="260" alt="Portal on a phone"> | ![Machines on the company page in the CRM](docs/screenshots/p12-crm.png) |
+| ![Portal overview](docs/screenshots/portal-home.png) | ![A new request with a matching guide](docs/screenshots/portal-new.png) |
+| ![Machines with warranty and service dates](docs/screenshots/portal-equipment.png) | ![Orders and invoices](docs/screenshots/portal-orders.png) |
+| <img src="docs/screenshots/portal-mobile.png" width="260" alt="Portal on a phone"> | ![Machines on the company page in the CRM](docs/screenshots/portal-crm.png) |
 
-## P11: Voice agent
+## Voice agent
 
-A separate project (P11) built into the CRM as its own section, **Hlasová linka**. Details: [docs/P11-voice-agent.md](docs/P11-voice-agent.md).
+Built into the CRM as its own section, **Hlasová linka**. Details: [docs/voice-agent.md](docs/voice-agent.md).
 
 ```mermaid
 flowchart LR
@@ -213,19 +213,19 @@ flowchart LR
   CU & SA & TE -- "cannot go on, asked,<br/>discount, danger" --> H["Person in the department:<br/>summary + transcript in Hovory,<br/>voice.transferred webhook"]
 ```
 
-- **One number, three lines.** The caller is recognised by the number. The customer line reads order and invoice status, the sales line builds an order item by item and creates it only after reading it back and hearing yes, technical support answers from the knowledge base (the P10 search, with its "I don't know" threshold).
+- **One number, three lines.** The caller is recognised by the number. The customer line reads order and invoice status, the sales line builds an order item by item and creates it only after reading it back and hearing yes, technical support answers from the knowledge base (the learning bot's search, with its "I don't know" threshold).
 - **A person takes over** when the caller asks, when the assistant misses twice, when advice did not help, for discounts, and at once for smoke, sparks or gas (after telling the caller to switch the device off). The person is picked in the line's department and gets the call in the call log with a summary, so the caller does not repeat anything.
 - **Engines:** the rules (default, free) or Claude with tool use (`claude-opus-5-5`, `effort: low`, only the line's tools, prices from the price list, an order needs the caller's confirmation) with `CRM_AI_ENABLED=1`; any error falls back to the rules. The Claude path is tested with a fake client only, the API key is at its limit until 2027-01-01.
 - **Voice** is the browser's own speech recognition and synthesis in Slovak; the server sees only text. A real line would add a telephony provider and streaming speech.
 
 | | |
 |---|---|
-| ![A phone order on the sales line](docs/screenshots/p11-voice.png) | ![A hand-over on the technical line](docs/screenshots/p11-handover.png) |
-| ![The line menu](docs/screenshots/p11-menu.png) | <img src="docs/screenshots/p11-mobile.png" width="260" alt="Technical line on a phone"> |
+| ![A phone order on the sales line](docs/screenshots/voice-call.png) | ![A hand-over on the technical line](docs/screenshots/voice-handover.png) |
+| ![The line menu](docs/screenshots/voice-menu.png) | <img src="docs/screenshots/voice-mobile.png" width="260" alt="Technical line on a phone"> |
 
-## P10: Learning bot
+## Learning bot
 
-A separate project (P10) built into the CRM as its own section, **Zaškolenie**. Details, eval and decisions: [docs/P10-learning.md](docs/P10-learning.md).
+Built into the CRM as its own section, **Zaškolenie**. Details, eval and decisions: [docs/learning.md](docs/learning.md).
 
 ```mermaid
 flowchart LR
@@ -240,15 +240,15 @@ flowchart LR
 - **Lessons** are the department's published articles plus two shared ones (contracts, complaints), with 38 hand-written questions. The right option is sent to the browser only after answering, together with the sentence from the article that holds it.
 - **Spaced review** with Leitner boxes: a wrong answer comes back tomorrow, a right one in 3 days, then a week, then a month (learned).
 - **The bot answers only from the articles.** It names the source and quotes it; when the best article scores too low or covers too little of the question, it says "not in the knowledge base, I do not guess" and logs the question as a gap. The threshold was picked on a 36-question eval where a wrong answer counts twice as bad as "I don't know": the rules answer 18 of 28 answerable questions right, 3 wrongly, and say "I don't know" correctly on 6 of 8.
-- **Supervisors** assign courses with a due date (hiring someone in P9 adds this as an onboarding task) and see progress, accuracy, questions due, the questions most people miss, gaps with "Článok doplnený" to close them, and answers marked unhelpful.
+- **Supervisors** assign courses with a due date (hiring someone in Nábor adds this as an onboarding task) and see progress, accuracy, questions due, the questions most people miss, gaps with "Článok doplnený" to close them, and answers marked unhelpful.
 - **Engines:** the rules (free, demo and fallback) or Claude (`claude-opus-5-5`, `effort: low`, structured output, answer only from the given articles) with `CRM_AI_ENABLED=1`. With Claude, supervisors can also draft new questions for a lesson. The Claude eval (estimate $0.31) waits for the API key limit.
 
-![My courses, review and the bot answering with its source](docs/screenshots/p10-learning.png)
+![My courses, review and the bot answering with its source](docs/screenshots/learning.png)
 
 | | |
 |---|---|
-| ![Lesson: article and quiz with the quoted sentence](docs/screenshots/p10-lesson.png) | ![Supervisor view: progress, knowledge gaps, most missed](docs/screenshots/p10-team.png) |
-| <img src="docs/screenshots/p10-mobile-lesson.png" width="260" alt="Lesson on a phone"> | |
+| ![Lesson: article and quiz with the quoted sentence](docs/screenshots/learning-lesson.png) | ![Supervisor view: progress, knowledge gaps, most missed](docs/screenshots/learning-team.png) |
+| <img src="docs/screenshots/learning-mobile-lesson.png" width="260" alt="Lesson on a phone"> | |
 
 ## Integrations: business hours, webhooks, n8n, real email, AI triage
 
@@ -286,7 +286,7 @@ flowchart LR
 
 ### Triage eval
 
-[backend/evals](backend/evals) holds 48 labelled emails, eight per department: 9 contain a routing keyword, 23 describe the problem without one, 13 are tricky (a keyword that points to the wrong department, two topics in one mail), 3 are in English. `run_triage_eval.py` scores department, category and priority, and prints the cost estimate before it spends anything. The P8 call reviewer has its own eval, see [Call review eval](#call-review-eval).
+[backend/evals](backend/evals) holds 48 labelled emails, eight per department: 9 contain a routing keyword, 23 describe the problem without one, 13 are tricky (a keyword that points to the wrong department, two topics in one mail), 3 are in English. `run_triage_eval.py` scores department, category and priority, and prints the cost estimate before it spends anything. The sales call reviewer has its own eval, see [Call review eval](#call-review-eval).
 
 | Engine | Department | Category | Priority exact | Priority within one step | Cost |
 |---|---|---|---|---|---|
@@ -337,7 +337,7 @@ cd backend && uv run pytest -q && uv run ruff check src tests && uv run mypy src
 cd frontend && npm test && npx oxlint src && npm run build
 ```
 
-133 backend tests cover the finance section (reading a Slovak bank export, the same line imported once, every matching rule including never guessing between two equal amounts, outgoing money without an approval, the approval chain by amount with nobody signing their own, step by step decisions with a reason for a rejection, reminders to approvers once a day, payment reminders once a week and only after the due date, a learned account, accounting-only access), the P12 customer portal (one-time links, the hourly limit, sign-out, no other company's data, internal notes and internal tickets stay internal, the right department and priority, rating once and reopening within 14 days, list prices only, answers only from public guides, taking access away), the P11 voice agent (knowledge base answers, hand-over rules per line including danger, orders only after a yes, the Claude tool loop with a fake client, fallback, the call log), the P10 learning bot (word stems, an answer names and quotes its article, "I don't know" instead of guessing, every quiz answer is in its article, Leitner boxes, fallback from Claude, a lesson completes, gaps reach the supervisor, who may assign which course, drafting needs Claude), the P9 CV screening (every level found on all generated combinations, the same score for a woman's CV, anonymization, a profile line is not practice, fallback from Claude, a rejection needs a reason, invitation and rejection e-mails, scorecards only after an interview, onboarding tasks, who sees which position), the P8 call scoring (good beats partial beats poor in every scenario, an unjudged part costs nothing, win-rate shrinkage, fallback from Claude, the feedback ticket, who may see which profile, the coaching task), and the SLA clocks and pausing, business hours across weekends, Easter and the 2026 exceptions, webhook signing, retries and the outbox, SMTP sending and Mailpit import with a fake server, triage with a fake Claude client and its fallback, SMS encoding, segments and delivery, seed determinism, routing, auto-assignment, department visibility, role checks, merge, escalation, bulk changes, calls with follow-ups, report counts after a new ticket, the assistant without a key, and reset. CI runs both suites and checks that the Docker image starts and seeds.
+133 backend tests cover the finance section (reading a Slovak bank export, the same line imported once, every matching rule including never guessing between two equal amounts, outgoing money without an approval, the approval chain by amount with nobody signing their own, step by step decisions with a reason for a rejection, reminders to approvers once a day, payment reminders once a week and only after the due date, a learned account, accounting-only access), the customer portal (one-time links, the hourly limit, sign-out, no other company's data, internal notes and internal tickets stay internal, the right department and priority, rating once and reopening within 14 days, list prices only, answers only from public guides, taking access away), the voice agent (knowledge base answers, hand-over rules per line including danger, orders only after a yes, the Claude tool loop with a fake client, fallback, the call log), the learning bot (word stems, an answer names and quotes its article, "I don't know" instead of guessing, every quiz answer is in its article, Leitner boxes, fallback from Claude, a lesson completes, gaps reach the supervisor, who may assign which course, drafting needs Claude), the CV screening (every level found on all generated combinations, the same score for a woman's CV, anonymization, a profile line is not practice, fallback from Claude, a rejection needs a reason, invitation and rejection e-mails, scorecards only after an interview, onboarding tasks, who sees which position), the call scoring (good beats partial beats poor in every scenario, an unjudged part costs nothing, win-rate shrinkage, fallback from Claude, the feedback ticket, who may see which profile, the coaching task), and the SLA clocks and pausing, business hours across weekends, Easter and the 2026 exceptions, webhook signing, retries and the outbox, SMTP sending and Mailpit import with a fake server, triage with a fake Claude client and its fallback, SMS encoding, segments and delivery, seed determinism, routing, auto-assignment, department visibility, role checks, merge, escalation, bulk changes, calls with follow-ups, report counts after a new ticket, the assistant without a key, and reset. CI runs both suites and checks that the Docker image starts and seeds.
 
 ## Stack
 
