@@ -77,6 +77,8 @@ class Company(Base):
     tags: Mapped[list[str]] = mapped_column(default=list)
     health: Mapped[int] = mapped_column(Integer, default=70)  # 0-100 score
     created_at: Mapped[datetime] = mapped_column(DateTime)
+    # The account the company pays from, learned when accounting confirms a payment by hand.
+    iban: Mapped[str | None] = mapped_column(String(34))
 
 
 class Contact(Base):
@@ -118,7 +120,9 @@ class Order(Base):
         String(16)
     )  # new | shipped | delivered | invoiced | returned
     created_at: Mapped[datetime] = mapped_column(DateTime)
-    paid_at: Mapped[datetime | None] = mapped_column(DateTime)  # P12: invoices in the portal
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime)  # set when payments cover the total
+    reminder_level: Mapped[int] = mapped_column(Integer, default=0)  # payment reminders sent, 0-3
+    reminded_at: Mapped[datetime | None] = mapped_column(DateTime)
 
 
 class Ticket(Base):
@@ -588,3 +592,73 @@ class PortalSession(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime)
     expires_at: Mapped[datetime] = mapped_column(DateTime)
     ended_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class BankStatement(Base):
+    """One imported bank statement file."""
+
+    __tablename__ = "bank_statements"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    filename: Mapped[str] = mapped_column(String(120))
+    imported_at: Mapped[datetime] = mapped_column(DateTime)
+    imported_by_id: Mapped[int | None] = mapped_column(ForeignKey("agents.id"))
+    lines: Mapped[int] = mapped_column(Integer)
+    new: Mapped[int] = mapped_column(Integer)
+    duplicates: Mapped[int] = mapped_column(Integer)
+
+
+class BankPayment(Base):
+    """One line of a bank statement and what it was matched to.
+
+    status: matched | partial | overpaid | suggested | unmatched | ignored | outgoing
+    """
+
+    __tablename__ = "bank_payments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    statement_id: Mapped[int | None] = mapped_column(ForeignKey("bank_statements.id"))
+    line_hash: Mapped[str] = mapped_column(String(64), unique=True)  # the same line twice = one
+    booked_at: Mapped[datetime] = mapped_column(DateTime)
+    amount: Mapped[float] = mapped_column(Float)  # negative = money going out
+    currency: Mapped[str] = mapped_column(String(3), default="EUR")
+    vs: Mapped[str] = mapped_column(String(10), default="")
+    counter_iban: Mapped[str] = mapped_column(String(34), default="")
+    counter_name: Mapped[str] = mapped_column(String(120), default="")
+    message: Mapped[str] = mapped_column(String(200), default="")
+    status: Mapped[str] = mapped_column(String(10), index=True)
+    rule: Mapped[str] = mapped_column(String(16), default="")  # how it was matched
+    order_id: Mapped[int | None] = mapped_column(ForeignKey("orders.id"), index=True)
+    suggested_order_id: Mapped[int | None] = mapped_column(ForeignKey("orders.id"))
+    approval_id: Mapped[int | None] = mapped_column(ForeignKey("approvals.id"))
+    note: Mapped[str] = mapped_column(String(200), default="")
+    resolved_by_id: Mapped[int | None] = mapped_column(ForeignKey("agents.id"))
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class Approval(Base):
+    """A supplier invoice, an expense or a credit note going through approval steps.
+
+    status: pending | approved | rejected | paid
+    steps: [{"label", "approver_id", "decision": None|"approved"|"rejected", "at", "comment"}]
+    """
+
+    __tablename__ = "approvals"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    number: Mapped[str] = mapped_column(String(16), unique=True)
+    kind: Mapped[str] = mapped_column(String(16))  # supplier_invoice | expense | credit_note
+    title: Mapped[str] = mapped_column(String(160))
+    description: Mapped[str] = mapped_column(Text, default="")
+    supplier: Mapped[str] = mapped_column(String(120), default="")
+    supplier_vs: Mapped[str] = mapped_column(String(10), default="")
+    company_id: Mapped[int | None] = mapped_column(ForeignKey("companies.id"))
+    amount: Mapped[float] = mapped_column(Float)
+    department_id: Mapped[int] = mapped_column(ForeignKey("departments.id"))
+    requested_by_id: Mapped[int] = mapped_column(ForeignKey("agents.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+    due_at: Mapped[datetime | None] = mapped_column(DateTime)  # supplier invoice due date
+    status: Mapped[str] = mapped_column(String(10), index=True)
+    steps: Mapped[list[dict[str, Any]]] = mapped_column(default=list)
+    step: Mapped[int] = mapped_column(Integer, default=0)  # index of the step waiting now
+    step_since: Mapped[datetime] = mapped_column(DateTime)  # when the current step started
+    reminded_at: Mapped[datetime | None] = mapped_column(DateTime)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime)
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime)

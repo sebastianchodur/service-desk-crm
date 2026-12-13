@@ -21,6 +21,7 @@ from crm.api import (
     coaching,
     comms,
     customers,
+    finance,
     hiring,
     integrations,
     learning,
@@ -90,6 +91,7 @@ def create_app(db: Database | None = None, background: bool = True) -> FastAPI:
         voice.router,
         portal.router,
         portal.staff,
+        finance.router,
     ):
         app.include_router(r)
 

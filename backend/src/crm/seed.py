@@ -834,6 +834,12 @@ class Seeder:
 
         seed_portal(self.s, self.r, self.now)
 
+    def finance(self) -> None:
+        """Approvals, bank payments behind every paid invoice, reminders for late ones."""
+        from crm.api.finance import seed_finance
+
+        seed_finance(self.s, self.r, self.now)
+
     def tasks(self, n: int = 190) -> None:
         kinds = list(D.TASK_TITLES)
         for _ in range(n):
@@ -955,6 +961,7 @@ class Seeder:
         self.learning()
         self.voice()
         self.portal()
+        self.finance()
         self.views()
         self.logins()
         webhooks.seed_hooks(self.s, self.now)

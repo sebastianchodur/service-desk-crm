@@ -10,6 +10,7 @@ import { Voice } from './pages/Voice'
 import { Companies, CompanyDetail } from './pages/Companies'
 import { Contacts } from './pages/Contacts'
 import { Dashboard } from './pages/Dashboard'
+import { Finance } from './pages/Finance'
 import { Inbox } from './pages/Inbox'
 import { Knowledge } from './pages/Knowledge'
 import { NewTicketHost, openNewTicket } from './pages/NewTicket'
@@ -32,6 +33,7 @@ const NAV: [string, string][] = [
   ['companies', 'Firmy'],
   ['contacts', 'Kontakty'],
   ['pipeline', 'Obchod'],
+  ['finance', 'Financie'],
   ['coaching', 'Obchodné hovory'],
   ['hiring', 'Nábor'],
   ['learning', 'Zaškolenie'],
@@ -96,6 +98,8 @@ function Page({ route }: { route: string[] }) {
       return <Contacts contactId={id ? Number(id) : null} />
     case 'pipeline':
       return <Pipeline />
+    case 'finance':
+      return <Finance route={route} />
     case 'coaching':
       return <Coaching route={route} />
     case 'hiring':

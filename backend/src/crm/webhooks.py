@@ -40,6 +40,8 @@ EVENTS = {
     "candidate.stage_changed": "Uchádzač v ďalšej fáze náboru",
     "knowledge.gap": "Otázka, na ktorú znalostná báza nemá odpoveď",
     "voice.transferred": "Hlasový asistent prepojil hovor na človeka",
+    "approval.requested": "Žiadosť čaká na schválenie",
+    "approval.decided": "Žiadosť bola schválená alebo zamietnutá",
     "webhook.test": "Testovacia udalosť",
 }
 RETRY_AFTER = [
