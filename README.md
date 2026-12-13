@@ -4,7 +4,7 @@
 
 A service desk and CRM for a made-up company that sells and services kitchen equipment for restaurants and hotels. Six departments, 45 fictional users with roles, and a few months of generated history: 500 tickets (40 of them feedback on sales calls), 478 emails, 294 text messages, 460 calls, 58 companies and 141 contacts. Everything you create (a ticket, a reply, an email, an SMS, a call) shows up in the ticket, in the customer timeline, in the reports and in the audit log. Email goes through a real SMTP server (Mailpit, running locally), and webhooks reach a real n8n workflow; nothing leaves your machine. SMS and phone are simulated.
 
-**Live demo:** [vektra-crm-demo.onrender.com](https://vektra-crm-demo.onrender.com) (customer portal at [/portal](https://vektra-crm-demo.onrender.com/portal)). Made-up data, nothing leaves the server, and it resets after a quiet period; the first visit after a pause takes about a minute while the free server wakes up.
+**Live demo:** [vektra-crm-demo.onrender.com](https://vektra-crm-demo.onrender.com) (customer portal at [/portal](https://vektra-crm-demo.onrender.com/portal)). Made-up data and nothing leaves the server. A scheduled GitHub Actions job keeps the free server awake; if it did fall asleep, the first visit takes about a minute.
 
 ![Ticket list with saved views, status counts and filters](docs/screenshots/tickets.png)
 

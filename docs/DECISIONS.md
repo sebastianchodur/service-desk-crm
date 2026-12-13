@@ -77,3 +77,4 @@ Defaults chosen without asking, with the reason. Newest at the bottom.
 | 2026-12-13 | No .mcp.json in the repository; connecting is one claude mcp add command in the docs | Adding a tool server to someone's assistant should be their own decision. |
 | 2026-12-13 | Public demo on Render's free plan from render.yaml, no disk | Free and without a card; a fresh seed on every start is what a public demo needs anyway. Cold starts of about a minute are the price. |
 | 2026-12-13 | CRM_PUBLIC_DEMO=1 switches off webhooks completely (API and sender) | Anyone can become the admin in the demo; a webhook with their URL would turn the server into a tool for calling other servers. |
+| 2026-12-13 | A scheduled GitHub Actions job opens the public demo every 10 minutes | Render's free plan sleeps after 15 minutes; a recruiter should not wait a minute on the first visit. No extra account, free for a public repository. |

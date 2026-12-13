@@ -1,0 +1,22 @@
+# Keeps the public demo on Render's free plan from falling asleep (it sleeps after 15 minutes
+# without visitors, and the first visit then waits about a minute). One request every 10 minutes;
+# GitHub may start scheduled runs a few minutes late. Free for a public repository.
+name: Keep the demo awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Open the demo
+        run: |
+          code=$(curl -s -o /dev/null -m 120 -w '%{http_code}' https://vektra-crm-demo.onrender.com/api/meta)
+          echo "HTTP $code"
+          test "$code" = "200"
