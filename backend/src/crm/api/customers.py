@@ -20,6 +20,7 @@ from crm.models import (
     Contract,
     Deal,
     Email,
+    Equipment,
     Note,
     Order,
     Sms,
@@ -289,6 +290,22 @@ def get_company(cid: int, s: DB, me: Me) -> dict[str, Any]:
                 select(Order).where(Order.company_id == cid).order_by(Order.created_at.desc())
             )
         ],
+        "equipment": [
+            {
+                "id": e.id,
+                "model": e.model,
+                "serial": e.serial,
+                "location": e.location,
+                "warranty_until": iso(e.warranty_until),
+                "next_service_at": iso(e.next_service_at),
+                "open_tickets": sum(
+                    1 for t in tickets if t.equipment_id == e.id and t.status in OPEN_STATUSES
+                ),
+            }
+            for e in s.scalars(
+                select(Equipment).where(Equipment.company_id == cid).order_by(Equipment.kind)
+            )
+        ],
         "deals": [
             {
                 "id": d.id,
@@ -391,6 +408,7 @@ def contact_row(c: Contact) -> dict[str, Any]:
         "preferred_channel": c.preferred_channel,
         "is_primary": c.is_primary,
         "sms_opt_in": c.sms_opt_in,
+        "portal_access": c.portal_access,
         "tags": c.tags,
     }
 

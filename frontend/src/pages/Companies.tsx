@@ -178,7 +178,17 @@ function NewCompany({ onClose }: { onClose: () => void }) {
 }
 
 // ---- 360° profile ----------------------------------------------------------------------------
-type Contact = { id: number; name: string; position: string; email: string; phone: string; preferred_channel: string; is_primary: boolean; sms_opt_in: boolean }
+type Contact = { id: number; name: string; position: string; email: string; phone: string; preferred_channel: string; is_primary: boolean; sms_opt_in: boolean; portal_access: boolean }
+async function setPortal(contactId: number, allowed: boolean) {
+  try {
+    await api(`/contacts/${contactId}/portal-access`, { method: 'PUT', body: { allowed } })
+    toast(allowed ? 'Kontakt sa môže prihlásiť do portálu' : 'Prístup do portálu je zrušený a kontakt odhlásený')
+    refreshAll()
+  } catch (e) {
+    toast((e as Error).message, true)
+  }
+}
+
 type CompanyFull = CompanyRow & {
   csat: number | null
   tickets_90d: number
@@ -187,6 +197,7 @@ type CompanyFull = CompanyRow & {
   contacts: Contact[]
   contracts: { id: number; number: string; product: string; monthly_value: number; start: string; end: string; status: string }[]
   orders: { id: number; number: string; summary: string; total: number; status: string; created_at: string }[]
+  equipment: { id: number; model: string; serial: string; location: string; warranty_until: string; next_service_at: string; open_tickets: number }[]
   deals: { id: number; title: string; stage: string; value: number; expected_close: string; owner: Ref | null }[]
   tickets: TicketRow[]
   notes: { id: number; body: string; pinned: boolean; created_at: string; agent: Ref | null }[]
@@ -194,7 +205,7 @@ type CompanyFull = CompanyRow & {
   timeline: TimelineEvent[]
 }
 
-type Tab = 'timeline' | 'contacts' | 'tickets' | 'deals' | 'contracts' | 'notes'
+type Tab = 'timeline' | 'contacts' | 'tickets' | 'deals' | 'contracts' | 'equipment' | 'notes'
 
 export function CompanyDetail({ id }: { id: number }) {
   const meta = useMeta()
@@ -275,6 +286,7 @@ export function CompanyDetail({ id }: { id: number }) {
                 ['tickets', `Tikety ${c.tickets.length}`],
                 ['deals', `Obchody ${c.deals.length}`],
                 ['contracts', 'Zmluvy a objednávky'],
+                ['equipment', `Zariadenia ${c.equipment.length}`],
                 ['notes', `Poznámky ${c.notes.length}`],
               ]}
             />
@@ -295,6 +307,7 @@ export function CompanyDetail({ id }: { id: number }) {
                     <div className="text-[13px] text-muted">
                       {p.email}, <span className="num">{p.phone}</span>, preferuje {p.preferred_channel === 'email' ? 'e-mail' : p.preferred_channel === 'phone' ? 'telefón' : 'SMS'}
                       {!p.sms_opt_in && ', nesúhlasí so SMS'}
+                      {p.portal_access && ', má prístup do zákazníckeho portálu'}
                     </div>
                   </div>
                   <div className="flex gap-1">
@@ -306,6 +319,9 @@ export function CompanyDetail({ id }: { id: number }) {
                     </Button>
                     <Button small kind="ghost" onClick={() => openSms({ contactId: p.id, name: p.name })}>
                       SMS
+                    </Button>
+                    <Button small kind="ghost" onClick={() => setPortal(p.id, !p.portal_access)} title="Prístup do zákazníckeho portálu">
+                      {p.portal_access ? 'Zrušiť portál' : 'Povoliť portál'}
                     </Button>
                   </div>
                 </li>
@@ -393,6 +409,31 @@ export function CompanyDetail({ id }: { id: number }) {
               </table>
             </div>
           )}
+          {tab === 'equipment' &&
+            (c.equipment.length === 0 ? (
+              <Empty>Firma u nás nemá evidované zariadenie.</Empty>
+            ) : (
+              <table className="w-full text-left">
+                <tbody className="divide-y divide-line">
+                  {c.equipment.map((e) => {
+                    const warranty = new Date(e.warranty_until) >= new Date()
+                    return (
+                      <tr key={e.id}>
+                        <td className="px-4 py-2.5">
+                          {e.model}
+                          <div className="text-[13px] text-muted">
+                            {e.location}, {e.serial}
+                          </div>
+                        </td>
+                        <td className={`px-4 py-2.5 ${warranty ? '' : 'text-muted'}`}>{warranty ? `záruka do ${date(e.warranty_until)}` : 'po záruke'}</td>
+                        <td className="px-4 py-2.5">prehliadka {date(e.next_service_at)}</td>
+                        <td className="px-4 py-2.5 text-right">{e.open_tickets === 1 ? '1 otvorený tiket' : e.open_tickets > 1 ? `${e.open_tickets} otvorené tikety` : ''}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            ))}
           {tab === 'notes' && <Notes companyId={c.id} notes={c.notes} />}
         </section>
         <div className="flex flex-col gap-4">

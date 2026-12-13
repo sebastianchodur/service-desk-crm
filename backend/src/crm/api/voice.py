@@ -13,9 +13,8 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from crm import clock, learning, voice, webhooks
-from crm import seeddata as D
-from crm.api.core import DB, Me, audit, iso, visible_departments
+from crm import clock, learning, orders, voice, webhooks
+from crm.api.core import DB, Me, iso, visible_departments
 from crm.api.learning import kb_index
 from crm.models import Agent, Call, Company, Contact, Department, Order, VoiceCall, VoiceTurn
 
@@ -94,27 +93,17 @@ class DBTools:
         return {"answered": True, "text": a.text, "source": a.sources[0]["title"]}
 
     def catalog(self) -> list[dict[str, Any]]:
-        return [{"name": n, "price": p} for n, p in D.ORDER_ITEMS]
+        return orders.catalog()
 
     def create_order(self, items: list[dict[str, Any]]) -> dict[str, Any]:
         if self.vc.company_id is None:
             return {"error": "Volajúci nie je priradený k firme."}
-        last = self.s.scalar(select(func.max(Order.number))) or "OBJ-2600000"
-        number = f"OBJ-{int(last.split('-')[1]) + 1}"
-        total = round(sum(i["qty"] * i["price"] for i in items), 2)
-        o = Order(
-            company_id=self.vc.company_id,
-            number=number,
-            summary=", ".join(f"{i['qty']}× {i['name']}" for i in items)[:160],
-            total=total,
-            status="new",
-            created_at=self.now,
-        )
-        self.s.add(o)
-        self.s.flush()
+        try:
+            o = orders.place_order(self.s, self.vc.company_id, items, self.now, "hlasová linka")
+        except ValueError as e:
+            return {"error": str(e)}
         self.vc.order_id = o.id
-        audit(self.s, None, "order.created", "order", o.id, f"Objednávka {number} z hlasovej linky")
-        return {"number": number, "total": total}
+        return {"number": o.number, "total": o.total}
 
     def transfer(self, reason: str, summary: str) -> dict[str, Any]:
         line = voice.BY_KEY[self.vc.line]

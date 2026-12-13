@@ -91,6 +91,7 @@ class Contact(Base):
     is_primary: Mapped[bool] = mapped_column(Boolean, default=False)
     sms_opt_in: Mapped[bool] = mapped_column(Boolean, default=True)
     tags: Mapped[list[str]] = mapped_column(default=list)
+    portal_access: Mapped[bool] = mapped_column(Boolean, default=False)  # P12 customer portal
     company: Mapped[Company] = relationship()
 
 
@@ -117,6 +118,7 @@ class Order(Base):
         String(16)
     )  # new | shipped | delivered | invoiced | returned
     created_at: Mapped[datetime] = mapped_column(DateTime)
+    paid_at: Mapped[datetime | None] = mapped_column(DateTime)  # P12: invoices in the portal
 
 
 class Ticket(Base):
@@ -144,6 +146,7 @@ class Ticket(Base):
     merged_into_id: Mapped[int | None] = mapped_column(ForeignKey("tickets.id"))
     escalated: Mapped[bool] = mapped_column(Boolean, default=False)
     satisfaction: Mapped[int | None] = mapped_column(Integer)  # 1-5 after resolution
+    equipment_id: Mapped[int | None] = mapped_column(ForeignKey("equipment.id"))  # P12
     sla_calendar: Mapped[str] = mapped_column(String(10), default="24x7")  # 24x7 | business
 
 
@@ -545,3 +548,43 @@ class VoiceTurn(Base):
     text: Mapped[str] = mapped_column(Text)
     data: Mapped[dict[str, Any]] = mapped_column(default=dict)
     at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class Equipment(Base):
+    """P12: a machine the company has from us: what, where, warranty and service dates."""
+
+    __tablename__ = "equipment"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(40))  # kávovar, konvektomat, ...
+    model: Mapped[str] = mapped_column(String(80))
+    serial: Mapped[str] = mapped_column(String(24))
+    location: Mapped[str] = mapped_column(String(60))
+    installed_at: Mapped[datetime] = mapped_column(DateTime)
+    warranty_until: Mapped[datetime] = mapped_column(DateTime)
+    last_service_at: Mapped[datetime | None] = mapped_column(DateTime)
+    next_service_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class PortalLink(Base):
+    """A one-time sign-in link e-mailed to a contact. Only the hash of the token is stored."""
+
+    __tablename__ = "portal_links"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    contact_id: Mapped[int] = mapped_column(ForeignKey("contacts.id"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class PortalSession(Base):
+    """A signed-in customer. The cookie holds the token, the database only its hash."""
+
+    __tablename__ = "portal_sessions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    contact_id: Mapped[int] = mapped_column(ForeignKey("contacts.id"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime)
+    expires_at: Mapped[datetime] = mapped_column(DateTime)
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime)

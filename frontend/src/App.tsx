@@ -148,7 +148,10 @@ function Sidebar({ open, section, onClose }: { open: boolean; section: string; o
           ))}
         </ul>
         <p className="border-t border-line px-4 py-3 text-[12px] leading-snug text-muted">
-          Ukážková aplikácia. Firmy, ľudia aj čísla sú vymyslené, nič sa skutočne neodosiela.
+          Ukážková aplikácia. Firmy, ľudia aj čísla sú vymyslené, nič sa skutočne neodosiela.{' '}
+          <a href="/portal" target="_blank" rel="noreferrer" className="underline">
+            Zákaznícky portál
+          </a>
         </p>
       </nav>
     </>

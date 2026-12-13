@@ -828,6 +828,12 @@ class Seeder:
 
         seed_voice(self.s, self.r, self.now)
 
+    def portal(self) -> None:
+        """P12: equipment per company, who may sign in to the portal, paid invoices."""
+        from crm.api.portal import seed_portal
+
+        seed_portal(self.s, self.r, self.now)
+
     def tasks(self, n: int = 190) -> None:
         kinds = list(D.TASK_TITLES)
         for _ in range(n):
@@ -948,6 +954,7 @@ class Seeder:
         self.knowledge()
         self.learning()
         self.voice()
+        self.portal()
         self.views()
         self.logins()
         webhooks.seed_hooks(self.s, self.now)

@@ -12,7 +12,7 @@ export const OPEN = ['new', 'open', 'pending', 'on_hold']
 export const PRIORITY: Record<string, string> = { low: 'Nízka', normal: 'Normálna', high: 'Vysoká', urgent: 'Urgentná' }
 export const PRIORITIES = Object.keys(PRIORITY)
 
-export const CHANNEL: Record<string, string> = { email: 'E-mail', phone: 'Telefón', web: 'Web', sms: 'SMS', chat: 'Chat' }
+export const CHANNEL: Record<string, string> = { email: 'E-mail', phone: 'Telefón', web: 'Web', sms: 'SMS', chat: 'Chat', portal: 'Portál' }
 
 export const SLA: Record<string, string> = {
   ok: 'V termíne',

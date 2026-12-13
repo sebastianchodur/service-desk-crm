@@ -24,6 +24,7 @@ from crm.api import (
     hiring,
     integrations,
     learning,
+    portal,
     tickets,
     voice,
     work,
@@ -87,6 +88,8 @@ def create_app(db: Database | None = None, background: bool = True) -> FastAPI:
         hiring.router,
         learning.router,
         voice.router,
+        portal.router,
+        portal.staff,
     ):
         app.include_router(r)
 
@@ -102,6 +105,8 @@ def create_app(db: Database | None = None, background: bool = True) -> FastAPI:
             file = WEB_DIST / path
             if path and file.is_file() and WEB_DIST in file.resolve().parents:
                 return FileResponse(file)
+            if path.split("/")[0] == "portal" and (WEB_DIST / "portal.html").exists():
+                return FileResponse(WEB_DIST / "portal.html")  # P12: the customers' own app
             return FileResponse(WEB_DIST / "index.html")
 
     return app
