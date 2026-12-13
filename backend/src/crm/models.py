@@ -510,3 +510,38 @@ class AskLog(Base):
     helpful: Mapped[bool | None] = mapped_column(Boolean)
     resolved: Mapped[bool] = mapped_column(Boolean, default=False)  # gap closed by a new article
     created_at: Mapped[datetime] = mapped_column(DateTime)
+
+
+class VoiceCall(Base):
+    """P11: one call to the virtual agent, from the line menu to the end or the hand-over."""
+
+    __tablename__ = "voice_calls"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    line: Mapped[str] = mapped_column(String(12))  # customer | sales | tech
+    phone: Mapped[str] = mapped_column(String(32))
+    company_id: Mapped[int | None] = mapped_column(ForeignKey("companies.id"))
+    contact_id: Mapped[int | None] = mapped_column(ForeignKey("contacts.id"))
+    status: Mapped[str] = mapped_column(String(12), default="active")
+    # active | resolved | ordered | transferred | ended
+    engine: Mapped[str] = mapped_column(String(8), default="rules")
+    state: Mapped[dict[str, Any]] = mapped_column(default=dict)  # the rules' memory between turns
+    transferred_to_id: Mapped[int | None] = mapped_column(ForeignKey("agents.id"))
+    call_id: Mapped[int | None] = mapped_column(
+        ForeignKey("calls.id")
+    )  # the hand-over in the call log
+    order_id: Mapped[int | None] = mapped_column(ForeignKey("orders.id"))
+    reason: Mapped[str] = mapped_column(String(160), default="")
+    started_at: Mapped[datetime] = mapped_column(DateTime)
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class VoiceTurn(Base):
+    """What the caller said, what the agent said, and the CRM lookups in between."""
+
+    __tablename__ = "voice_turns"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    voice_call_id: Mapped[int] = mapped_column(ForeignKey("voice_calls.id"), index=True)
+    role: Mapped[str] = mapped_column(String(8))  # caller | agent | tool
+    text: Mapped[str] = mapped_column(Text)
+    data: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    at: Mapped[datetime] = mapped_column(DateTime)

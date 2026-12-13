@@ -39,6 +39,7 @@ EVENTS = {
     "candidate.applied": "Nový uchádzač o prácu",
     "candidate.stage_changed": "Uchádzač v ďalšej fáze náboru",
     "knowledge.gap": "Otázka, na ktorú znalostná báza nemá odpoveď",
+    "voice.transferred": "Hlasový asistent prepojil hovor na človeka",
     "webhook.test": "Testovacia udalosť",
 }
 RETRY_AFTER = [

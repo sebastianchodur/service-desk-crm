@@ -822,6 +822,12 @@ class Seeder:
 
         seed_learning(self.s, self.r, self.now)
 
+    def voice(self) -> None:
+        """P11: calls to the virtual agent on the three lines, played through the rules."""
+        from crm.api.voice import seed_voice
+
+        seed_voice(self.s, self.r, self.now)
+
     def tasks(self, n: int = 190) -> None:
         kinds = list(D.TASK_TITLES)
         for _ in range(n):
@@ -941,6 +947,7 @@ class Seeder:
         self.tasks()
         self.knowledge()
         self.learning()
+        self.voice()
         self.views()
         self.logins()
         webhooks.seed_hooks(self.s, self.now)

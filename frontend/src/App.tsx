@@ -6,6 +6,7 @@ import { Calls, DialerHost } from './pages/Calls'
 import { Coaching } from './pages/Coaching'
 import { Hiring } from './pages/Hiring'
 import { Learning } from './pages/Learning'
+import { Voice } from './pages/Voice'
 import { Companies, CompanyDetail } from './pages/Companies'
 import { Contacts } from './pages/Contacts'
 import { Dashboard } from './pages/Dashboard'
@@ -27,6 +28,7 @@ const NAV: [string, string][] = [
   ['inbox', 'E-maily'],
   ['sms', 'SMS brána'],
   ['calls', 'Hovory'],
+  ['voice', 'Hlasová linka'],
   ['companies', 'Firmy'],
   ['contacts', 'Kontakty'],
   ['pipeline', 'Obchod'],
@@ -86,6 +88,8 @@ function Page({ route }: { route: string[] }) {
       return <SmsGateway />
     case 'calls':
       return <Calls />
+    case 'voice':
+      return <Voice route={route} />
     case 'companies':
       return id ? <CompanyDetail id={Number(id)} /> : <Companies />
     case 'contacts':
