@@ -29,6 +29,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from crm import clock
+from crm.demo import public_demo
 from crm.models import Agent, Company, Department, Ticket, Webhook, WebhookDelivery
 
 EVENTS = {
@@ -180,6 +181,8 @@ def deliver(s: Session, d: WebhookDelivery, send: Sender = http_post) -> Webhook
 
 def dispatch_due(s: Session, send: Sender = http_post, limit: int = 20) -> int:
     """Send deliveries whose time has come. Returns how many were attempted."""
+    if public_demo():  # the internet copy never calls other servers
+        return 0
     now = clock.now()
     due = s.scalars(
         select(WebhookDelivery)

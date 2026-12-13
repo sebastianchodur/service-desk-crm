@@ -1,0 +1,17 @@
+# Public demo on Render (free plan): New > Blueprint > this repository.
+# No disk: every restart (after 15 minutes without visitors) starts from fresh demo data.
+services:
+  - type: web
+    name: vektra-crm-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/meta
+    autoDeploy: true
+    envVars:
+      - key: CRM_PUBLIC_DEMO
+        value: "1"
+      - key: CRM_SECURE_COOKIES
+        value: "1"
+      - key: PORT
+        value: "8020"

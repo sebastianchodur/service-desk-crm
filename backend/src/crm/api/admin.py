@@ -23,6 +23,7 @@ from crm.api.core import (
     ticket_sla,
     visible_departments,
 )
+from crm.demo import public_demo
 from crm.models import (
     Agent,
     AuditLog,
@@ -72,6 +73,7 @@ def meta(s: DB, me: Me) -> dict[str, Any]:
     return {
         "org": ORG_NAME,
         "now": iso(clock.now()),
+        "public_demo": public_demo(),
         "me": agent_row(me),
         "visible_departments": sorted(visible_departments(me) or code_by_id),
         "departments": [

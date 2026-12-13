@@ -116,6 +116,7 @@ export type Meta = {
   agents: Agent[]
   tags: string[]
   ai_available: boolean
+  public_demo?: boolean
 }
 
 export type SlaClock = { due: string; state: string; remaining_min: number | null }

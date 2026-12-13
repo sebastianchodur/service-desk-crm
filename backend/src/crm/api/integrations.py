@@ -10,6 +10,7 @@ from sqlalchemy import func, select
 
 from crm import clock, mail, webhooks
 from crm.api.core import DB, Me, audit, iso, require
+from crm.demo import WEBHOOKS_OFF, public_demo
 from crm.models import Email, Webhook, WebhookDelivery
 
 router = APIRouter(prefix="/api/integrations", tags=["integrations"])
@@ -65,6 +66,11 @@ class HookIn(BaseModel):
     events: list[str] = Field(min_length=1)
 
 
+def no_webhooks_in_public_demo() -> None:
+    if public_demo():
+        raise HTTPException(403, WEBHOOKS_OFF)
+
+
 def _check_events(events: list[str]) -> None:
     unknown = [e for e in events if e not in webhooks.EVENTS]
     if unknown:
@@ -75,6 +81,7 @@ def _check_events(events: list[str]) -> None:
 def create_hook(body: HookIn, s: DB, me: Me) -> dict[str, Any]:
     """The secret is shown in full only in this response."""
     require(me, "admin")
+    no_webhooks_in_public_demo()
     _check_events(body.events)
     h = Webhook(
         name=body.name,
@@ -101,6 +108,7 @@ class HookPatch(BaseModel):
 @router.patch("/webhooks/{hid}")
 def patch_hook(hid: int, body: HookPatch, s: DB, me: Me) -> dict[str, Any]:
     require(me, "admin")
+    no_webhooks_in_public_demo()
     h = s.get(Webhook, hid)
     if h is None:
         raise HTTPException(404, "Webhook neexistuje")
@@ -123,6 +131,7 @@ def patch_hook(hid: int, body: HookPatch, s: DB, me: Me) -> dict[str, Any]:
 def test_hook(hid: int, s: DB, me: Me) -> dict[str, Any]:
     """Queue a test event and try to send it right away."""
     require(me, "admin")
+    no_webhooks_in_public_demo()
     h = s.get(Webhook, hid)
     if h is None:
         raise HTTPException(404, "Webhook neexistuje")

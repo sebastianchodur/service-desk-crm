@@ -63,6 +63,11 @@ export default function App() {
         <Sidebar open={menu} section={section} onClose={() => setMenu(false)} />
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar onMenu={() => setMenu(true)} />
+          {meta.public_demo && (
+            <p className="shrink-0 border-b border-line bg-panel px-3 py-1.5 text-[12px] text-muted sm:px-5">
+              Verejné demo s vymyslenými dátami. Vpravo hore sa dá prepnúť na iného používateľa. Zmeny sa zmažú, keď server po nečinnosti zaspí.
+            </p>
+          )}
           <main className="min-w-0 flex-1 overflow-auto p-3 sm:p-5">
             <Page route={route} />
           </main>

@@ -19,4 +19,5 @@ RUN useradd --create-home crm && mkdir -p /app/data && chown -R crm /app/data
 USER crm
 EXPOSE 8020
 # The first start seeds the demo data into /app/data/crm.sqlite.
-CMD ["uv", "run", "--no-sync", "uvicorn", "crm.app:app", "--host", "0.0.0.0", "--port", "8020"]
+# PORT is set by hosts like Render; behind their HTTPS proxy uvicorn trusts the forwarded headers.
+CMD ["sh", "-c", "exec uv run --no-sync uvicorn crm.app:app --host 0.0.0.0 --port ${PORT:-8020} --proxy-headers --forwarded-allow-ips='*'"]
