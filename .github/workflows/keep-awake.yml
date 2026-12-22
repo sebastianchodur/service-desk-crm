@@ -1,6 +1,7 @@
 # Keeps the public demo on Render's free plan from falling asleep (it sleeps after 15 minutes
 # without visitors, and the first visit then waits about a minute). One request every 10 minutes;
-# GitHub may start scheduled runs a few minutes late. Free for a public repository.
+# GitHub may start scheduled runs hours late, so the Cloudflare Worker in deploy/keep-awake does
+# the regular pings; this job stays as a backup.
 name: Keep the demo awake
 
 on:

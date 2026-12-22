@@ -13,3 +13,4 @@ dist/
 data/*.sqlite*
 .DS_Store
 .claude/
+.wrangler/
